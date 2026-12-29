@@ -41,8 +41,8 @@ flowchart TB
 |---|---|
 | Visual reference | Ready: download `design/reference.html` and open it in a browser. Its results are written by hand, and its colours are the first version |
 | App skeleton | Ready: one page, its tests and the build. Run `npm install` and `npm run dev` with Node 22 |
-| Reader and breaker | Ready: the first half of the engine, checked by `npm test`. The page does not use them yet |
-| Guard, drill and interactive screens | In progress, see [docs/PLAN.md](docs/PLAN.md) |
+| Engine | Ready for lost pages: reader, breaker, guard and report, checked by `npm test`. The page does not use it yet |
+| Other faults, drill and interactive screens | In progress, see [docs/PLAN.md](docs/PLAN.md) |
 | Live link | Not published yet |
 
 ## What this is not

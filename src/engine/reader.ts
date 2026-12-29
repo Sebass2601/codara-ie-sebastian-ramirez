@@ -1,8 +1,5 @@
 // Reads a public list page by page, as a client's PIOS would. It must not check whether something is missing.
-import type { ClientId, Reading, SavedCopy, Source } from './types'
-
-// Far more than the real list needs. It only protects the app from a source that repeats itself forever.
-const MAX_PAGES = 100
+import { MAX_PAGES, type ClientId, type Reading, type SavedCopy, type Source } from './types'
 
 /** Turns a saved copy into a list that can be read one page at a time. */
 export function openList(copy: SavedCopy): Source {

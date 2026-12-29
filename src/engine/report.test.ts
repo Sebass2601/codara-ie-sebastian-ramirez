@@ -1,0 +1,53 @@
+// Checks the words that the client and the team read.
+import { expect, test } from 'vitest'
+import { clientMessage, writeReport } from './report'
+
+test('tells the client, in calm words, how far the topic can be trusted', () => {
+  expect(clientMessage({ state: 'complete', saved: 9, late: 0 })).toEqual({
+    title: 'Public contracts: complete',
+    text: '9 open contracts for you.',
+  })
+  expect(clientMessage({ state: 'complete', saved: 9, late: 4 }).text).toBe('9 open contracts for you. 4 arrived late.')
+  expect(clientMessage({ state: 'updating', saved: 5, late: 0 })).toEqual({
+    title: 'Public contracts: updating',
+    text: '5 contracts are ready. We are checking the rest.',
+  })
+  expect(clientMessage({ state: 'incomplete', saved: 5, late: 0 })).toEqual({
+    title: 'Public contracts: incomplete',
+    text: '5 contracts are ready. We could not check the rest, so there may be more.',
+  })
+})
+
+test('shows "up to date" when no guard has checked, because PIOS sees no problem', () => {
+  expect(clientMessage({ state: null, saved: 5, late: 0 })).toEqual({
+    title: 'Public contracts: up to date',
+    text: '5 open contracts for you.',
+  })
+})
+
+test('tells the team what did not arrive, and from which pages', () => {
+  expect(writeReport({ missingByPage: new Map([[2, 3], [3, 4]]), recovered: 7, reachedBookmark: true })).toEqual({
+    problem: '7 contracts from pages 2 and 3 did not arrive.',
+    certainty: 'confirmed',
+    missing: 7,
+    recovered: 7,
+    suggestion: 'Check why the reader missed them. It must bring every page back to the last known update.',
+  })
+  const one = writeReport({ missingByPage: new Map([[3, 1]]), recovered: 0, reachedBookmark: true })
+  expect(one.problem).toBe('1 contract from page 3 did not arrive.')
+})
+
+test('says when the original could not be read far enough to be sure', () => {
+  expect(writeReport({ missingByPage: new Map(), recovered: 0, reachedBookmark: false })).toEqual({
+    problem: 'The original list could not be read back to the last known update.',
+    certainty: 'suspected',
+    missing: 0,
+    recovered: 0,
+    suggestion: 'Read the original list again when it answers.',
+  })
+  const both = writeReport({ missingByPage: new Map([[2, 3]]), recovered: 3, reachedBookmark: false })
+  expect(both.certainty).toBe('confirmed')
+  expect(both.problem).toBe(
+    '3 contracts from page 2 did not arrive. The original list could not be read back to the last known update.',
+  )
+})

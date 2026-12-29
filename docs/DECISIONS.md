@@ -32,6 +32,10 @@ One short entry when something is decided, rejected, measured or wrong. Newest a
 
 **The engine comes before publishing.** Sebastian asked if Codara Cloud could wait. The page will be published after step 4.
 
+**The guard walks the list on its own.** It repeats a few lines of the reader on purpose, because shared code would share its mistakes.
+
+**The report does not guess the cause.** It says what did not arrive and from which pages. Finding out why is the team's work.
+
 ## Hours
 
 | Date | Work | Hours |

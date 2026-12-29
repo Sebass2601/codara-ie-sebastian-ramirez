@@ -26,7 +26,8 @@ flowchart LR
 | 6. Draw | Made a visual reference before any app code | [design/reference.html](../design/reference.html) |
 | 7. Build | Step 1 of the plan: the skeleton of the app, with a new look based on Codara's public website | A first page with real data, its tests and a build that passes |
 | 8. Read and break | Step 3 of the plan: a reader that stops at the bookmark, and a breaker that hides pages from it | 81 and 20 contracts in a healthy reading, 30 and 6 after losing two pages, without an error |
-| 9. Continue | Next: the guard and its report, then publish the page | [PLAN.md](PLAN.md) |
+| 9. Guard and report | Step 4 of the plan: a guard that compares, recovers, counts again and reports | 30 returns to 81, and 6 to 20. Without the guard they stay at 30 and 6, without an error |
+| 10. Continue | Next: publish the page, then show the story on the screen | [PLAN.md](PLAN.md) |
 
 ## Questions that changed the design
 
@@ -64,7 +65,8 @@ sequenceDiagram
 - **The data:** the copy was compared with the extracted original using a checksum, a code that changes if one character changes. They matched.
 - **The counts:** taken by a program from the official list, not by hand.
 - **The visual reference:** opened at desktop and phone size, without errors.
-- **Not checked yet:** the guard itself on this list. That is step 4 of the plan.
+- **The guard:** tested on this list and on an invented one. It was also broken on purpose in nine ways, and the tests noticed every one.
+- **Not checked yet:** the guard on a live source. It has only read saved copies.
 
 ## Where each thing is written
 

@@ -1,5 +1,8 @@
 // The words shared by the whole engine. It holds no logic.
 
+/** Far more pages than the real list needs. It only protects the app from a source that repeats itself forever. */
+export const MAX_PAGES = 100
+
 export type ClientId = 'construction' | 'software'
 
 /** What the breaker can do to a copy. Later steps add more. */
@@ -33,3 +36,27 @@ export type SavedCopy = {
 
 /** What a reader brought for one client, page by page. */
 export type Reading = { page: number; contracts: Contract[] }[]
+
+export type Certainty = 'confirmed' | 'suspected'
+
+/** How far a client can trust one topic. */
+export type TopicState = 'updating' | 'complete' | 'incomplete'
+
+/** What the Codara team receives. It holds counts and pages, never a client's contracts. */
+export type TeamReport = {
+  problem: string
+  certainty: Certainty
+  missing: number
+  recovered: number
+  suggestion: string
+}
+
+/** One thing that happened. A trace is an ordered list of these, and the screen only plays it. */
+export type TraceStep =
+  | { kind: 'published'; ids: string[] }
+  | { kind: 'read'; page: number; ids: string[] }
+  | { kind: 'stopped'; page: number }
+  | { kind: 'compared'; published: number; saved: number; missing: string[] }
+  | { kind: 'recovered'; page: number; ids: string[] }
+  | { kind: 'marked'; topic: string; state: TopicState }
+  | { kind: 'reported'; report: TeamReport }
