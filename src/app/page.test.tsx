@@ -59,6 +59,7 @@ test('leads to the real check from the top of the page', () => {
 
 test('lists the seven rehearsals of the drill before anyone runs it, without a result', () => {
   expect(html).toContain('Who checks the guard?')
+  expect(html).toContain('7 ways to test the guard')
   expect(html.match(/data-rehearsal=/g)).toHaveLength(7)
   expect(html).not.toMatch(/Passed|Failed/)
 })

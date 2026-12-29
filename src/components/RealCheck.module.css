@@ -78,6 +78,12 @@
   font-weight: 400;
 }
 
+/* The calendar icon is a second stop inside the same box, and it has no outline of its own. */
+.form input:focus-within {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
 /* Wide enough for both texts, so that nothing moves while it reads. */
 .form button {
   min-width: 212px;

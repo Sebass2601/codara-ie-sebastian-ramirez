@@ -55,7 +55,11 @@ export function DrillLab({ rehearsals }: { rehearsals: Rehearsal[] }) {
       </div>
 
       <p className={styles.summary} role="status">
-        {failed ? 'The drill could not run. Check your connection and press the button again.' : last && summaryOf(last)}
+        {failed
+          ? 'The drill could not run. Check your connection and press the button again.'
+          : last
+            ? summaryOf(last)
+            : `${rehearsals.length} ways to test the guard`}
       </p>
 
       <ol className={styles.list}>
