@@ -40,6 +40,10 @@ One short entry when something is decided, rejected, measured or wrong. Newest a
 
 **Measured on the live page:** visits take 0.3 to 0.7 seconds. The hosting adds a Cloudflare script that measures visits. It is not in our code.
 
+**The report comes only at the end.** The visual reference showed parts of it earlier, but the engine writes it once, after recovering.
+
+**Correction.** The first phone version was too tall: the buttons were out of view when the squares landed. Now the headline and the buttons stay on the screen.
+
 ## Hours
 
 | Date | Work | Hours |

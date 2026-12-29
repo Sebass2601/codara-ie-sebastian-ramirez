@@ -1,0 +1,28 @@
+/* The height is reserved, so that choosing a square does not push the page down. */
+.detail {
+  min-height: 78px;
+  /* Keeps the text clear of the buttons that stay at the bottom of a phone. */
+  scroll-margin-bottom: 110px;
+  padding: 14px 2px 0;
+  color: var(--soft-ink);
+  font-size: 15px;
+}
+
+.detail p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 22px;
+  margin: 0;
+}
+
+.detail .title {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 550;
+}
+
+@media (max-width: 900px) {
+  .detail {
+    min-height: 64px;
+  }
+}

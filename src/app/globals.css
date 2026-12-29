@@ -30,6 +30,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+button {
+  color: inherit;
+  font: inherit;
+}
+
 a {
   color: var(--teal);
   text-underline-offset: 3px;

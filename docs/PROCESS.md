@@ -28,7 +28,8 @@ flowchart LR
 | 8. Read and break | Step 3 of the plan: a reader that stops at the bookmark, and a breaker that hides pages from it | 81 and 20 contracts in a healthy reading, 30 and 6 after losing two pages, without an error |
 | 9. Guard and report | Step 4 of the plan: a guard that compares, recovers, counts again and reports | 30 returns to 81, and 6 to 20. Without the guard they stay at 30 and 6, without an error |
 | 10. Publish | Step 2 of the plan, after the engine: the first page on Codara Cloud | [A public link](https://source-guard.codara.cloud). A push does not change it: each new version is published by hand |
-| 11. Continue | Next: show the story on the screen | [PLAN.md](PLAN.md) |
+| 11. Show | Step 5 of the plan: six scenes played from the trace, with the guard on or off | A person can follow the 51 missing contracts on a laptop or a phone |
+| 12. Continue | Next: changed and deleted information, then the drill lab | [PLAN.md](PLAN.md) |
 
 ## Questions that changed the design
 

@@ -1,0 +1,99 @@
+/* Light is what the client can see. Dark is inside Codara. */
+.outcome {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 12px;
+}
+
+.client,
+.team {
+  min-height: 236px;
+  padding: 24px 28px 26px;
+  border-radius: 16px;
+}
+
+.client {
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+}
+
+.team {
+  background: var(--teal-deep);
+  color: var(--white);
+}
+
+.outcome h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.outcome p {
+  margin: 0;
+}
+
+.outcome .status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 22px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+
+.status svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  fill: var(--orange);
+  stroke: var(--white);
+  stroke-width: 2.4;
+}
+
+.status circle {
+  stroke: none;
+}
+
+.status svg[data-calm='true'] {
+  fill: var(--teal);
+}
+
+.status path {
+  fill: none;
+}
+
+.team dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 22px;
+  margin: 0;
+  font-size: 16px;
+}
+
+.team dt {
+  color: var(--mist);
+}
+
+.team dd {
+  margin: 0;
+  font-weight: 550;
+}
+
+@media (max-width: 900px) {
+  .outcome {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .client,
+  .team {
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .client {
+    min-height: 170px;
+  }
+}

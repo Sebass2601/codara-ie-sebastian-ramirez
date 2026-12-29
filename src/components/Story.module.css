@@ -1,0 +1,225 @@
+.words {
+  min-height: 176px;
+}
+
+.words h1 {
+  margin: 0;
+  max-width: 24ch;
+  font-size: clamp(30px, 3.6vw, 46px);
+  font-weight: 450;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.words p {
+  max-width: 74ch;
+  margin: 14px 0 0;
+  color: var(--soft-ink);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.main,
+.button {
+  min-width: 84px;
+  padding: 10px 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--white);
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.main {
+  min-width: 112px;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--white);
+}
+
+.button:hover:enabled {
+  border-color: var(--ink);
+}
+
+.button:disabled {
+  color: var(--soft-ink);
+  opacity: 0.55;
+  cursor: default;
+}
+
+.steps {
+  display: flex;
+  margin: 0 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+/* The line is thin, but the area to press is 24 pixels high. */
+.steps button {
+  display: block;
+  width: 36px;
+  height: 24px;
+  padding: 10px 3px;
+  border: 0;
+  background: var(--line-strong) content-box;
+  cursor: pointer;
+}
+
+.steps button[aria-current] {
+  background-color: var(--teal);
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 142px;
+  margin-left: auto;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.switch i {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--soft-ink);
+  transition: background 0.2s;
+}
+
+.switch i::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--white);
+  transition: transform 0.2s;
+}
+
+.switch[aria-checked='true'] i {
+  background: var(--teal);
+}
+
+.switch[aria-checked='true'] i::after {
+  transform: translateX(20px);
+}
+
+.failed {
+  margin: 0 0 20px;
+  padding: 10px 16px;
+  border-left: 3px solid var(--orange);
+  background: var(--orange-soft);
+}
+
+@media (max-width: 900px) {
+  .words {
+    min-height: 210px;
+  }
+}
+
+/* On a phone the panel fills the screen, so the headline and the buttons stay in view around it. */
+@media (max-width: 600px) {
+  .story {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Lets the headline stick to the whole story, and not only to its own box. */
+  .words {
+    display: contents;
+  }
+
+  .words h1 {
+    position: sticky;
+    z-index: 3;
+    top: 0;
+    display: grid;
+    align-content: center;
+    min-height: 72px;
+    padding: 8px 0;
+    background: var(--white);
+    font-size: 25px;
+  }
+
+  .words p {
+    min-height: 96px;
+    margin: 4px 0 12px;
+    font-size: 16px;
+  }
+
+  .controls {
+    position: sticky;
+    z-index: 3;
+    bottom: 0;
+    order: 1;
+    justify-content: space-between;
+    gap: 6px;
+    margin: 16px -16px 0;
+    padding: 4px 16px max(10px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--white);
+  }
+
+  .steps {
+    order: -1;
+    flex: 0 0 100%;
+    margin: 0;
+  }
+
+  .steps li {
+    flex: 1;
+  }
+
+  .steps button {
+    width: 100%;
+  }
+
+  .main,
+  .button {
+    min-width: 0;
+    padding: 9px 12px;
+    font-size: 15px;
+  }
+
+  .main {
+    min-width: 76px;
+  }
+
+  .switch {
+    gap: 6px;
+    min-width: 0;
+    margin-left: 0;
+    font-size: 14px;
+  }
+
+  .switch i {
+    width: 40px;
+  }
+
+  .switch[aria-checked='true'] i::after {
+    transform: translateX(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch i,
+  .switch i::after {
+    transition: none;
+  }
+}

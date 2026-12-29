@@ -1,0 +1,16 @@
+.limits {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.limits li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  color: var(--soft-ink);
+}
+
+.limits b {
+  color: var(--ink);
+  font-weight: 550;
+}

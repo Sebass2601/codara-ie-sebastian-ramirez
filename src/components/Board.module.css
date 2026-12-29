@@ -1,0 +1,255 @@
+.board {
+  --size: 18px;
+  --gap: 6px;
+  position: relative;
+  /* Keeps the layers of the panel to itself: line, squares, then reader and guard. */
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 136px 136px minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--mist-soft);
+}
+
+/* The line that joins the list with PIOS. */
+.board::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: 36%;
+  left: 36%;
+  border-top: 2px solid var(--mist);
+}
+
+.board h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.board p {
+  margin: 2px 0 0;
+  color: var(--soft-ink);
+  font-size: 15px;
+}
+
+.page {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.pageName {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: var(--soft-ink);
+  font-size: 14px;
+}
+
+.pageName b {
+  color: var(--ink);
+  font-weight: 550;
+}
+
+.squares {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+
+.square {
+  position: relative;
+  z-index: 1;
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--teal);
+}
+
+button.square {
+  cursor: pointer;
+}
+
+button.square[aria-pressed='true'] {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+button.square:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* Missing is hollow and late has a border, so nobody has to rely on colour. */
+.square[data-state='missing'] {
+  border: 2px solid var(--orange);
+  background: var(--orange-soft);
+}
+
+.square[data-state='late'] {
+  border: 2px solid var(--teal-deep);
+  background: var(--teal-bright);
+}
+
+.square[data-state='empty'] {
+  background: none;
+}
+
+.station {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  min-height: 128px;
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--white);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.station b {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.station span {
+  text-wrap: balance;
+  color: var(--soft-ink);
+  font-size: 15px;
+}
+
+.station[data-stop='guard'] {
+  min-height: 176px;
+  border: 2px solid var(--teal-deep);
+}
+
+.station[data-guard='off'] {
+  border-style: dashed;
+  border-color: var(--soft-ink);
+  background: var(--mist-soft);
+}
+
+.station[data-guard='alert'] {
+  border-color: var(--orange);
+  background: var(--orange-soft);
+}
+
+.station[data-guard='alert'] span {
+  color: var(--ink);
+}
+
+.station[data-guard='solved'] {
+  background: var(--mist);
+}
+
+.station[data-guard='solved'] span {
+  color: var(--ink);
+}
+
+.pios {
+  padding: 22px 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.board .count {
+  margin: 12px 0 16px;
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+
+.count b {
+  margin-right: 4px;
+  color: var(--ink);
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+@media (max-width: 900px) {
+  .board {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    padding: 20px 16px;
+  }
+
+  .board::before {
+    display: none;
+  }
+
+  .list,
+  .pios {
+    grid-column: 1 / -1;
+  }
+
+  .station,
+  .station[data-stop='guard'] {
+    min-height: 92px;
+  }
+
+  .pios {
+    padding: 18px 16px 20px;
+  }
+}
+
+/* Small enough to see a square leave the list and land in PIOS on one phone screen. */
+@media (max-width: 600px) {
+  .board {
+    gap: 12px;
+    padding: 14px 14px 16px;
+  }
+
+  .page {
+    margin-top: 8px;
+    padding-top: 6px;
+  }
+
+  .pageName {
+    margin-bottom: 5px;
+  }
+
+  .station,
+  .station[data-stop='guard'] {
+    gap: 2px;
+    min-height: 66px;
+    padding: 8px;
+  }
+
+  .station b {
+    font-size: 16px;
+  }
+
+  .station span,
+  .board p {
+    font-size: 14px;
+  }
+
+  .pios {
+    --size: 13px;
+    --gap: 4px;
+    padding: 12px 14px 14px;
+  }
+
+  .board .count {
+    margin: 4px 0 8px;
+    font-size: 17px;
+  }
+
+  .count b {
+    font-size: 44px;
+  }
+}

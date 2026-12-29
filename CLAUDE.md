@@ -63,6 +63,8 @@ src/engine/breaker.ts    damages a copy, only for the demo and the drill
 src/engine/guard.ts      compares, recovers, marks
 src/engine/report.ts     what the client sees and what the team receives
 src/engine/run.ts        joins the parts and returns a trace
+src/engine/story.ts      turns the trace into scenes for the screen
+src/engine/format.ts     writes dates and amounts
 src/engine/drill.ts      runs every rehearsal
 src/app/                 pages and API routes
 src/components/          the visual parts

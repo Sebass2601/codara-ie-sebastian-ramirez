@@ -3,10 +3,12 @@
 /** Far more pages than the real list needs. It only protects the app from a source that repeats itself forever. */
 export const MAX_PAGES = 100
 
-export type ClientId = 'construction' | 'software'
+export const CLIENTS = ['construction', 'software'] as const
+export type ClientId = (typeof CLIENTS)[number]
 
 /** What the breaker can do to a copy. Later steps add more. */
-export type Fault = 'none' | 'lose-pages'
+export const FAULTS = ['none', 'lose-pages'] as const
+export type Fault = (typeof FAULTS)[number]
 
 export type Contract = {
   id: string

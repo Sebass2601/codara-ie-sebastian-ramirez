@@ -27,7 +27,7 @@ The look follows Codara's public website, so that the demo feels at home next to
 3. PIOS shows 30, and **nothing looks wrong**. Do not hint at the problem on the client's screen. That is the point.
 4. The guard compares, and the missing squares appear as empty orange outlines.
 5. It goes back and brings them. They travel in green.
-6. The client gets a calm answer, and the team gets the cause.
+6. The client gets a calm answer, and the team gets a report. It says what did not arrive, and does not guess why.
 
 With the guard off, the story ends at step 3: "Without the guard, the client decides with 30 of 81."
 
@@ -62,7 +62,7 @@ On deep teal use `#8FD8D0`, `#FFB765` and `#FFFFFF` for arrived, missing and rec
 
 One family, **Inter**, the same one that Codara's website uses. It is served by the app.
 
-- Headline: 450, 36 to 56 px, very tight spacing.
+- Headline: 450, 25 to 46 px, very tight spacing.
 - Section title: 500, 28 px.
 - Big count: 500, 64 px, with digits of equal width.
 - Text: 400, 17 px. Nothing smaller than 14 px.
@@ -79,6 +79,7 @@ One family, **Inter**, the same one that Codara's website uses. It is served by 
 
 - Works at 390 px and at 1360 px, without sideways scrolling of the page. A wide diagram may scroll inside its own box.
 - The full panel and the headline are visible together on a normal laptop.
+- On a phone, the headline stays at the top and the buttons at the bottom while the panel is on the screen.
 - Everything works with the keyboard, and the focus is visible.
 - Step changes are announced to screen readers.
 - Text contrast is at least 4.5 to 1.
