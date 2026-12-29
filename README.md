@@ -4,7 +4,17 @@
 
 A small live demo by Sebastian Ramirez, made as an exercise for [Codara Solutions](https://www.codarasolutions.com).
 
-![The guard finds 51 missing contracts](design/reference.png)
+**Try it: [source-guard.codara.cloud](https://source-guard.codara.cloud)**
+
+![The guard compares the public list with what was saved, and finds 51 missing contracts](design/screen-story.png)
+
+## Try it in two minutes
+
+1. **Press Play.** Follow 81 real contracts, and see 51 of them get lost without an error. Then turn the guard off and see who notices.
+2. **Press "Check a real source".** Choose a day, and the guard checks that day's official gazette of Spain, live. On 29 December 2026, a simple reader misses 40 of 220 notices, including all 6 laws and general rules.
+3. **Press "Run the drill".** It breaks saved copies in seven ways, to prove that the guard still notices.
+
+![A live check of the official gazette: a simple reader misses 40 of 220 notices](design/screen-real.png)
 
 ## The problem
 
@@ -35,21 +45,22 @@ flowchart TB
   D -- improved guard --> C
 ```
 
-## Status
+## Run it on your computer
 
-| Part | State |
-|---|---|
-| Visual reference | Ready: download `design/reference.html` and open it in a browser. Its results are written by hand, and its colours are the first version |
-| App skeleton | Ready: one page, its tests and the build. Run `npm install` and `npm run dev` with Node 22 |
-| Engine | Ready for lost pages, a changed article and a deleted post, checked by `npm test` |
-| Follow a reading | Ready: three questions, each with its story, played from what the engine did |
-| Check a real source now | Ready: choose a day, and the guard checks that day's official gazette of Spain, live |
-| Drill lab | Ready: seven rehearsals, on the page and with `npm run drill`. It needs no installation, only Node 22 |
-| Live link | [source-guard.codara.cloud](https://source-guard.codara.cloud). Each version is published by hand, so it may be one step behind this code |
+It needs Node 22.
+
+```bash
+npm install
+npm run dev      # the page, at localhost:3000
+npm test         # all the tests, without internet
+npm run drill    # the seven rehearsals, in the terminal
+```
 
 ## What this is not
 
 It is a small imitation built from public information. It is not PIOS, it has no access to PIOS, and I do not know how much of this PIOS already covers. The clients are invented. Nothing is sent to anyone.
+
+The simple reader of the gazette was written for this demo, with a common mistake. The page also lists what the guard cannot catch.
 
 ## Read more
 

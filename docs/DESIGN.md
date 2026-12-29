@@ -52,7 +52,7 @@ Never use a dark surface for something the client sees. Dark surfaces use deep t
 | Deep teal | `#164D48` | Codara's surfaces |
 | Orange | `#B85C00` on `#FBE7CF` | Missing, or being checked |
 
-On deep teal use `#8FD8D0`, `#FFB765` and `#FFFFFF` for arrived, missing and recovered. On dark surfaces, use violet `#D0ADEE` only for repeated or changed items.
+On deep teal use `#8FD8D0`, `#FFB765` and `#FFFFFF` for arrived, missing and recovered. In the drill, the first two mean passed and failed. On dark surfaces, use violet `#D0ADEE` only for repeated or changed items.
 
 **Orange is for shapes and borders, never for words.** On its soft background it reaches only 3.8 to 1, and text needs 4.5. Bright teal is also only for shapes, and it needs the deep teal border because it is faint on the mist. Write the words in ink.
 

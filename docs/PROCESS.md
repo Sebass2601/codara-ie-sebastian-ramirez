@@ -32,7 +32,7 @@ flowchart LR
 | 12. Changed and gone | Step 6 of the plan: an invented article that changes one date, and an invented post that disappears | The old and the new text side by side, and a saved copy marked "no longer online" |
 | 13. Check a real source | Sebastian asked if a demo on saved copies was enough. Now the guard also reads the official gazette live | On 29 December, a simple reader misses 40 of 220 notices, including all 6 laws and general rules |
 | 14. Prove the guard | Step 8 of the plan: a drill that breaks saved copies in seven ways | All seven pass with the guard, and only "Break nothing" passes without it. The last failure came from the real gazette |
-| 15. Continue | Next: the final check | [PLAN.md](PLAN.md) |
+| 15. Final check | Step 9 of the plan: the whole history, a fresh copy from GitHub, four screen sizes, the keyboard and two browsers | No keys or private files. What is left is in [PLAN.md](PLAN.md) |
 
 ## Questions that changed the design
 

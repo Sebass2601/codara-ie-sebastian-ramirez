@@ -70,6 +70,8 @@ One short entry when something is decided, rejected, measured or wrong. Newest a
 
 **A guard that stops with an error counts as a failure.** The other rehearsals still run.
 
+**Correction.** The drill list was light, which in our design means "the client sees this". The final check noticed it, and now it is dark.
+
 ## Hours
 
 | Date | Work | Hours |

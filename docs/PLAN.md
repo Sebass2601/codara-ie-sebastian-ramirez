@@ -42,15 +42,15 @@ It replaces the animation of the whole system, which was one more demonstration.
 Add `.codara/verify.json` so that Codara Studio could run the drill when the engine changes. Check its format against the public `codara-studio` repository, and test it before mentioning it.
 
 ### Extra, only with time left
-A second client on the same screen, Mexico's evening edition, or a button that checks one public source live. A live button must fail politely.
+A second client on the same screen, or Mexico's evening edition.
 
 ## Final check
 
 - [ ] The link opens in a private window and on a phone
-- [ ] The page says: small imitation, invented clients, source and date of the data
-- [ ] The list of what the guard cannot catch is visible
-- [ ] No keys, private notes or PDF files in the repository or its history
-- [ ] The app is always on, and the "Service down" alert is active
+- [x] The page says: small imitation, invented clients, source and date of the data
+- [x] The list of what the guard cannot catch is visible
+- [x] No keys, private notes or PDF files in the repository or its history
+- [x] The app is always on, and the "Service down" alert is active
 - [ ] Sebastian can explain every file
 - [ ] `docs/DECISIONS.md` is complete, with the hours
 
