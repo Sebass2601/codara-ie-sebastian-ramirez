@@ -16,7 +16,7 @@ The look follows Codara's public website, so that the demo feels at home next to
 |---|---|---|
 | **Follow a reading** | What happens to the information, step by step? | Play, Next, Back, guard on or off |
 | **Drill lab** | How do we know that the guard still works? | Run the drills, guard on or off |
-| **Whole system** | How do three clients and Codara fit together? | Follow one failure |
+| **Check a real source** | Does a simple reader lose anything in a real source today? | Choose a day and check it |
 
 "Follow a reading" opens first. Jorge and Etienne may open the link alone, without anyone explaining it, so the headline of each step must tell the story by itself.
 
@@ -67,6 +67,7 @@ One family, **Inter**, the same one that Codara's website uses. It is served by 
 - Big count: 500, 64 px, with digits of equal width.
 - Description below the headline: 450, 20 px, in the main text colour.
 - Technical note: 16 px with a teal title, to the right of the headline. On a phone it goes after the panel.
+- In the real check, a square is one notice. Solid teal: found by the simple reader. Hollow orange: found only by the guard.
 - Text: 400, 17 px. Nothing smaller than 14 px.
 
 ## Movement

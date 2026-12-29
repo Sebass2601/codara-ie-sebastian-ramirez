@@ -1,0 +1,135 @@
+.real {
+  margin-top: 88px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  gap: 48px;
+}
+
+.top h2 {
+  margin: 0;
+  scroll-margin-top: 24px;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 450;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.top p {
+  max-width: 62ch;
+  margin: 12px 0 0;
+  font-size: 20px;
+  font-weight: 450;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.top aside {
+  align-self: start;
+  padding-left: 24px;
+  border-left: 1px solid var(--line-strong);
+}
+
+.top h3 {
+  margin: 0 0 4px;
+  color: var(--teal);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.top aside p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.form label {
+  display: grid;
+  gap: 4px;
+  font-size: 15px;
+  font-weight: 550;
+}
+
+.form input {
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 400;
+}
+
+/* Wide enough for both texts, so that nothing moves while it reads. */
+.form button {
+  min-width: 212px;
+  height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--ink);
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.form button[aria-disabled='true'] {
+  border-color: var(--soft-ink);
+  background: var(--soft-ink);
+  cursor: progress;
+}
+
+/* Only for screen readers. The result says the same in big letters. */
+.announced {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 900px) {
+  .real {
+    margin-top: 64px;
+    padding-top: 32px;
+  }
+
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .top p {
+    font-size: 17px;
+  }
+
+  .top aside {
+    padding-left: 16px;
+  }
+
+  .form label,
+  .form button {
+    width: 100%;
+  }
+}

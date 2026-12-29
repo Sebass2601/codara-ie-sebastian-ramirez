@@ -66,6 +66,9 @@ src/engine/run.ts        joins the parts and returns a trace
 src/engine/story.ts      turns the trace into scenes for the screen
 src/engine/documentStory.ts  the same, for the article and the post
 src/engine/howItWorks.ts the short technical note of each scene
+src/engine/gazetteReader.ts  a simple reader of the official gazette, with a common mistake
+src/engine/gazetteGuard.ts   finds what that reader lost
+src/app/gazette.ts       downloads one day of the gazette. The only file that uses the internet
 src/engine/format.ts     writes dates and amounts
 src/engine/drill.ts      runs every rehearsal
 src/app/                 pages and API routes
@@ -77,7 +80,7 @@ The engine is plain TypeScript. It must not import React or Next.js, so that it 
 
 ## How the engine works
 
-`POST /api/run` receives `{ client, fault, guardOn }`, runs the engine and returns a trace. `POST /api/drill` receives `{ guardOn }` and returns all the results. Validate the input and answer 400 to anything unknown.
+`POST /api/run` receives `{ client, fault, guardOn }`, runs the engine and returns a trace. `POST /api/check` receives `{ date }`, reads that day of the official gazette live and returns what is missing. `POST /api/drill` receives `{ guardOn }` and returns all the results. Validate the input and answer 400 to anything unknown.
 
 A **trace** is an ordered list of what happened. The screen only plays it.
 

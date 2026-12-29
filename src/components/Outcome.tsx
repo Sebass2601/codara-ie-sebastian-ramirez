@@ -1,6 +1,7 @@
 // Shows the two sides of the same moment: what the client sees, and what the Codara team receives.
 import type { Moment } from '../engine/story'
 import styles from './Outcome.module.css'
+import { ReportFacts } from './ReportFacts'
 
 /** The client's message in a light panel, and the team's report in a dark one. */
 export function Outcome({ scene }: { scene: Moment }) {
@@ -31,26 +32,7 @@ export function Outcome({ scene }: { scene: Moment }) {
 
         <section className={styles.team}>
           <h3>What the Codara team receives</h3>
-          {report ? (
-            <dl>
-              <dt>Problem</dt>
-              <dd>{report.problem}</dd>
-              <dt>Certainty</dt>
-              <dd>{report.certainty === 'confirmed' ? 'Confirmed' : 'Suspected'}</dd>
-              {report.missing !== undefined && (
-                <>
-                  <dt>Recovered</dt>
-                  <dd>
-                    {report.recovered} of {report.missing}
-                  </dd>
-                </>
-              )}
-              <dt>Suggestion</dt>
-              <dd>{report.suggestion}</dd>
-            </dl>
-          ) : (
-            <p>{teamNote}</p>
-          )}
+          {report ? <ReportFacts report={report} /> : <p>{teamNote}</p>}
         </section>
       </div>
     </section>

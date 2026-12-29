@@ -1,5 +1,6 @@
 // The first page: the story of one reading, then what this is and what it cannot do. It must not hold any result.
 import { Limits } from '../components/Limits'
+import { RealCheck } from '../components/RealCheck'
 import { SourceNote } from '../components/SourceNote'
 import { Story } from '../components/Story'
 import { run } from '../engine/run'
@@ -24,11 +25,13 @@ export default function Page() {
     <div className={styles.page}>
       <header className={styles.header}>
         <strong>Source guard</strong>
+        <a href="#real">Check a real source</a>
         <span>A demo by Sebastian Ramirez, not an official Codara page</span>
       </header>
 
       <main>
         <Story client={CLIENT} contracts={contracts} firstTraces={firstTraces} />
+        <RealCheck />
 
         <div className={styles.about}>
           <section aria-labelledby="limits">
@@ -42,8 +45,8 @@ export default function Page() {
               and public, and &quot;open&quot; is the status that the source gave them. The clients are invented.
             </p>
             <p>
-              Everything that fails here is broken on purpose, on saved copies, to show what the guard does. The article
-              and the post are invented examples too.
+              In the three situations, everything that fails is broken on purpose, on saved copies. The article and the
+              post are invented examples too. The check of the gazette is live, and nothing in it is broken on purpose.
             </p>
           </section>
         </div>

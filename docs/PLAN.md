@@ -10,8 +10,8 @@ One step at a time. Each step ends with something you can see or run. The demo c
 | 4. Guard and report | The gap is found, recovered and reported | 30 returns to 81. With the guard off, it stays at 30 without an error |
 | 5. Follow a reading | The full story on the screen, played from the trace | A person who knows nothing about it can explain it back. **Good enough to submit** |
 | 6. Changed and gone | Invented article and post, with their two faults | Old and new text side by side, and "no longer online" |
-| 7. Drill lab | Six rehearsals on the screen and in `npm run drill` | All pass with the guard on. With it off, only "Break nothing" passes |
-| 8. Whole system | The three clients, Codara and the circle of improvement | The four stages play in order |
+| 7. Check a real source | Choose a day, and the guard checks the official gazette live | The missing notices appear with their official links. A gazette that does not answer never looks like good news |
+| 8. Drill lab | Six rehearsals on the screen and in `npm run drill` | All pass with the guard on. With it off, only "Break nothing" passes |
 | 9. Final check | Limits, sources, README, phone and keyboard | The list below is complete |
 
 ## Details
@@ -26,6 +26,9 @@ Also test that the guard says nothing on a healthy reading, that it counts again
 The article and the post are drafted with Claude, reviewed by Sebastian. Both carry the label "invented example". Real articles have usage rights, and real posts belong to real people.
 
 ### Step 7
+It replaces the animation of the whole system, which was one more demonstration. The gazette sends a part alone when it has a single element, and a simple reader that expects lists loses it. The three situations still use saved copies, so they always work.
+
+### Step 8
 | What we break | What the guard must do |
 |---|---|
 | Remove pages 2 and 3 | Find the gap, recover, report |

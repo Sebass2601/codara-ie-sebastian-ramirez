@@ -43,7 +43,8 @@ flowchart TB
 | App skeleton | Ready: one page, its tests and the build. Run `npm install` and `npm run dev` with Node 22 |
 | Engine | Ready for lost pages, a changed article and a deleted post, checked by `npm test` |
 | Follow a reading | Ready: three questions, each with its story, played from what the engine did |
-| Drill lab and whole system | In progress, see [docs/PLAN.md](docs/PLAN.md) |
+| Check a real source now | Ready: choose a day, and the guard checks that day's official gazette of Spain, live |
+| Drill lab | In progress, see [docs/PLAN.md](docs/PLAN.md) |
 | Live link | [source-guard.codara.cloud](https://source-guard.codara.cloud). Each version is published by hand, so it may be one step behind this code |
 
 ## What this is not

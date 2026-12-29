@@ -30,6 +30,11 @@
   letter-spacing: -0.02em;
 }
 
+.header a {
+  margin-right: auto;
+  font-weight: 550;
+}
+
 .header span {
   color: var(--soft-ink);
 }

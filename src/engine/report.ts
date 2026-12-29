@@ -83,3 +83,34 @@ export function writeDocumentReport({ kind, finding, sentences }: DocumentFindin
     suggestion: 'Check the alerts that used the old text.',
   }
 }
+
+type GazetteFindings = { published: number; recovered: number; unread: number; alone: boolean }
+
+/** The report for the Codara team about one issue of the gazette. It names a shape only when every lost notice had it. */
+export function writeGazetteReport({ published, recovered, unread, alone }: GazetteFindings): TeamReport {
+  const missing = recovered + unread
+  if (missing === 0) {
+    return {
+      problem: 'The gazette answered, but no notice was found in it.',
+      certainty: 'suspected',
+      suggestion: 'Open the official page of that day, and compare it with the file.',
+    }
+  }
+
+  const problems = [`${missing} of ${published} notices did not arrive.`]
+  const sameShape = recovered > 0 && alone
+  if (sameShape) {
+    problems.push(`${recovered === 1 ? 'It' : 'Each one'} was in a part of the file with a single element, not a list.`)
+  }
+  if (unread > 0) problems.push(`${unread} could not be read from the file.`)
+
+  return {
+    problem: problems.join(' '),
+    certainty: 'confirmed',
+    missing,
+    recovered,
+    suggestion: sameShape
+      ? 'Make the reader accept a single element as well as a list. Then check the same day again.'
+      : 'Check why the reader missed them, and then check the same day again.',
+  }
+}

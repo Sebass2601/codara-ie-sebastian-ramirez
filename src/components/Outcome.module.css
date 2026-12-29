@@ -72,23 +72,6 @@
   fill: none;
 }
 
-.team dl {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 6px 22px;
-  margin: 0;
-  font-size: 16px;
-}
-
-.team dt {
-  color: var(--mist);
-}
-
-.team dd {
-  margin: 0;
-  font-weight: 550;
-}
-
 @media (max-width: 900px) {
   .sides {
     grid-template-columns: minmax(0, 1fr);

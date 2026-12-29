@@ -1,0 +1,16 @@
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 22px;
+  margin: 0;
+  font-size: 16px;
+}
+
+.facts dt {
+  color: var(--mist);
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 550;
+}

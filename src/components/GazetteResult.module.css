@@ -1,0 +1,162 @@
+.result {
+  margin-top: 40px;
+}
+
+.result h3 {
+  margin: 0;
+  font-size: clamp(25px, 2.6vw, 32px);
+  font-weight: 450;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.result > p {
+  max-width: 74ch;
+  margin: 10px 0 0;
+  text-wrap: pretty;
+}
+
+.result h4 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.sections {
+  padding: 20px 28px 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--mist-soft);
+}
+
+.sections ul,
+.lost ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sections li {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr) 84px;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.sections b {
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.squares {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 4px;
+  padding-top: 4px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 0 0 14px;
+  font-size: 15px;
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.squares i,
+.legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--teal);
+}
+
+/* Hollow, so that nobody has to rely on colour. */
+.squares i[data-found='guard'],
+.legend i[data-found='legend-guard'] {
+  border: 2px solid var(--orange);
+  background: var(--orange-soft);
+}
+
+.team {
+  padding: 24px 28px 26px;
+  border-radius: 16px;
+  background: var(--teal-deep);
+  color: var(--white);
+}
+
+.team p {
+  margin: 0;
+}
+
+.lost {
+  margin-top: 36px;
+}
+
+.lost li {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 2px 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.45;
+}
+
+.lost a {
+  overflow-wrap: anywhere;
+}
+
+.lost summary {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-weight: 550;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sections {
+    padding: 16px 16px 8px;
+  }
+
+  .sections li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+  }
+
+  .squares {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .team {
+    padding: 20px;
+  }
+
+  .lost li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
