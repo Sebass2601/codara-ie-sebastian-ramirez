@@ -28,6 +28,10 @@ One short entry when something is decided, rejected, measured or wrong. Newest a
 
 **TypeScript 6, not 7.** Next.js 16 uses version 6 by default and needs an extra setting for 7.
 
+**Correction.** The first reader never stopped if a source repeated itself forever. A deliberate break showed it. Now it gives an error after 100 pages, because an error is better than a partial list that looks complete.
+
+**The engine comes before publishing.** Sebastian asked if Codara Cloud could wait. The page will be published after step 4.
+
 ## Hours
 
 | Date | Work | Hours |

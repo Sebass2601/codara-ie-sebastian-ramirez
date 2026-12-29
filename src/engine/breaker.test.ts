@@ -1,0 +1,33 @@
+// Checks that the breaker damages only what the reader receives, and that the reader does not complain.
+import { expect, test } from 'vitest'
+import data from '../../data/contracts.json'
+import { breakSource } from './breaker'
+import { openList, readNew } from './reader'
+import { idsOf, inventedCopy } from './testing'
+import type { SavedCopy } from './types'
+
+const real = data as SavedCopy
+
+test('leaves 30 construction and 6 software contracts after losing two pages, without an error', () => {
+  const broken = breakSource(openList(real), 'lose-pages')
+  expect(idsOf(readNew(broken, real.bookmark.updated, 'construction'))).toHaveLength(30)
+  expect(idsOf(readNew(broken, real.bookmark.updated, 'software'))).toHaveLength(6)
+})
+
+test('loses pages of any other list too', () => {
+  const broken = breakSource(openList(inventedCopy), 'lose-pages')
+  expect(idsOf(readNew(broken, inventedCopy.bookmark.updated, 'construction'))).toEqual(['a'])
+})
+
+test('leaves the original complete, so that the guard can ask it again', () => {
+  const before = structuredClone(real)
+  const original = openList(real)
+  readNew(breakSource(original, 'lose-pages'), real.bookmark.updated, 'construction')
+  expect(idsOf(readNew(original, real.bookmark.updated, 'construction'))).toHaveLength(81)
+  expect(real).toEqual(before)
+})
+
+test('changes nothing when there is no fault', () => {
+  const healthy = breakSource(openList(real), 'none')
+  expect(idsOf(readNew(healthy, real.bookmark.updated, 'construction'))).toHaveLength(81)
+})

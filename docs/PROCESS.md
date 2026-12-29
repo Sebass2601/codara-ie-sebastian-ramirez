@@ -25,7 +25,8 @@ flowchart LR
 | 5. Measure | Counted the contracts on each page of a real list | 30 of 81 on the first page |
 | 6. Draw | Made a visual reference before any app code | [design/reference.html](../design/reference.html) |
 | 7. Build | Step 1 of the plan: the skeleton of the app, with a new look based on Codara's public website | A first page with real data, its tests and a build that passes |
-| 8. Continue | Next: publish the page, then the engine | [PLAN.md](PLAN.md) |
+| 8. Read and break | Step 3 of the plan: a reader that stops at the bookmark, and a breaker that hides pages from it | 81 and 20 contracts in a healthy reading, 30 and 6 after losing two pages, without an error |
+| 9. Continue | Next: the guard and its report, then publish the page | [PLAN.md](PLAN.md) |
 
 ## Questions that changed the design
 
