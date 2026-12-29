@@ -62,6 +62,14 @@ One short entry when something is decided, rejected, measured or wrong. Newest a
 
 **Correction.** Claude first thought that the page of each contract could be read live, because it answered "200, all fine". The page really said "Request Rejected". A good code is not proof that the information arrived.
 
+**A real failure became a drill.** The notice that arrives alone was found in the real gazette, and now it is the seventh rehearsal.
+
+**The drill does not trust the guard's words.** It compares the result with the original and the damaged copy.
+
+**Repeated contracts wait for a person.** The guard counts each one once, but it does not decide which copy is right.
+
+**A guard that stops with an error counts as a failure.** The other rehearsals still run.
+
 ## Hours
 
 | Date | Work | Hours |
