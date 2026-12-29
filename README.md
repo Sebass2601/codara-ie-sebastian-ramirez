@@ -43,7 +43,7 @@ flowchart TB
 | App skeleton | Ready: one page, its tests and the build. Run `npm install` and `npm run dev` with Node 22 |
 | Engine | Ready for lost pages: reader, breaker, guard and report, checked by `npm test`. The page does not use it yet |
 | Other faults, drill and interactive screens | In progress, see [docs/PLAN.md](docs/PLAN.md) |
-| Live link | Not published yet |
+| Live link | [source-guard.codara.cloud](https://source-guard.codara.cloud). It shows the first page only, until the interactive part is ready |
 
 ## What this is not
 

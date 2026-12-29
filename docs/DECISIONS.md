@@ -36,6 +36,10 @@ One short entry when something is decided, rejected, measured or wrong. Newest a
 
 **The report does not guess the cause.** It says what did not arrive and from which pages. Finding out why is the team's work.
 
+**Publishing is a separate step from pushing.** Automatic publishing is off, so that a push cannot break the link while someone is looking at it.
+
+**Measured on the live page:** visits take 0.3 to 0.7 seconds. The hosting adds a Cloudflare script that measures visits. It is not in our code.
+
 ## Hours
 
 | Date | Work | Hours |
