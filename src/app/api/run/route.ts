@@ -1,7 +1,7 @@
 // Runs the engine once and answers with the trace. It must refuse anything it does not know.
 import { run } from '../../../engine/run'
 import { CLIENTS, FAULTS, type ClientId, type Fault } from '../../../engine/types'
-import { savedCopy } from '../../savedCopy'
+import { examples, savedCopy } from '../../savedCopy'
 
 type Input = { client: ClientId; fault: Fault; guardOn: boolean }
 
@@ -11,7 +11,7 @@ export async function POST(request: Request) {
   if (!isInput(input)) {
     return Response.json({ error: 'Unknown client, fault or guard setting.' }, { status: 400 })
   }
-  return Response.json(run({ ...input, copy: savedCopy }))
+  return Response.json(run({ ...input, copy: savedCopy, examples }))
 }
 
 function isInput(input: unknown): input is Input {

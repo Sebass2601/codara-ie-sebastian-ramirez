@@ -1,5 +1,77 @@
-.words {
-  min-height: 176px;
+/* One row on a laptop, so that the panel below stays on the screen. */
+.situations {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-bottom: 20px;
+}
+
+.situations h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+
+.questions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--mist-soft);
+}
+
+.questions button {
+  padding: 6px 16px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: none;
+  color: var(--soft-ink);
+  font-size: 16px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.questions button:hover {
+  color: var(--ink);
+}
+
+.questions button[aria-pressed='true'] {
+  border-color: var(--line-strong);
+  background: var(--white);
+  color: var(--teal);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  gap: 48px;
+  min-height: 173px;
+}
+
+/* Quieter than the headline: it is for whoever wants to know how the step works. */
+.how {
+  align-self: start;
+  padding-left: 24px;
+  border-left: 1px solid var(--line-strong);
+}
+
+.how h2 {
+  margin: 0 0 4px;
+  color: var(--teal);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.how p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .words h1 {
@@ -13,11 +85,13 @@
 }
 
 .words p {
-  max-width: 74ch;
-  margin: 14px 0 0;
-  color: var(--soft-ink);
-  font-size: 18px;
-  line-height: 1.5;
+  max-width: 62ch;
+  margin: 12px 0 0;
+  font-size: 20px;
+  font-weight: 450;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
 }
 
 .controls {
@@ -25,7 +99,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  margin: 20px 0;
+  margin: 14px 0;
 }
 
 .main,
@@ -128,8 +202,13 @@
 }
 
 @media (max-width: 900px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
   .words {
-    min-height: 210px;
+    min-height: 180px;
   }
 }
 
@@ -140,9 +219,41 @@
     flex-direction: column;
   }
 
+  .situations {
+    margin-bottom: 10px;
+  }
+
+  .situations h2 {
+    font-size: 17px;
+  }
+
+  .questions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+  }
+
+  .questions button {
+    padding: 6px 4px;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
   /* Lets the headline stick to the whole story, and not only to its own box. */
+  .top,
   .words {
     display: contents;
+  }
+
+  /* The note goes after the panel, so that the panel stays close to the headline. */
+  .how {
+    order: 1;
+    margin-top: 16px;
+    padding-left: 16px;
+  }
+
+  .story > :last-child {
+    order: 2;
   }
 
   .words h1 {
@@ -158,16 +269,16 @@
   }
 
   .words p {
-    min-height: 96px;
+    min-height: 104px;
     margin: 4px 0 12px;
-    font-size: 16px;
+    font-size: 17px;
   }
 
   .controls {
     position: sticky;
     z-index: 3;
     bottom: 0;
-    order: 1;
+    order: 3;
     justify-content: space-between;
     gap: 6px;
     margin: 16px -16px 0;

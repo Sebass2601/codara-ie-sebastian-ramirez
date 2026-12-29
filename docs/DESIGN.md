@@ -65,10 +65,13 @@ One family, **Inter**, the same one that Codara's website uses. It is served by 
 - Headline: 450, 25 to 46 px, very tight spacing.
 - Section title: 500, 28 px.
 - Big count: 500, 64 px, with digits of equal width.
+- Description below the headline: 450, 20 px, in the main text colour.
+- Technical note: 16 px with a teal title, to the right of the headline. On a phone it goes after the panel.
 - Text: 400, 17 px. Nothing smaller than 14 px.
 
 ## Movement
 
+- A saved text travels from the original to PIOS in the same way, behind the guard.
 - Squares move only when a person presses something, or while the story is playing.
 - A square leaves its place in the list, passes the reader and the guard, and lands in PIOS. About 1.5 seconds, with a short delay between squares.
 - The count goes up as squares land. It never jumps ahead of them.
@@ -83,6 +86,7 @@ One family, **Inter**, the same one that Codara's website uses. It is served by 
 - Everything works with the keyboard, and the focus is visible.
 - Step changes are announced to screen readers.
 - Text contrast is at least 4.5 to 1.
+- In two versions of a text, the words "Old" and "New" say which is which. The colour only helps.
 - Selecting a square shows its title, public body, amount, deadline and official link.
 
 ## Avoid

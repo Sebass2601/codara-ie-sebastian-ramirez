@@ -7,7 +7,7 @@ export const CLIENTS = ['construction', 'software'] as const
 export type ClientId = (typeof CLIENTS)[number]
 
 /** What the breaker can do to a copy. Later steps add more. */
-export const FAULTS = ['none', 'lose-pages'] as const
+export const FAULTS = ['none', 'lose-pages', 'changed-article', 'deleted-post'] as const
 export type Fault = (typeof FAULTS)[number]
 
 export type Contract = {
@@ -36,21 +36,42 @@ export type SavedCopy = {
   contracts: Contract[]
 }
 
+/** One saved text: a news article or a post. */
+export type Document = {
+  kind: 'article' | 'post'
+  /** The topic it belongs to, as a client would say it. */
+  topic: string
+  heading: string
+  text: string
+  label: string
+}
+
+/** Anything that publishes texts. It answers null when the text does not exist, and fails when it cannot answer. */
+export type DocumentSource = { open(kind: Document['kind']): Document | null }
+
+/** The invented article, in two versions, and the invented post. */
+export type Examples = {
+  label: string
+  article: { title: string; before: string; after: string }
+  post: { author: string; text: string }
+}
+
 /** What a reader brought for one client, page by page. */
 export type Reading = { page: number; contracts: Contract[] }[]
 
 export type Certainty = 'confirmed' | 'suspected'
 
 /** How far a client can trust one topic. */
-export type TopicState = 'updating' | 'complete' | 'incomplete'
+export type TopicState = 'updating' | 'complete' | 'incomplete' | 'the original changed' | 'no longer online'
 
-/** What the Codara team receives. It holds counts and pages, never a client's contracts. */
+/** What the Codara team receives. It holds counts and pages, never what a client saved. */
 export type TeamReport = {
   problem: string
   certainty: Certainty
-  missing: number
-  recovered: number
   suggestion: string
+  /** Only for lists. */
+  missing?: number
+  recovered?: number
 }
 
 /** One thing that happened. A trace is an ordered list of these, and the screen only plays it. */
@@ -60,5 +81,8 @@ export type TraceStep =
   | { kind: 'stopped'; page: number }
   | { kind: 'compared'; published: number; saved: number; missing: string[] }
   | { kind: 'recovered'; page: number; ids: string[] }
+  | { kind: 'visited'; saved: Document; original: Document | null }
+  | { kind: 'changed'; before: string[]; after: string[] }
+  | { kind: 'gone' }
   | { kind: 'marked'; topic: string; state: TopicState }
   | { kind: 'reported'; report: TeamReport }

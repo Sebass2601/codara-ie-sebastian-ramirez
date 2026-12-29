@@ -1,6 +1,6 @@
 // Checks the words that the client and the team read.
 import { expect, test } from 'vitest'
-import { clientMessage, writeReport } from './report'
+import { clientMessage, documentMessage, writeDocumentReport, writeReport } from './report'
 
 test('tells the client, in calm words, how far the topic can be trusted', () => {
   expect(clientMessage({ state: 'complete', saved: 9, late: 0 })).toEqual({
@@ -50,4 +50,34 @@ test('says when the original could not be read far enough to be sure', () => {
   expect(both.problem).toBe(
     '3 contracts from page 2 did not arrive. The original list could not be read back to the last known update.',
   )
+})
+
+test('tells the client about a changed or deleted text without hiding the saved copy', () => {
+  expect(documentMessage({ topic: 'News', kind: 'article', state: null })).toEqual({
+    title: 'News: up to date',
+    text: 'The saved article is ready for you.',
+  })
+  expect(documentMessage({ topic: 'News', kind: 'article', state: 'the original changed' })).toEqual({
+    title: 'News: the original changed',
+    text: 'The new text is next to the one you had. Read it before you decide.',
+  })
+  expect(documentMessage({ topic: 'Social media', kind: 'post', state: 'no longer online' })).toEqual({
+    title: 'Social media: no longer online',
+    text: 'The original is gone. We keep the saved copy for you.',
+  })
+})
+
+test('tells the team what happened to a text, without its content', () => {
+  expect(writeDocumentReport({ kind: 'article', finding: 'changed', sentences: 1 }).problem).toBe(
+    '1 sentence of a saved article changed after it was read.',
+  )
+  expect(writeDocumentReport({ kind: 'article', finding: 'changed', sentences: 2 }).problem).toContain('2 sentences')
+  expect(writeDocumentReport({ kind: 'post', finding: 'gone', sentences: 0 })).toMatchObject({
+    problem: 'A saved post is no longer online.',
+    certainty: 'confirmed',
+  })
+  expect(writeDocumentReport({ kind: 'post', finding: 'no answer', sentences: 0 })).toMatchObject({
+    problem: 'The source of a saved post did not answer.',
+    certainty: 'suspected',
+  })
 })

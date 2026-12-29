@@ -41,10 +41,10 @@ flowchart TB
 |---|---|
 | Visual reference | Ready: download `design/reference.html` and open it in a browser. Its results are written by hand, and its colours are the first version |
 | App skeleton | Ready: one page, its tests and the build. Run `npm install` and `npm run dev` with Node 22 |
-| Engine | Ready for lost pages: reader, breaker, guard and report, checked by `npm test` |
-| Follow a reading | Ready: the story on the screen, played from what the engine did |
-| Other faults, drill lab and whole system | In progress, see [docs/PLAN.md](docs/PLAN.md) |
-| Live link | [source-guard.codara.cloud](https://source-guard.codara.cloud). It shows the first page only, until the interactive part is ready |
+| Engine | Ready for lost pages, a changed article and a deleted post, checked by `npm test` |
+| Follow a reading | Ready: three questions, each with its story, played from what the engine did |
+| Drill lab and whole system | In progress, see [docs/PLAN.md](docs/PLAN.md) |
+| Live link | [source-guard.codara.cloud](https://source-guard.codara.cloud). Each version is published by hand, so it may be one step behind this code |
 
 ## What this is not
 

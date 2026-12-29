@@ -3,17 +3,22 @@ import { Limits } from '../components/Limits'
 import { SourceNote } from '../components/SourceNote'
 import { Story } from '../components/Story'
 import { run } from '../engine/run'
-import type { ClientId } from '../engine/types'
+import type { ClientId, Fault } from '../engine/types'
 import styles from './page.module.css'
-import { savedCopy } from './savedCopy'
+import { examples, savedCopy } from './savedCopy'
 
 const CLIENT: ClientId = 'construction'
 
 /** The page that opens first. */
 export default function Page() {
   const contracts = savedCopy.contracts.filter(({ sector }) => sector === CLIENT)
-  // The first run comes with the page, so the story is ready without waiting.
-  const firstTrace = run({ copy: savedCopy, client: CLIENT, fault: 'lose-pages', guardOn: true })
+  // The first runs come with the page, so each story is ready without waiting.
+  const firstRun = (fault: Fault) => run({ copy: savedCopy, examples, client: CLIENT, fault, guardOn: true })
+  const firstTraces = {
+    'lose-pages': firstRun('lose-pages'),
+    'changed-article': firstRun('changed-article'),
+    'deleted-post': firstRun('deleted-post'),
+  }
 
   return (
     <div className={styles.page}>
@@ -23,7 +28,7 @@ export default function Page() {
       </header>
 
       <main>
-        <Story client={CLIENT} contracts={contracts} firstTrace={firstTrace} />
+        <Story client={CLIENT} contracts={contracts} firstTraces={firstTraces} />
 
         <div className={styles.about}>
           <section aria-labelledby="limits">
@@ -37,8 +42,8 @@ export default function Page() {
               and public, and &quot;open&quot; is the status that the source gave them. The clients are invented.
             </p>
             <p>
-              The pages are lost on purpose, on a saved copy, to show what the guard does. This first version checks one
-              thing: whether contracts are missing.
+              Everything that fails here is broken on purpose, on saved copies, to show what the guard does. The article
+              and the post are invented examples too.
             </p>
           </section>
         </div>

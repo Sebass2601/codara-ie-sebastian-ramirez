@@ -1,4 +1,4 @@
-// Writes dates and amounts the same way everywhere. It must not change the hour that the source gave.
+// Reads and writes text, dates and amounts the same way everywhere. It must not change the hour that the source gave.
 
 /** A date such as "28 December 2026". The file already holds Madrid time, so it is read and shown as UTC. */
 export const day = (date: string) =>
@@ -15,3 +15,9 @@ export const dayAndHour = (date: string) => `${day(date)} at ${date.slice(11, 16
 /** An amount in euros, without cents. */
 export const euros = (amount: number) =>
   new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(amount)
+
+/** The title and the sentences of a text, without extra spaces. */
+export function sentencesOf({ heading, text }: { heading: string; text: string }) {
+  const parts = new Intl.Segmenter('en', { granularity: 'sentence' }).segment(text.replace(/\s+/g, ' '))
+  return [heading, ...Array.from(parts, ({ segment }) => segment.trim()).filter(Boolean)]
+}

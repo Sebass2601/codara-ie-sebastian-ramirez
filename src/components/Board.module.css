@@ -8,7 +8,7 @@
   grid-template-columns: minmax(0, 1fr) 136px 136px minmax(0, 1fr);
   gap: 28px;
   align-items: center;
-  padding: 28px;
+  padding: 20px 28px 24px;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--mist-soft);
@@ -34,8 +34,7 @@
 
 .board p {
   margin: 2px 0 0;
-  color: var(--soft-ink);
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .page {
@@ -167,6 +166,7 @@ button.square:focus-visible {
 
 .board .count {
   margin: 12px 0 16px;
+  color: var(--soft-ink);
   font-size: 19px;
   font-variant-numeric: tabular-nums;
 }

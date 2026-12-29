@@ -1,5 +1,5 @@
 // Invented lists for the tests, so that the engine is never tested only with the real copy.
-import type { ClientId, Contract, Reading, SavedCopy } from './types'
+import type { ClientId, Contract, Examples, Reading, SavedCopy } from './types'
 
 /** An invented contract. */
 export function contract(id: string, page: number, updated: string, sector: ClientId = 'construction'): Contract {
@@ -26,3 +26,10 @@ export const inventedCopy: SavedCopy = {
 
 /** The ids of every contract in a reading. */
 export const idsOf = (reading: Reading) => reading.flatMap(({ contracts }) => contracts.map(({ id }) => id))
+
+/** An invented article that changes in one sentence, and an invented post. */
+export const inventedExamples: Examples = {
+  label: 'invented example',
+  article: { title: 'Title', before: 'One. Two.', after: 'One. Three.' },
+  post: { author: 'Author', text: 'Four.' },
+}

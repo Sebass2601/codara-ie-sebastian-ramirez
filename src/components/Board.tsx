@@ -3,12 +3,8 @@
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import type { Scene } from '../engine/story'
 import type { ClientId, Contract } from '../engine/types'
+import { CLIENT } from './clients'
 import styles from './Board.module.css'
-
-const CLIENT: Record<ClientId, { pios: string; who: string }> = {
-  construction: { pios: 'PIOS of client A', who: 'A construction company' },
-  software: { pios: 'PIOS of client B', who: 'A software company' },
-}
 
 const TRAVEL_MS = 1500
 const DELAY_MS = 18

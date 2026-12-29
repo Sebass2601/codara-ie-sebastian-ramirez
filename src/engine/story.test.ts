@@ -3,13 +3,13 @@ import { expect, test } from 'vitest'
 import data from '../../data/contracts.json'
 import { run } from './run'
 import { tellStory } from './story'
-import { inventedCopy } from './testing'
+import { inventedCopy, inventedExamples as examples } from './testing'
 import type { Fault, SavedCopy, TraceStep } from './types'
 
 const real = data as SavedCopy
 
 const story = (guardOn: boolean, fault: Fault = 'lose-pages', copy = real) =>
-  tellStory(run({ copy, client: 'construction', fault, guardOn }), copy.contracts, 'construction')
+  tellStory(run({ copy, examples, client: 'construction', fault, guardOn }), copy.contracts, 'construction')
 
 test('tells the six scenes of a gap that is found and recovered', () => {
   expect(story(true).map(({ headline }) => headline)).toEqual([

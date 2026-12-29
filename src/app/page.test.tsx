@@ -33,3 +33,16 @@ test('says what the guard cannot catch', () => {
     expect(html).toContain(limit)
   }
 })
+
+test('offers the three questions that the guard asks', () => {
+  for (const question of ['Is anything missing?', 'Has it changed?', 'Does it still exist?']) expect(html).toContain(question)
+})
+
+test('explains the first scene next to its headline', () => {
+  expect(html).toContain('Where the data comes from')
+})
+
+test('introduces the questions and the two views with a header', () => {
+  expect(html).toContain('Situations that can happen')
+  expect(html).toContain('<h2>What each one would see in PIOS</h2>')
+})

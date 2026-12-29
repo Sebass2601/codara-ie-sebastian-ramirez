@@ -1,30 +1,55 @@
 'use client'
-// Plays the story: which scene is on the screen, and whether the guard is on. It must not decide any result.
+// Plays the stories: which question, which scene, and whether the guard is on. It must not decide any result.
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { tellDocumentStory } from '../engine/documentStory'
 import { tellStory } from '../engine/story'
-import type { ClientId, Contract, TraceStep } from '../engine/types'
-import { Board } from './Board'
-import { ContractDetail } from './ContractDetail'
+import type { ClientId, Contract, Fault, TraceStep } from '../engine/types'
+import { ContractsStage } from './ContractsStage'
+import { DocumentBoard } from './DocumentBoard'
 import { Outcome } from './Outcome'
 import styles from './Story.module.css'
 
-// Long enough to read the longest scene.
-const SCENE_MS = 6000
+// Long enough to read a scene and most of its note. Anyone can pause.
+const SCENE_MS = 9000
 
-type Props = { client: ClientId; contracts: Contract[]; firstTrace: TraceStep[] }
+type Question = Exclude<Fault, 'none'>
 
-/** The whole story of one reading, with its buttons. */
-export function Story({ client, contracts, firstTrace }: Props) {
-  const [trace, setTrace] = useState(firstTrace)
+const QUESTIONS: { fault: Question; ask: string }[] = [
+  { fault: 'lose-pages', ask: 'Is anything missing?' },
+  { fault: 'changed-article', ask: 'Has it changed?' },
+  { fault: 'deleted-post', ask: 'Does it still exist?' },
+]
+
+type Props = {
+  client: ClientId
+  contracts: Contract[]
+  /** The first run of each question, with the guard on. */
+  firstTraces: Record<Question, TraceStep[]>
+}
+
+/** The three questions that the guard asks, each with its story and its buttons. */
+export function Story({ client, contracts, firstTraces }: Props) {
+  const [question, setQuestion] = useState<Question>('lose-pages')
+  const [trace, setTrace] = useState(firstTraces['lose-pages'])
   const [guardOn, setGuardOn] = useState(true)
+  // Where the person has just put the switch. It moves at once, and the story waits for the engine.
+  const [asked, setAsked] = useState<boolean | null>(null)
+  const switchOn = asked ?? guardOn
   const [index, setIndex] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [failed, setFailed] = useState(false)
-  const [picked, setPicked] = useState<Contract | null>(null)
-  // The last position that the person asked for. It keeps quick presses in order.
-  const wanted = useRef(true)
+  // The last thing that the person asked for. An older answer that arrives late is ignored.
+  const wanted = useRef({ question, guardOn: true })
 
-  const scenes = useMemo(() => tellStory(trace, contracts, client), [trace, contracts, client])
+  const contractScenes = useMemo(
+    () => (question === 'lose-pages' ? tellStory(trace, contracts, client) : null),
+    [question, trace, contracts, client],
+  )
+  const documentScenes = useMemo(
+    () => (question === 'lose-pages' ? null : tellDocumentStory(trace)),
+    [question, trace],
+  )
+  const scenes = contractScenes ?? documentScenes!
   const last = scenes.length - 1
   // The story is shorter without the guard, so the position may be beyond its end.
   const current = Math.min(index, last)
@@ -52,34 +77,64 @@ export function Story({ client, contracts, firstTrace }: Props) {
     setPlaying(next < last)
   }
 
+  function choose(next: Question) {
+    wanted.current = { question: next, guardOn: true }
+    goTo(0)
+    setFailed(false)
+    setQuestion(next)
+    setGuardOn(true)
+    setAsked(null)
+    setTrace(firstTraces[next])
+  }
+
   async function switchGuard() {
-    const next = !wanted.current
-    wanted.current = next
+    const request = { question, guardOn: !wanted.current.guardOn }
+    wanted.current = request
+    setAsked(request.guardOn)
     goTo(current)
     try {
       const response = await fetch('/api/run', {
         method: 'POST',
-        body: JSON.stringify({ client, fault: 'lose-pages', guardOn: next }),
+        body: JSON.stringify({ client, fault: question, guardOn: request.guardOn }),
       })
       if (!response.ok) throw new Error('The engine did not answer')
       const answer: TraceStep[] = await response.json()
-      // A newer press has replaced this one.
-      if (wanted.current !== next) return
+      if (wanted.current !== request) return
       setTrace(answer)
-      setGuardOn(next)
+      setGuardOn(request.guardOn)
+      setAsked(null)
       setFailed(false)
     } catch {
+      if (wanted.current !== request) return
       // The screen still shows the last real result, so the switch goes back to it.
-      wanted.current = guardOn
+      wanted.current = { question, guardOn }
+      setAsked(null)
       setFailed(true)
     }
   }
 
   return (
     <section className={styles.story} aria-label="Follow a reading">
-      <div className={styles.words} aria-live="polite">
-        <h1>{scene.headline}</h1>
-        <p>{scene.text}</p>
+      <div className={styles.situations}>
+        <h2 id="situations">Situations that can happen</h2>
+        <div className={styles.questions} role="group" aria-labelledby="situations">
+          {QUESTIONS.map(({ fault, ask }) => (
+            <button type="button" key={fault} aria-pressed={fault === question} onClick={() => choose(fault)}>
+              {ask}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className={styles.top}>
+        <div className={styles.words} aria-live="polite">
+          <h1>{scene.headline}</h1>
+          <p>{scene.text}</p>
+        </div>
+        <aside className={styles.how}>
+          <h2>{scene.how.title}</h2>
+          <p>{scene.how.text}</p>
+        </aside>
       </div>
 
       <div className={styles.controls}>
@@ -104,9 +159,9 @@ export function Story({ client, contracts, firstTrace }: Props) {
             </li>
           ))}
         </ol>
-        <button type="button" role="switch" aria-checked={guardOn} className={styles.switch} onClick={switchGuard}>
+        <button type="button" role="switch" aria-checked={switchOn} className={styles.switch} onClick={switchGuard}>
           <i aria-hidden="true" />
-          {guardOn ? 'Guard on' : 'Guard off'}
+          {switchOn ? 'Guard on' : 'Guard off'}
         </button>
       </div>
       {failed && (
@@ -115,8 +170,11 @@ export function Story({ client, contracts, firstTrace }: Props) {
         </p>
       )}
 
-      <Board client={client} contracts={contracts} scene={scene} picked={picked} onPick={setPicked} />
-      <ContractDetail contract={picked} />
+      {contractScenes ? (
+        <ContractsStage client={client} contracts={contracts} scene={contractScenes[current]} />
+      ) : (
+        <DocumentBoard key={question} client={client} scene={documentScenes![current]} />
+      )}
       <Outcome scene={scene} />
     </section>
   )

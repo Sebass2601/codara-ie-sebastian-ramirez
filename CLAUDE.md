@@ -64,6 +64,8 @@ src/engine/guard.ts      compares, recovers, marks
 src/engine/report.ts     what the client sees and what the team receives
 src/engine/run.ts        joins the parts and returns a trace
 src/engine/story.ts      turns the trace into scenes for the screen
+src/engine/documentStory.ts  the same, for the article and the post
+src/engine/howItWorks.ts the short technical note of each scene
 src/engine/format.ts     writes dates and amounts
 src/engine/drill.ts      runs every rehearsal
 src/app/                 pages and API routes
@@ -90,7 +92,10 @@ type TraceStep =
   | { kind: 'stopped'; page: number }
   | { kind: 'compared'; published: number; saved: number; missing: string[] }
   | { kind: 'recovered'; page: number; ids: string[] }
-  | { kind: 'marked'; topic: string; state: 'updating' | 'complete' | 'incomplete' }
+  | { kind: 'visited'; saved: Document; original: Document | null }
+  | { kind: 'changed'; before: string[]; after: string[] }
+  | { kind: 'gone' }
+  | { kind: 'marked'; topic: string; state: TopicState }
   | { kind: 'reported'; report: TeamReport }
 ```
 

@@ -13,6 +13,13 @@ test('returns the trace', async () => {
   expect(trace.at(-1)).toMatchObject({ kind: 'reported' })
 })
 
+test('runs the changed article and the deleted post too', async () => {
+  for (const [fault, kind] of [['changed-article', 'changed'], ['deleted-post', 'gone']]) {
+    const trace = await (await post(JSON.stringify({ ...good, fault }))).json()
+    expect(trace[1].kind).toBe(kind)
+  }
+})
+
 test.each([
   ['an unknown client', JSON.stringify({ ...good, client: 'food' })],
   ['an unknown fault', JSON.stringify({ ...good, fault: 'delete-everything' })],

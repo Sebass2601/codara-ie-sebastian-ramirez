@@ -29,7 +29,8 @@ flowchart LR
 | 9. Guard and report | Step 4 of the plan: a guard that compares, recovers, counts again and reports | 30 returns to 81, and 6 to 20. Without the guard they stay at 30 and 6, without an error |
 | 10. Publish | Step 2 of the plan, after the engine: the first page on Codara Cloud | [A public link](https://source-guard.codara.cloud). A push does not change it: each new version is published by hand |
 | 11. Show | Step 5 of the plan: six scenes played from the trace, with the guard on or off | A person can follow the 51 missing contracts on a laptop or a phone |
-| 12. Continue | Next: changed and deleted information, then the drill lab | [PLAN.md](PLAN.md) |
+| 12. Changed and gone | Step 6 of the plan: an invented article that changes one date, and an invented post that disappears | The old and the new text side by side, and a saved copy marked "no longer online" |
+| 13. Continue | Next: the drill lab | [PLAN.md](PLAN.md) |
 
 ## Questions that changed the design
 
@@ -40,6 +41,7 @@ flowchart LR
 | Why not add what is missing? | The guard recovers it, and still reports |
 | Do other sources cause more problems? | Three questions instead of one source |
 | Is the drill internal? | Yes: one drill, inside Codara, on copies |
+| How does the guard find out, and why tell the team? | Every step has a short technical note. It says what this demo does, and what a real PIOS would do |
 
 ## How the parts work together
 
@@ -68,6 +70,7 @@ sequenceDiagram
 - **The counts:** taken by a program from the official list, not by hand.
 - **The visual reference:** opened at desktop and phone size, without errors.
 - **The guard:** tested on this list and on an invented one. It was also broken on purpose in nine ways, and the tests noticed every one.
+- **The two texts:** broken on purpose in eleven ways. The tests noticed ten. The one they missed was removing the label "invented example", so it now has its own test.
 - **Not checked yet:** the guard on a live source. It has only read saved copies.
 
 ## Where each thing is written

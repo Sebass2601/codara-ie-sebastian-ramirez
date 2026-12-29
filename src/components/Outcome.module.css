@@ -1,9 +1,16 @@
 /* Light is what the client can see. Dark is inside Codara. */
-.outcome {
+.sides {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
-  margin-top: 12px;
+}
+
+.outcome > h2 {
+  margin: 28px 0 14px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
 }
 
 .client,
@@ -23,7 +30,7 @@
   color: var(--white);
 }
 
-.outcome h2 {
+.outcome h3 {
   margin: 0 0 16px;
   font-size: 18px;
   font-weight: 600;
@@ -83,7 +90,7 @@
 }
 
 @media (max-width: 900px) {
-  .outcome {
+  .sides {
     grid-template-columns: minmax(0, 1fr);
   }
 

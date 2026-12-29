@@ -1,5 +1,5 @@
 // Reads a public list page by page, as a client's PIOS would. It must not check whether something is missing.
-import { MAX_PAGES, type ClientId, type Reading, type SavedCopy, type Source } from './types'
+import { MAX_PAGES, type ClientId, type DocumentSource, type Examples, type Reading, type SavedCopy, type Source } from './types'
 
 /** Turns a saved copy into a list that can be read one page at a time. */
 export function openList(copy: SavedCopy): Source {
@@ -32,4 +32,14 @@ export function readNew(source: Source, bookmark: string, client: ClientId): Rea
   }
 
   return reading
+}
+
+/** Turns the invented examples into a source that can be asked for one text. */
+export function openExamples({ label, article, post }: Examples): DocumentSource {
+  return {
+    open(kind) {
+      if (kind === 'article') return { kind, topic: 'News', heading: article.title, text: article.before, label }
+      return { kind, topic: 'Social media', heading: post.author, text: post.text, label }
+    },
+  }
 }
