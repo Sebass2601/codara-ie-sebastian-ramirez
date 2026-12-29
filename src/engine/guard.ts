@@ -29,11 +29,22 @@ export function checkReading({ source, bookmark, client, saved }: Check): TraceS
   const mark = (state: TopicState): TraceStep => ({ kind: 'marked', topic: TOPIC, state })
 
   const missing = missingIds()
-  // The only silent ending: the whole list was seen, and all of it was saved.
-  if (missing.length === 0 && reachedBookmark) return [compare(), mark('complete')]
-
-  const steps = [compare(), mark('updating')]
+  const repeated = repeatedIds(saved)
+  // Only a person can say if a repeated contract is a mistake, so it waits instead of raising the count.
+  const held: TraceStep[] = repeated.length > 0 ? [{ kind: 'held', ids: repeated }] : []
+  const report = (recovered: number): TraceStep => ({
+    kind: 'reported',
+    report: writeReport({ missingByPage, recovered, reachedBookmark, repeated: repeated.length, nothingArrived: saved.length === 0 }),
+  })
   const missingByPage = countByPage(missing, published)
+
+  if (missing.length === 0 && reachedBookmark) {
+    // The only silent ending: the whole list was seen, and each contract was saved once.
+    if (repeated.length === 0) return [compare(), mark('complete')]
+    return [compare(), ...held, mark('being checked'), report(0)]
+  }
+
+  const steps = [compare(), ...held, mark('updating')]
 
   for (const page of missingByPage.keys()) {
     const ids = (ask(() => source.readPage(page))?.contracts ?? []).map(({ id }) => id).filter((id) => missing.includes(id))
@@ -44,11 +55,11 @@ export function checkReading({ source, bookmark, client, saved }: Check): TraceS
 
   // Count again: having tried to recover is not proof that everything arrived.
   const stillMissing = missingIds().length
-  steps.push(compare(), mark(stillMissing === 0 && reachedBookmark ? 'complete' : 'incomplete'))
+  const allArrived = stillMissing === 0 && reachedBookmark
+  steps.push(compare(), mark(!allArrived ? 'incomplete' : repeated.length > 0 ? 'being checked' : 'complete'))
 
   // Report even if all was recovered, because the cause may still be there.
-  const recovered = missing.length - stillMissing
-  steps.push({ kind: 'reported', report: writeReport({ missingByPage, recovered, reachedBookmark }) })
+  steps.push(report(missing.length - stillMissing))
   return steps
 }
 
@@ -78,6 +89,11 @@ function ask<Answer>(question: () => Answer): Answer | undefined {
   } catch {
     return undefined
   }
+}
+
+function repeatedIds(contracts: Contract[]) {
+  const ids = contracts.map(({ id }) => id)
+  return [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))]
 }
 
 function countByPage(ids: string[], pageOf: Map<string, number>) {

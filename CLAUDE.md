@@ -57,6 +57,7 @@ npm start          # production server. Reads the PORT variable
 ```
 data/contracts.json      real public contracts, saved copy
 data/examples.json       invented article and post (step 6)
+data/gazette.json        invented gazette, only for the drill
 src/engine/types.ts      shared types
 src/engine/reader.ts     brings the contracts in
 src/engine/breaker.ts    damages a copy, only for the demo and the drill
@@ -71,6 +72,8 @@ src/engine/gazetteGuard.ts   finds what that reader lost
 src/app/gazette.ts       downloads one day of the gazette. The only file that uses the internet
 src/engine/format.ts     writes dates and amounts
 src/engine/drill.ts      runs every rehearsal
+scripts/drill.mjs        the drill in the terminal
+.codara/verify.json      tells Codara Studio when to run the drill
 src/app/                 pages and API routes
 src/components/          the visual parts
 design/reference.html    interactive visual reference
@@ -95,6 +98,7 @@ type TraceStep =
   | { kind: 'stopped'; page: number }
   | { kind: 'compared'; published: number; saved: number; missing: string[] }
   | { kind: 'recovered'; page: number; ids: string[] }
+  | { kind: 'held'; ids: string[] }
   | { kind: 'visited'; saved: Document; original: Document | null }
   | { kind: 'changed'; before: string[]; after: string[] }
   | { kind: 'gone' }

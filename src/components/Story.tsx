@@ -12,7 +12,7 @@ import styles from './Story.module.css'
 // Long enough to read a scene and most of its note. Anyone can pause.
 const SCENE_MS = 9000
 
-type Question = Exclude<Fault, 'none'>
+type Question = Extract<Fault, 'lose-pages' | 'changed-article' | 'deleted-post'>
 
 const QUESTIONS: { fault: Question; ask: string }[] = [
   { fault: 'lose-pages', ask: 'Is anything missing?' },

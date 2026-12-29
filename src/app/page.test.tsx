@@ -56,3 +56,9 @@ test('leads to the real check from the top of the page', () => {
   expect(html).toContain('<a href="#real">Check a real source</a>')
   expect(html).toContain('id="real"')
 })
+
+test('lists the seven rehearsals of the drill before anyone runs it, without a result', () => {
+  expect(html).toContain('Who checks the guard?')
+  expect(html.match(/data-rehearsal=/g)).toHaveLength(7)
+  expect(html).not.toMatch(/Passed|Failed/)
+})

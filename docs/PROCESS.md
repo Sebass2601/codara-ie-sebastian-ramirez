@@ -31,7 +31,8 @@ flowchart LR
 | 11. Show | Step 5 of the plan: six scenes played from the trace, with the guard on or off | A person can follow the 51 missing contracts on a laptop or a phone |
 | 12. Changed and gone | Step 6 of the plan: an invented article that changes one date, and an invented post that disappears | The old and the new text side by side, and a saved copy marked "no longer online" |
 | 13. Check a real source | Sebastian asked if a demo on saved copies was enough. Now the guard also reads the official gazette live | On 29 December, a simple reader misses 40 of 220 notices, including all 6 laws and general rules |
-| 14. Continue | Next: the drill lab | [PLAN.md](PLAN.md) |
+| 14. Prove the guard | Step 8 of the plan: a drill that breaks saved copies in seven ways | All seven pass with the guard, and only "Break nothing" passes without it. The last failure came from the real gazette |
+| 15. Continue | Next: the final check | [PLAN.md](PLAN.md) |
 
 ## Questions that changed the design
 
@@ -74,6 +75,8 @@ sequenceDiagram
 - **The guard:** tested on this list and on an invented one. It was also broken on purpose in nine ways, and the tests noticed every one.
 - **The two texts:** broken on purpose in eleven ways. The tests noticed ten. The one they missed was removing the label "invented example", so it now has its own test.
 - **The live check:** its numbers for 28 and 29 December match a separate count with another program. Nine deliberate breaks: the tests noticed eight, and the ninth showed a line that was not needed.
+- **The drill:** ten deliberate breaks, and the tests noticed all of them. Seven damaged the guard, and the drill noticed each one by itself.
+- **The file for Codara Studio:** `.codara/verify.json` follows the rules in their public code, and its command runs in a clean copy. It has not run inside Codara Studio.
 - **Not checked yet:** the contract list, live. It is too slow for a page.
 
 ## Where each thing is written

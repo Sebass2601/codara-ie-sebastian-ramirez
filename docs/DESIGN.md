@@ -18,7 +18,7 @@ The look follows Codara's public website, so that the demo feels at home next to
 | **Drill lab** | How do we know that the guard still works? | Run the drills, guard on or off |
 | **Check a real source** | Does a simple reader lose anything in a real source today? | Choose a day and check it |
 
-"Follow a reading" opens first. Jorge and Etienne may open the link alone, without anyone explaining it, so the headline of each step must tell the story by itself.
+"Follow a reading" opens first. The reviewers may open the link alone, without anyone explaining it, so the headline of each step must tell the story by itself.
 
 ## The story, step by step
 

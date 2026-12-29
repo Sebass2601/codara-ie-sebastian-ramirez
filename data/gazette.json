@@ -1,0 +1,94 @@
+{
+  "label": "invented example",
+  "data": {
+    "sumario": {
+      "diario": [
+        {
+          "sumario_diario": {
+            "identificador": "BOE-S-2030-1"
+          },
+          "seccion": [
+            {
+              "codigo": "1",
+              "nombre": "I. Disposiciones generales",
+              "departamento": [
+                {
+                  "nombre": "Ministry A",
+                  "epigrafe": [
+                    {
+                      "nombre": "Taxes",
+                      "item": [
+                        {
+                          "identificador": "BOE-A-2030-1",
+                          "titulo": "A new law about taxes (invented example)",
+                          "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2030-1",
+                          "url_xml": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2030-1"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "nombre": "Ministry B",
+                  "epigrafe": [
+                    {
+                      "nombre": "Energy",
+                      "item": [
+                        {
+                          "identificador": "BOE-A-2030-2",
+                          "titulo": "A new price for energy (invented example)",
+                          "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2030-2",
+                          "url_xml": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2030-2"
+                        },
+                        {
+                          "identificador": "BOE-A-2030-3",
+                          "titulo": "A new rule for solar panels (invented example)",
+                          "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2030-3",
+                          "url_xml": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2030-3"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "codigo": "5A",
+              "nombre": "V. Anuncios. - A. Contratación del Sector Público",
+              "departamento": [
+                {
+                  "nombre": "Ministry A",
+                  "item": [
+                    {
+                      "identificador": "BOE-A-2030-4",
+                      "titulo": "A contract to repair a road (invented example)",
+                      "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2030-4",
+                      "url_xml": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2030-4"
+                    },
+                    {
+                      "identificador": "BOE-A-2030-5",
+                      "titulo": "A contract to clean a school (invented example)",
+                      "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2030-5",
+                      "url_xml": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2030-5"
+                    }
+                  ]
+                },
+                {
+                  "nombre": "Ministry B",
+                  "item": [
+                    {
+                      "identificador": "BOE-A-2030-6",
+                      "titulo": "A contract for new computers (invented example)",
+                      "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2030-6",
+                      "url_xml": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2030-6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

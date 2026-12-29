@@ -37,6 +37,26 @@ test('is not fooled by a repeated contract that hides a missing one', () => {
   expect(check([a, a])[0]).toEqual({ kind: 'compared', published: 2, saved: 1, missing: ['b'] })
 })
 
+test('counts each contract once, and holds the repeated ones for a person', () => {
+  const steps = check([a, a, b])
+  expect(steps.slice(0, 3)).toEqual([
+    { kind: 'compared', published: 2, saved: 2, missing: [] },
+    { kind: 'held', ids: ['a'] },
+    { kind: 'marked', topic: 'Public contracts', state: 'being checked' },
+  ])
+  expect(reports(steps)).toMatchObject([{ certainty: 'confirmed', problem: '1 contract arrived more than once.' }])
+})
+
+test('does not call the topic complete when it recovered a gap but still holds repeated contracts', () => {
+  const steps = check([a, a])
+  expect(states(steps)).toEqual(['updating', 'being checked'])
+  expect(reports(steps)[0].problem).toBe('1 contract from page 3 did not arrive. 1 contract arrived more than once.')
+})
+
+test('says that nothing arrived, and not that nothing happened', () => {
+  expect(reports(check([]))[0].problem).toBe('Nothing arrived, but the list has 2 contracts.')
+})
+
 test('says "incomplete" when the missing page cannot be read again', () => {
   let visits = 0
   const steps = check([a], {

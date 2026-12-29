@@ -6,8 +6,8 @@ export const MAX_PAGES = 100
 export const CLIENTS = ['construction', 'software'] as const
 export type ClientId = (typeof CLIENTS)[number]
 
-/** What the breaker can do to a copy. Later steps add more. */
-export const FAULTS = ['none', 'lose-pages', 'changed-article', 'deleted-post'] as const
+/** What the breaker can do to a copy. */
+export const FAULTS = ['none', 'lose-pages', 'empty-answer', 'repeated-page', 'changed-article', 'deleted-post'] as const
 export type Fault = (typeof FAULTS)[number]
 
 export type Contract = {
@@ -62,7 +62,13 @@ export type Reading = { page: number; contracts: Contract[] }[]
 export type Certainty = 'confirmed' | 'suspected'
 
 /** How far a client can trust one topic. */
-export type TopicState = 'updating' | 'complete' | 'incomplete' | 'the original changed' | 'no longer online'
+export type TopicState =
+  | 'updating'
+  | 'complete'
+  | 'incomplete'
+  | 'being checked'
+  | 'the original changed'
+  | 'no longer online'
 
 /** What the Codara team receives. It holds counts and pages, never what a client saved. */
 export type TeamReport = {
@@ -81,6 +87,7 @@ export type TraceStep =
   | { kind: 'stopped'; page: number }
   | { kind: 'compared'; published: number; saved: number; missing: string[] }
   | { kind: 'recovered'; page: number; ids: string[] }
+  | { kind: 'held'; ids: string[] }
   | { kind: 'visited'; saved: Document; original: Document | null }
   | { kind: 'changed'; before: string[]; after: string[] }
   | { kind: 'gone' }

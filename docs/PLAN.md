@@ -11,7 +11,7 @@ One step at a time. Each step ends with something you can see or run. The demo c
 | 5. Follow a reading | The full story on the screen, played from the trace | A person who knows nothing about it can explain it back. **Good enough to submit** |
 | 6. Changed and gone | Invented article and post, with their two faults | Old and new text side by side, and "no longer online" |
 | 7. Check a real source | Choose a day, and the guard checks the official gazette live | The missing notices appear with their official links. A gazette that does not answer never looks like good news |
-| 8. Drill lab | Six rehearsals on the screen and in `npm run drill` | All pass with the guard on. With it off, only "Break nothing" passes |
+| 8. Drill lab | Seven rehearsals on the screen and in `npm run drill` | All pass with the guard on. With it off, only "Break nothing" passes |
 | 9. Final check | Limits, sources, README, phone and keyboard | The list below is complete |
 
 ## Details
@@ -36,6 +36,7 @@ It replaces the animation of the whole system, which was one more demonstration.
 | Send page 1 twice | Count each contract once and hold the false increase |
 | Change one sentence in an article | Show the old and the new version |
 | Delete a post | Keep the copy and say that it is no longer online |
+| Send a notice alone, not in a list | Find it anyway and report it. This failure comes from the real gazette |
 | Break nothing | Stay silent |
 
 Add `.codara/verify.json` so that Codara Studio could run the drill when the engine changes. Check its format against the public `codara-studio` repository, and test it before mentioning it.

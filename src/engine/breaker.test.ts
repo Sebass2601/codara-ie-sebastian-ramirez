@@ -1,7 +1,9 @@
 // Checks that the breaker damages only what the reader receives, and that the reader does not complain.
 import { expect, test } from 'vitest'
 import data from '../../data/contracts.json'
-import { breakSource } from './breaker'
+import { breakGazette, breakSource } from './breaker'
+import { readGazette } from './gazetteReader'
+import { listsFile } from './gazetteTesting'
 import { openList, readNew } from './reader'
 import { idsOf, inventedCopy } from './testing'
 import type { SavedCopy } from './types'
@@ -30,4 +32,22 @@ test('leaves the original complete, so that the guard can ask it again', () => {
 test('changes nothing when there is no fault', () => {
   const healthy = breakSource(openList(real), 'none')
   expect(idsOf(readNew(healthy, real.bookmark.updated, 'construction'))).toHaveLength(81)
+})
+
+test('answers "all good" with an empty list', () => {
+  const broken = breakSource(openList(real), 'empty-answer')
+  expect(readNew(broken, real.bookmark.updated, 'construction')).toEqual([{ page: 1, contracts: [] }])
+})
+
+test('sends page 1 twice, and then the rest', () => {
+  const broken = breakSource(openList(real), 'repeated-page')
+  const pages = readNew(broken, real.bookmark.updated, 'construction').map(({ contracts }) => contracts.length)
+  expect(pages).toEqual([30, 30, 22, 29])
+})
+
+test('sends a part alone when it has a single element, as the real gazette does', () => {
+  const broken = breakGazette(listsFile)
+  expect(readGazette(listsFile)).toHaveLength(2)
+  expect(readGazette(broken)).toHaveLength(0)
+  expect(broken).toContain('BOE-A-2030-2')
 })

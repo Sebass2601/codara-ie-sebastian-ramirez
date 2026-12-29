@@ -18,31 +18,52 @@ export function clientMessage({ state, saved, late }: ClientFacts) {
   return { title, text: `${saved} open contracts for you.${late > 0 ? ` ${late} arrived late.` : ''}` }
 }
 
-type Findings = { missingByPage: Map<number, number>; recovered: number; reachedBookmark: boolean }
+type Findings = {
+  missingByPage: Map<number, number>
+  recovered: number
+  reachedBookmark: boolean
+  /** How many contracts arrived more than once. */
+  repeated?: number
+  nothingArrived?: boolean
+}
 
 /** The report for the Codara team. It says what was seen, and never guesses the cause. */
-export function writeReport({ missingByPage, recovered, reachedBookmark }: Findings): TeamReport {
+export function writeReport({
+  missingByPage,
+  recovered,
+  reachedBookmark,
+  repeated = 0,
+  nothingArrived = false,
+}: Findings): TeamReport {
   const pages = [...missingByPage.keys()].map(String)
   const missing = [...missingByPage.values()].reduce((sum, count) => sum + count, 0)
   const problems: string[] = []
 
-  if (missing > 0) {
-    const contracts = missing === 1 ? '1 contract' : `${missing} contracts`
+  if (missing > 0 && nothingArrived) {
+    problems.push(`Nothing arrived, but the list has ${contractsOf(missing)}.`)
+  } else if (missing > 0) {
     const from = `${pages.length === 1 ? 'page' : 'pages'} ${new Intl.ListFormat('en-GB').format(pages)}`
-    problems.push(`${contracts} from ${from} did not arrive.`)
+    problems.push(`${contractsOf(missing)} from ${from} did not arrive.`)
   }
   if (!reachedBookmark) problems.push('The original list could not be read back to the last known update.')
+  if (repeated > 0) problems.push(`${contractsOf(repeated)} arrived more than once.`)
 
   return {
     problem: problems.join(' '),
-    certainty: missing > 0 ? 'confirmed' : 'suspected',
+    certainty: missing + repeated > 0 ? 'confirmed' : 'suspected',
     missing,
     recovered,
-    suggestion: reachedBookmark
-      ? 'Check why the reader missed them. It must bring every page back to the last known update.'
-      : 'Read the original list again when it answers.',
+    suggestion: suggest(missing, reachedBookmark),
   }
 }
+
+function suggest(missing: number, reachedBookmark: boolean) {
+  if (!reachedBookmark) return 'Read the original list again when it answers.'
+  if (missing === 0) return 'Check why the reader saved them again. Each one is counted once.'
+  return 'Check why the reader missed them. It must bring every page back to the last known update.'
+}
+
+const contractsOf = (count: number) => (count === 1 ? '1 contract' : `${count} contracts`)
 
 type DocumentFacts = { topic: string; kind: Document['kind']; state: TopicState | null }
 

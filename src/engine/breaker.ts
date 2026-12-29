@@ -3,10 +3,22 @@ import type { DocumentSource, Fault, Source } from './types'
 
 /** Wraps a list, so that whoever reads it gets the chosen fault. */
 export function breakSource(source: Source, fault: Fault): Source {
-  if (fault !== 'lose-pages') return source
-
   // Losing pages looks like a short list: page 1 arrives, and then "there is no more".
-  return { readPage: (number) => (number === 1 ? source.readPage(1) : null) }
+  if (fault === 'lose-pages') return { readPage: (number) => (number === 1 ? source.readPage(1) : null) }
+
+  if (fault === 'empty-answer') {
+    return {
+      readPage(number) {
+        const page = number === 1 ? source.readPage(1) : null
+        return page && { ...page, contracts: [] }
+      },
+    }
+  }
+
+  // Page 1 comes again as page 2, and the others move one place.
+  if (fault === 'repeated-page') return { readPage: (number) => source.readPage(Math.max(1, number - 1)) }
+
+  return source
 }
 
 /** Imitates an original that changes, or disappears, after somebody saved it. */
@@ -19,4 +31,12 @@ export function breakDocument(source: DocumentSource, fault: Fault, newText: str
       return document
     },
   }
+}
+
+/** Damages the text of a gazette as the real one does: a part with a single element arrives alone, not in a list. */
+export function breakGazette(text: string): string {
+  const parts = ['departamento', 'epigrafe', 'item']
+  return JSON.stringify(
+    JSON.parse(text, (name, value) => (parts.includes(name) && Array.isArray(value) && value.length === 1 ? value[0] : value)),
+  )
 }

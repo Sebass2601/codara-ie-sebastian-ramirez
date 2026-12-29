@@ -33,3 +33,5 @@ The file keeps only the 101 contracts in the last two columns. It does not inclu
 ## Invented examples
 
 `examples.json` holds one article, in two versions, and one post. **Everything in it is invented:** the town, the mayor, the association and the contract. The two versions differ in one sentence, the deadline. On the screen, both always carry the label "invented example".
+
+`gazette.json` is an invented gazette with six notices, in the same format as the real one. Only the drill uses it.
