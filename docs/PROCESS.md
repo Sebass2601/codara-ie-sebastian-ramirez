@@ -1,0 +1,76 @@
+# How this project was made
+
+A short record of the path from the question to the tool. It is updated at the end of each step in [PLAN.md](PLAN.md).
+
+**Who does what:** Sebastian chooses the problem, takes the decisions and reviews the work. Claude researches, measures, drafts and writes code with him.
+
+## The path so far
+
+```mermaid
+flowchart LR
+  A[Study the product<br/>from public pages] --> B[Test real<br/>public sources]
+  B --> C[List what can fail<br/>without an error]
+  C --> D[Choose one problem]
+  D --> E[Guard and drill]
+  E --> F[Visual reference]
+  F --> G[Build step by step]
+```
+
+| Step | What we did | What came out of it |
+|---|---|---|
+| 1. Study | Read Codara's public pages and public code | PIOS depends on information that arrives from outside |
+| 2. Test | Read official gazettes and contract lists from Spain and Mexico | Several ways to lose information without seeing an error |
+| 3. Choose | Compared several ideas and asked simple questions about each | One problem: the information may be missing, changed or gone, and nobody knows |
+| 4. Shape | Went from a tool that only breaks data to a guard with a drill | See the table below |
+| 5. Measure | Counted the contracts on each page of a real list | 30 of 81 on the first page |
+| 6. Draw | Made a visual reference before any app code | [design/reference.html](../design/reference.html) |
+| 7. Build | Next: the app, one step at a time | [PLAN.md](PLAN.md) |
+
+## Questions that changed the design
+
+| Sebastian's question | What changed |
+|---|---|
+| What is the guard doing? | The guard became the centre, and the drill its support |
+| Does each client have its own sources? | One guard inside each client's PIOS |
+| Why not add what is missing? | The guard recovers it, and still reports |
+| Do other sources cause more problems? | Three questions instead of one source |
+| Is the drill internal? | Yes: one drill, inside Codara, on copies |
+
+## How the parts work together
+
+```mermaid
+sequenceDiagram
+  participant S as Public source
+  participant R as Reader
+  participant G as Guard
+  participant P as Client's PIOS
+  participant T as Codara team
+  S->>R: Page 1 of 3
+  Note over R: Stops early, without an error
+  R->>P: 30 contracts
+  G->>S: What did you publish?
+  S-->>G: 81 contracts
+  G->>P: What did you save?
+  P-->>G: 30 contracts
+  G->>S: Send me the 51 missing
+  G->>P: 51 recovered, marked late
+  G->>T: Report: what failed and what was recovered
+```
+
+## How we checked the facts
+
+- **The data:** the copy was compared with the extracted original using a checksum, a code that changes if one character changes. They matched.
+- **The counts:** taken by a program from the official list, not by hand.
+- **The visual reference:** opened at desktop and phone size, without errors.
+- **Not checked yet:** the guard itself on this list. That is step 4 of the plan.
+
+## Where each thing is written
+
+| Question | File |
+|---|---|
+| What is this? | [README.md](../README.md) |
+| What are the rules? | [CLAUDE.md](../CLAUDE.md) |
+| What comes next? | [PLAN.md](PLAN.md) |
+| Why was it decided? | [DECISIONS.md](DECISIONS.md) |
+| How should it look? | [DESIGN.md](DESIGN.md) |
+| Where is the data from? | [data/README.md](../data/README.md) |

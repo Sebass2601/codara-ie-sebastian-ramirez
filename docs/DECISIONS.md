@@ -1,0 +1,29 @@
+# Decisions, mistakes and hours
+
+One short entry when something is decided, rejected, measured or wrong. Newest at the bottom. Only things that really happened.
+
+## 29 December 2026
+
+**The guard recovers, it does not only warn.** The first design only told the team. Sebastian asked why it could not add what was missing. If the original is available, waiting makes no sense. It still reports, because the cause may still be there.
+
+**One guard in each client's PIOS, one drill inside Codara.** Each client has its own sources, so each needs its own guard. The drill uses copies, so it never touches a client's system.
+
+**Three questions instead of one source.** The first idea looked only at official gazettes. Now the guard asks: is anything missing, has it changed, does it still exist?
+
+**Public contracts are the main example.** Measured: page 1 of the list shows 30 of the 81 open construction contracts in the first three pages.
+
+**No database.** Nothing has to be remembered between visits, and two people can use the demo at the same time.
+
+**Next.js, TypeScript and Vitest.** Sebastian already uses the first two in another project, so he can explain the code. The accounts, database and video storage of that project were left out, because this demo does not need them.
+
+**The screen plays a trace.** The engine returns an ordered list of what happened, and the screen only shows it. The animation cannot show something the engine did not do.
+
+**No live source in the main demo.** Measured: the same page of the list took 1.4 seconds once and 92 seconds another time. A saved copy always gives the same result.
+
+**Correction.** We first thought that reading the list more often would avoid the gap. The list seems to be written about once a day, so what matters is reading all its pages.
+
+## Hours
+
+| Date | Work | Hours |
+|---|---|---|
+| | | |
