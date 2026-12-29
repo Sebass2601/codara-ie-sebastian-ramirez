@@ -11,3 +11,6 @@ next-env.d.ts
 private/
 *.pdf
 .claude/settings.local.json
+
+# Written by Next.js each time the app runs locally
+AGENTS.md
