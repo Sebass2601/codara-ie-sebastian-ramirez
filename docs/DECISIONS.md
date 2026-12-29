@@ -26,6 +26,8 @@ One short entry when something is decided, rejected, measured or wrong. Newest a
 
 **Orange is never used for words.** Measured: 3.8 to 1 on its soft background, and our rule asks for 4.5.
 
+**TypeScript 6, not 7.** Next.js 16 uses version 6 by default and needs an extra setting for 7.
+
 ## Hours
 
 | Date | Work | Hours |

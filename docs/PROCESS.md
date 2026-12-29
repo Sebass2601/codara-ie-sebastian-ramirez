@@ -24,7 +24,8 @@ flowchart LR
 | 4. Shape | Went from a tool that only breaks data to a guard with a drill | See the table below |
 | 5. Measure | Counted the contracts on each page of a real list | 30 of 81 on the first page |
 | 6. Draw | Made a visual reference before any app code | [design/reference.html](../design/reference.html) |
-| 7. Build | Next: the app, one step at a time | [PLAN.md](PLAN.md) |
+| 7. Build | Step 1 of the plan: the skeleton of the app, with a new look based on Codara's public website | A first page with real data, its tests and a build that passes |
+| 8. Continue | Next: publish the page, then the engine | [PLAN.md](PLAN.md) |
 
 ## Questions that changed the design
 

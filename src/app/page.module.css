@@ -1,0 +1,102 @@
+/* One soft mist rises behind the lower half. It is the only gradient on the page. */
+.page {
+  min-height: 100vh;
+  padding: 0 clamp(20px, 5vw, 96px) 72px;
+  background:
+    radial-gradient(60% 420px at 85% 100%, var(--mist), transparent),
+    radial-gradient(70% 380px at 10% 88%, var(--mist-soft), transparent),
+    var(--white);
+}
+
+.header,
+.hero,
+.about {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 26px 0;
+  font-size: 15px;
+}
+
+.header strong {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.header span {
+  color: var(--soft-ink);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 72px;
+  align-items: end;
+  padding: 72px 0 88px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(36px, 4.1vw, 56px);
+  font-weight: 450;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 46ch;
+  margin: 28px 0 0;
+  color: var(--soft-ink);
+  font-size: 19px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 28px 0 0;
+  padding: 8px 16px 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--white);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.status::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--teal-bright);
+  box-shadow: 0 0 0 4px var(--mist);
+}
+
+.about h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.about > p {
+  max-width: 64ch;
+  margin: 12px 0 36px;
+  color: var(--soft-ink);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+    padding: 40px 0 64px;
+  }
+}

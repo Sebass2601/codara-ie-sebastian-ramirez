@@ -1,0 +1,41 @@
+/* Colours, base text and focus for every page. The meaning of each colour is in docs/DESIGN.md. */
+:root {
+  color-scheme: light;
+
+  --white: #ffffff;
+  --mist: #d4edea;
+  --mist-soft: #f3faf9;
+  --line: rgb(23 23 23 / 0.1);
+  --line-strong: rgb(23 23 23 / 0.22);
+  --ink: #0a0a0a;
+  --soft-ink: #525252;
+
+  --teal: #237069;
+  --teal-bright: #2aa298;
+  --teal-deep: #164d48;
+
+  --orange: #b85c00;
+  --orange-soft: #fbe7cf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font: 400 17px/1.6 'Inter Variable', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--teal);
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}

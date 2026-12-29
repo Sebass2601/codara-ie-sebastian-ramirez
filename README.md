@@ -39,8 +39,9 @@ flowchart TB
 
 | Part | State |
 |---|---|
-| Visual reference | Ready: download `design/reference.html` and open it in a browser. Its results are written by hand |
-| Engine, drill and live app | In progress, see [docs/PLAN.md](docs/PLAN.md) |
+| Visual reference | Ready: download `design/reference.html` and open it in a browser. Its results are written by hand, and its colours are the first version |
+| App skeleton | Ready: one page, its tests and the build. Run `npm install` and `npm run dev` with Node 22 |
+| Engine, drill and interactive screens | In progress, see [docs/PLAN.md](docs/PLAN.md) |
 | Live link | Not published yet |
 
 ## What this is not
