@@ -10,7 +10,7 @@ A small live demo by Sebastian Ramirez, made as an exercise for [Codara Solution
 
 ## Try it in two minutes
 
-1. **Press Play.** Follow 81 real contracts, and see 51 of them get lost without an error. Then turn the guard off and see who notices.
+1. **Press Play.** Follow 81 real contracts, and see 51 of them get lost without an error. Then turn the guard off and see who notices. Client B, a software company, has the same failure with its own contracts: it sees 6 of 20.
 2. **Press "Check a real source".** Choose a day, and the guard checks that day's official gazette of Spain, live. On 29 December 2026, a simple reader misses 40 of 220 notices, including all 6 laws and general rules.
 3. **Press "Run the drill".** It breaks saved copies in seven ways, to prove that the guard still notices.
 

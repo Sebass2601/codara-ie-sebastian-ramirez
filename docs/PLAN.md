@@ -42,7 +42,8 @@ It replaces the animation of the whole system, which was one more demonstration.
 Add `.codara/verify.json` so that Codara Studio could run the drill when the engine changes. Check its format against the public `codara-studio` repository, and test it before mentioning it.
 
 ### Extra, only with time left
-A second client on the same screen, or Mexico's evening edition.
+- [x] A second client on the same screen. Each client sees only its own contracts
+- [ ] Mexico's evening edition
 
 ## Final check
 

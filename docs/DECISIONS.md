@@ -72,6 +72,10 @@ One short entry when something is decided, rejected, measured or wrong. Newest a
 
 **Correction.** The drill list was light, which in our design means "the client sees this". The final check noticed it, and now it is dark.
 
+**No reliability score.** A number like "87% reliable" would be invented. We only say whether completeness can be proven, and show the evidence.
+
+**Correction.** No test noticed when client B opened with the first run of client A. Now one does.
+
 ## Hours
 
 | Date | Work | Hours |

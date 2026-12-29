@@ -76,6 +76,7 @@ sequenceDiagram
 - **The two texts:** broken on purpose in eleven ways. The tests noticed ten. The one they missed was removing the label "invented example", so it now has its own test.
 - **The live check:** its numbers for 28 and 29 December match a separate count with another program. Nine deliberate breaks: the tests noticed eight, and the ninth showed a line that was not needed.
 - **The drill:** ten deliberate breaks, and the tests noticed all of them. Seven damaged the guard, and the drill noticed each one by itself.
+- **The second client:** four deliberate breaks, and the tests noticed three. The one they missed gave client B the first run of client A, so it now has its own test.
 - **The file for Codara Studio:** `.codara/verify.json` follows the rules in their public code, and its command runs in a clean copy. It has not run inside Codara Studio.
 - **Not checked yet:** the contract list, live. It is too slow for a page.
 

@@ -70,6 +70,7 @@ src/engine/howItWorks.ts the short technical note of each scene
 src/engine/gazetteReader.ts  a simple reader of the official gazette, with a common mistake
 src/engine/gazetteGuard.ts   finds what that reader lost
 src/app/gazette.ts       downloads one day of the gazette. The only file that uses the internet
+src/app/firstRuns.ts     the first run of each story, for each client
 src/engine/format.ts     writes dates and amounts
 src/engine/drill.ts      runs every rehearsal
 scripts/drill.mjs        the drill in the terminal
