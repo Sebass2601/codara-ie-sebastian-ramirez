@@ -56,6 +56,12 @@ One short entry when something is decided, rejected, measured or wrong. Newest a
 
 **The guard visits on a schedule, it does not watch all day.** The contract list seems to be written about once a day, so checking it constantly would not help.
 
+**A real check, because a showcase was not enough.** Sebastian noticed that nothing was being done in reality. It replaces the animation of the whole system.
+
+**The official gazette, and not the contract list.** Measured: the list did not finish in 50 seconds, and the gazette answers in about 3.
+
+**Correction.** Claude first thought that the page of each contract could be read live, because it answered "200, all fine". The page really said "Request Rejected". A good code is not proof that the information arrived.
+
 ## Hours
 
 | Date | Work | Hours |
