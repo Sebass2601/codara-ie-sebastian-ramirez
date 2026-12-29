@@ -44,6 +44,18 @@ One short entry when something is decided, rejected, measured or wrong. Newest a
 
 **Correction.** The first phone version was too tall: the buttons were out of view when the squares landed. Now the headline and the buttons stay on the screen.
 
+**No answer is not the same as deleted.** The guard says "no longer online" only when the source clearly says that the text does not exist.
+
+**The guard shows both texts and does not choose.** A person decides which one to trust.
+
+**Correction.** No test noticed when the label "invented example" was removed. Now one does.
+
+**Measured:** the guard switch took 0.3 to 0.7 seconds on the live page. Now it moves at once, and the story still waits for the engine.
+
+**Every step explains how it works.** Sebastian did not want it to look like magic. The notes say "In a real PIOS" for anything that the demo does not do.
+
+**The guard visits on a schedule, it does not watch all day.** The contract list seems to be written about once a day, so checking it constantly would not help.
+
 ## Hours
 
 | Date | Work | Hours |
