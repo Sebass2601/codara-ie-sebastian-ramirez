@@ -1,6 +1,6 @@
 # Design
 
-Open `design/reference.html` in a browser first. It shows the look, the movement and the words. It is a **reference, not the app**: its story is written by hand, while the app must play the engine's trace.
+Open `design/reference.html` in a browser first. It shows the layout, the movement and the words. Its colours and font are the first version: this file is newer and wins. It is a **reference, not the app**: its story is written by hand, while the app must play the engine's trace.
 
 ## The one idea
 
@@ -8,7 +8,7 @@ Open `design/reference.html` in a browser first. It shows the look, the movement
 
 You see it in the public list, you see it travel, and you see where it ends. When 51 squares do not arrive, nobody needs a chart to understand it. Everything else on the page stays quiet.
 
-The look comes from the control panels of old railway signal boxes: a pale enamel board, thick lines and small lamps that show what is where.
+The look follows Codara's public website, so that the demo feels at home next to PIOS: a lot of white, a soft teal mist, large and light headlines, thin lines and small status pills. The squares are our own idea, and they are the only strong element on the page.
 
 ## Three screens
 
@@ -36,31 +36,35 @@ With the guard off, the story ends at step 3: "Without the guard, the client dec
 - **Light** surfaces are what a client can see.
 - **Dark** surfaces are inside Codara: the report, the team and the drill.
 
-Never use a dark surface for something the client sees.
+Never use a dark surface for something the client sees. Dark surfaces use deep teal.
 
 ## Colours
 
 | Name | Value | Meaning |
 |---|---|---|
-| Paper | `#F7F9F8` | Page background |
-| Enamel | `#DCE6E1` | The panel |
-| Enamel line | `#C9D7D0` | Lines at rest |
-| Ink | `#10302C` | Text, and Codara's surfaces |
-| Soft ink | `#47635D` | Secondary text |
-| Blue | `#1F55D6` | Arrived normally |
+| White | `#FFFFFF` | Page background |
+| Mist | `#D4EDEA`, `#F3FAF9` | The panel, and the soft background |
+| Line | ink at 10% and 22% | Lines at rest |
+| Ink | `#0A0A0A` | Text |
+| Soft ink | `#525252` | Secondary text |
+| Teal | `#237069` | Arrived normally, and links |
+| Bright teal | `#2AA298` | Recovered, or complete |
+| Deep teal | `#164D48` | Codara's surfaces |
 | Orange | `#B85C00` on `#FBE7CF` | Missing, or being checked |
-| Green | `#08744E` on `#D3EFE2` | Recovered, or complete |
 
-On dark surfaces use `#6E9BFF`, `#FFB765` and `#5FD3A2`. Use violet `#C9A2EA` only for repeated or changed items.
+On deep teal use `#8FD8D0`, `#FFB765` and `#FFFFFF` for arrived, missing and recovered. On dark surfaces, use violet `#D0ADEE` only for repeated or changed items.
 
-**Never rely on colour alone.** Missing squares are hollow, recovered ones are solid, and every state has a word and an icon.
+**Orange is for shapes and borders, never for words.** On its soft background it reaches only 3.8 to 1, and text needs 4.5. Bright teal is also only for shapes, and it needs the deep teal border because it is faint on the mist. Write the words in ink.
+
+**Never rely on colour alone.** Missing squares are hollow, recovered ones are solid with a deep teal border, and every state has a word and an icon.
 
 ## Type
 
-One family, **Overpass**. It comes from road sign lettering, made to be read quickly.
+One family, **Inter**, the same one that Codara's website uses. It is served by the app.
 
-- Headline: 800, 28 to 46 px, tight spacing, at most 24 characters a line.
-- Big count: 800, 64 px, with digits of equal width.
+- Headline: 450, 36 to 56 px, very tight spacing.
+- Section title: 500, 28 px.
+- Big count: 500, 64 px, with digits of equal width.
 - Text: 400, 17 px. Nothing smaller than 14 px.
 
 ## Movement
@@ -82,4 +86,4 @@ One family, **Overpass**. It comes from road sign lettering, made to be read qui
 
 ## Avoid
 
-Cards inside cards, gradients, decorative icons, labels in capitals above headings, loading spinners for work that takes milliseconds, and any use of Codara's logo or brand. This is Sebastian's demo, not an official Codara page.
+Cards inside cards, any gradient other than the one teal mist, decorative icons, labels in capitals above headings, loading spinners for work that takes milliseconds, and Codara's logo or drawings. The style is similar on purpose, so every page must say that this is Sebastian's demo and not an official Codara page.

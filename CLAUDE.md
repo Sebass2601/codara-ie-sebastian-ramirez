@@ -35,7 +35,7 @@ A person with no technical background must understand the whole process by looki
 | Tests | Vitest |
 | Styles | CSS Modules and CSS variables. No component library |
 | Motion | CSS and the Web Animations API. No animation library |
-| Font | `@fontsource-variable/overpass`, served by the app |
+| Font | `@fontsource-variable/inter`, served by the app |
 | Package manager | npm, with `package-lock.json` committed |
 | Node | 22, fixed in `engines` |
 | Hosting | Codara Cloud |

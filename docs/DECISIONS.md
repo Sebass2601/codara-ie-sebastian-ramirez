@@ -22,6 +22,10 @@ One short entry when something is decided, rejected, measured or wrong. Newest a
 
 **Correction.** We first thought that reading the list more often would avoid the gap. The list seems to be written about once a day, so what matters is reading all its pages.
 
+**The look follows Codara's website.** Sebastian asked for it, to replace the railway panel style. The logo is not used, and the page says that it is not official.
+
+**Orange is never used for words.** Measured: 3.8 to 1 on its soft background, and our rule asks for 4.5.
+
 ## Hours
 
 | Date | Work | Hours |
