@@ -96,3 +96,10 @@ test('never sounds solved when the guard could not recover everything', () => {
   expect(last).toMatchObject({ clientState: 'incomplete', guardState: 'alert', missing: ['b'], report })
   expect(last.client?.text).toContain('there may be more')
 })
+
+test('tells the story of client B with its own contracts', () => {
+  const trace = run({ copy: real, examples, client: 'software', fault: 'lose-pages', guardOn: true })
+  const scenes = tellStory(trace, real.contracts.filter(({ sector }) => sector === 'software'), 'software')
+  expect(scenes[0].headline).toBe('20 software and IT contracts are open to offers.')
+  expect(scenes[4].headline).toBe('It goes back and brings the 14 missing contracts.')
+})

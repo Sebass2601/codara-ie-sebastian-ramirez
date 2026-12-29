@@ -63,3 +63,14 @@ test('lists the seven rehearsals of the drill before anyone runs it, without a r
   expect(html.match(/data-rehearsal=/g)).toHaveLength(7)
   expect(html).not.toMatch(/Passed|Failed/)
 })
+
+test('offers both invented clients, and opens with client A', () => {
+  expect(html).toMatch(/aria-pressed="true"[^>]*>Client A</)
+  expect(html).toMatch(/aria-pressed="false"[^>]*>Client B</)
+})
+
+test('never shows the contracts of one client on the screen of the other', () => {
+  const software = data.contracts.filter(({ sector }) => sector === 'software')
+  expect(software).not.toHaveLength(0)
+  for (const { id } of software) expect(html).not.toContain(`data-published="${id}"`)
+})

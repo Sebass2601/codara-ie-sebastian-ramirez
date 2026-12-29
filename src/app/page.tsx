@@ -5,24 +5,12 @@ import { RealCheck } from '../components/RealCheck'
 import { SourceNote } from '../components/SourceNote'
 import { Story } from '../components/Story'
 import { REHEARSALS } from '../engine/drill'
-import { run } from '../engine/run'
-import type { ClientId, Fault } from '../engine/types'
+import { contracts, firstTraces } from './firstRuns'
 import styles from './page.module.css'
-import { examples, savedCopy } from './savedCopy'
-
-const CLIENT: ClientId = 'construction'
+import { savedCopy } from './savedCopy'
 
 /** The page that opens first. */
 export default function Page() {
-  const contracts = savedCopy.contracts.filter(({ sector }) => sector === CLIENT)
-  // The first runs come with the page, so each story is ready without waiting.
-  const firstRun = (fault: Fault) => run({ copy: savedCopy, examples, client: CLIENT, fault, guardOn: true })
-  const firstTraces = {
-    'lose-pages': firstRun('lose-pages'),
-    'changed-article': firstRun('changed-article'),
-    'deleted-post': firstRun('deleted-post'),
-  }
-
   return (
     <div className={styles.page}>
       <header className={styles.header}>
@@ -32,7 +20,7 @@ export default function Page() {
       </header>
 
       <main>
-        <Story client={CLIENT} contracts={contracts} firstTraces={firstTraces} />
+        <Story contracts={contracts} firstTraces={firstTraces} />
         <RealCheck />
         <DrillLab rehearsals={REHEARSALS} />
 

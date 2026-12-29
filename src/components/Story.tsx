@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { tellDocumentStory } from '../engine/documentStory'
 import { tellStory } from '../engine/story'
-import type { ClientId, Contract, Fault, TraceStep } from '../engine/types'
+import { CLIENTS, type ClientId, type Contract, type Fault, type TraceStep } from '../engine/types'
+import { CLIENT } from './clients'
 import { ContractsStage } from './ContractsStage'
 import { DocumentBoard } from './DocumentBoard'
 import { Outcome } from './Outcome'
@@ -21,16 +22,16 @@ const QUESTIONS: { fault: Question; ask: string }[] = [
 ]
 
 type Props = {
-  client: ClientId
-  contracts: Contract[]
-  /** The first run of each question, with the guard on. */
-  firstTraces: Record<Question, TraceStep[]>
+  contracts: Record<ClientId, Contract[]>
+  /** The first run of each story, with the guard on. The contracts have one for each client. */
+  firstTraces: Record<ClientId | Exclude<Question, 'lose-pages'>, TraceStep[]>
 }
 
 /** The three questions that the guard asks, each with its story and its buttons. */
-export function Story({ client, contracts, firstTraces }: Props) {
+export function Story({ contracts, firstTraces }: Props) {
+  const [client, setClient] = useState<ClientId>('construction')
   const [question, setQuestion] = useState<Question>('lose-pages')
-  const [trace, setTrace] = useState(firstTraces['lose-pages'])
+  const [trace, setTrace] = useState(firstTraces.construction)
   const [guardOn, setGuardOn] = useState(true)
   // Where the person has just put the switch. It moves at once, and the story waits for the engine.
   const [asked, setAsked] = useState<boolean | null>(null)
@@ -42,7 +43,7 @@ export function Story({ client, contracts, firstTraces }: Props) {
   const wanted = useRef({ question, guardOn: true })
 
   const contractScenes = useMemo(
-    () => (question === 'lose-pages' ? tellStory(trace, contracts, client) : null),
+    () => (question === 'lose-pages' ? tellStory(trace, contracts[client], client) : null),
     [question, trace, contracts, client],
   )
   const documentScenes = useMemo(
@@ -77,14 +78,16 @@ export function Story({ client, contracts, firstTraces }: Props) {
     setPlaying(next < last)
   }
 
-  function choose(next: Question) {
+  // The article and the post belong to client A, so only the contracts can change of client.
+  function choose(next: Question, nextClient: ClientId = 'construction') {
     wanted.current = { question: next, guardOn: true }
     goTo(0)
     setFailed(false)
     setQuestion(next)
+    setClient(nextClient)
     setGuardOn(true)
     setAsked(null)
-    setTrace(firstTraces[next])
+    setTrace(firstTraces[next === 'lose-pages' ? nextClient : next])
   }
 
   async function switchGuard() {
@@ -124,6 +127,15 @@ export function Story({ client, contracts, firstTraces }: Props) {
             </button>
           ))}
         </div>
+        {contractScenes && (
+          <div className={`${styles.questions} ${styles.clients}`} role="group" aria-label="Client">
+            {CLIENTS.map((one) => (
+              <button type="button" key={one} aria-pressed={one === client} onClick={() => choose(question, one)}>
+                {CLIENT[one].name}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className={styles.top}>
@@ -171,7 +183,7 @@ export function Story({ client, contracts, firstTraces }: Props) {
       )}
 
       {contractScenes ? (
-        <ContractsStage client={client} contracts={contracts} scene={contractScenes[current]} />
+        <ContractsStage key={client} client={client} contracts={contracts[client]} scene={contractScenes[current]} />
       ) : (
         <DocumentBoard key={question} client={client} scene={documentScenes![current]} />
       )}

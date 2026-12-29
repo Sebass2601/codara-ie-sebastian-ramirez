@@ -24,6 +24,10 @@
   background: var(--mist-soft);
 }
 
+.clients {
+  margin-left: auto;
+}
+
 .questions button {
   padding: 6px 16px;
   border: 1px solid transparent;
@@ -229,7 +233,8 @@
 
   .questions {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
     width: 100%;
   }
 
