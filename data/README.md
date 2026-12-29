@@ -29,3 +29,7 @@ The file keeps only the 101 contracts in the last two columns. It does not inclu
 - **Three of the 101 contracts are marked open although their deadline had already passed** when the list was written: `21007926`, `21062317` and `21035366`. The copy keeps them because that is what the source said.
 - On 29 December at 20:27, the newest list was still the one written on 28 December at 20:13. So this list seems to be written about once a day. Reading it more often does not help. Reading **all its pages** does.
 - This is one list from one day, in Christmas week. Do not present it as an average.
+
+## Invented examples
+
+`examples.json` holds one article, in two versions, and one post. **Everything in it is invented:** the town, the mayor, the association and the contract. The two versions differ in one sentence, the deadline. On the screen, both always carry the label "invented example".

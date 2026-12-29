@@ -23,7 +23,7 @@ The breaker wraps a source and damages only what the **reader** receives. The gu
 Also test that the guard says nothing on a healthy reading, that it counts again after recovering, that a source which stays unavailable never becomes "complete", and that `guard.ts` does not import the breaker.
 
 ### Step 6
-Sebastian writes the article and the post. Both carry the label "invented example". Real articles have usage rights, and real posts belong to real people.
+The article and the post are drafted with Claude, reviewed by Sebastian. Both carry the label "invented example". Real articles have usage rights, and real posts belong to real people.
 
 ### Step 7
 | What we break | What the guard must do |
