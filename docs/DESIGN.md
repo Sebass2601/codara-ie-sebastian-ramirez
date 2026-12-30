@@ -48,7 +48,7 @@ In "Does it match the source?", the numbers of the date travel from the source t
 ## Light and dark have a meaning
 
 - **Light** surfaces are what a client can see.
-- **Dark** surfaces are inside Codara: the report, the team and the drill.
+- **Dark** surfaces are inside Codara: the report, the team, the drill, and the note that explains how each step works.
 
 Never use a dark surface for something the client sees. Dark surfaces use deep teal.
 
@@ -80,7 +80,8 @@ One family, **Inter**, the same one that Codara's website uses. It is served by 
 - Section title: 500, 28 px.
 - Big count: 500, 64 px, with digits of equal width.
 - Description below the headline: 450, 20 px, in the main text colour.
-- Technical note: 16 px with a teal title, to the right of the headline. On a phone it goes after the panel.
+- Technical note: 16 px on a dark teal card, to the right of the headline. It ends with the script that does the step and a link to its code. It keeps the same height in every step, so that the buttons do not move. On a phone it goes after the panel.
+- "This really happened": a soft orange block with larger text, so that nobody skips it.
 - Text: 400, 17 px. Nothing smaller than 14 px.
 
 ## Movement

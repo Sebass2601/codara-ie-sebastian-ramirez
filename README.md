@@ -45,6 +45,21 @@ flowchart TB
   D -- better PIOS --> C
 ```
 
+## How it is built
+
+It is a real program, and the page only draws what it finds. The guard is written in **TypeScript** and runs on **Node.js**. It uses no AI and no other library: it follows fixed rules, so the same data always gives the same answer.
+
+| File | What it does |
+|---|---|
+| [reader.ts](src/engine/reader.ts) | Reads the list page by page, as a client's PIOS would |
+| [breaker.ts](src/engine/breaker.ts) | Damages a copy on purpose, only for the demo and the drill |
+| [guard.ts](src/engine/guard.ts) | Finds what is missing, changed or gone, and recovers what it can |
+| [matchGuard.ts](src/engine/matchGuard.ts) | Compares what the client sees with the source, and finds mistakes that repeat |
+| [report.ts](src/engine/report.ts) | Writes what the client reads and what the team receives |
+| [drill.ts](src/engine/drill.ts) | Runs the eight rehearsals, and compares what was expected with what was found |
+
+The guard never knows what the breaker did. A test checks it. The page is made with Next.js, and the tests with Vitest.
+
 ## Run it on your computer
 
 It needs Node 22.
@@ -60,7 +75,7 @@ npm run drill    # the eight rehearsals, in the terminal
 
 It is a small imitation built from public information. It is not PIOS, it has no access to PIOS, and I do not know how much of this PIOS already covers. The clients are invented. Nothing is sent to anyone.
 
-The simple reader of the gazette was written for this demo, with a common mistake. The page also lists what the guard cannot catch.
+The contracts are real, from a saved copy with its date. Every failure is made on purpose on that copy, and the article and the post are invented examples. The page also lists what the guard cannot catch.
 
 ## Read more
 
