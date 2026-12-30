@@ -3,7 +3,7 @@ import type { ClientId, Contract, Examples, Reading, SavedCopy } from './types'
 
 /** An invented contract. */
 export function contract(id: string, page: number, updated: string, sector: ClientId = 'construction'): Contract {
-  return { id, page, updated, sector, title: id, body: '', amountEur: 1, category: '', deadline: '', url: '' }
+  return { id, page, updated, sector, title: id, body: '', amountEur: 1, category: '', deadline: '2030-02-03T10:00', url: '' }
 }
 
 /** Four invented pages. The bookmark falls in the middle of page 3, and page 4 is all old. */

@@ -63,3 +63,16 @@ test('says nothing about a changed article or a deleted post without the guard',
     expect(kinds(run({ copy, examples, client: 'construction', fault, guardOn: false }))).toEqual(['visited'])
   }
 })
+
+test('shows a wrong date for 12 contracts, and the guard corrects them and finds the pattern', () => {
+  const trace = run({ copy, examples, client: 'construction', fault: 'swapped-dates', guardOn: true })
+  expect(kinds(trace)).toEqual(['published', 'shown', 'differs', 'pattern', 'corrected', 'marked', 'reported'])
+  expect(trace[1]).toHaveProperty('contracts.length', 81)
+  expect(trace[4]).toHaveProperty('ids.length', 12)
+})
+
+test('shows only its own contracts to each client, and says nothing about the dates without the guard', () => {
+  const trace = run({ copy, examples, client: 'software', fault: 'swapped-dates', guardOn: false })
+  expect(kinds(trace)).toEqual(['published', 'shown'])
+  expect(trace[1]).toHaveProperty('contracts.length', 20)
+})

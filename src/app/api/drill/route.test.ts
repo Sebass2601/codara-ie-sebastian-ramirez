@@ -7,7 +7,7 @@ const post = (body: string) => POST(new Request('http://localhost/api/drill', { 
 test('returns every rehearsal, with the guard on or off', async () => {
   const on = await (await post('{"guardOn":true}')).json()
   const off = await (await post('{"guardOn":false}')).json()
-  expect(on.filter(({ passed }: { passed: boolean }) => passed)).toHaveLength(7)
+  expect(on.filter(({ passed }: { passed: boolean }) => passed)).toHaveLength(8)
   expect(off.filter(({ passed }: { passed: boolean }) => passed)).toHaveLength(1)
 })
 

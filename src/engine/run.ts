@@ -1,6 +1,7 @@
 // Joins the parts for one reading and returns the trace. It must not decide what is wrong: that is the guard's work.
-import { breakDocument, breakSource } from './breaker'
+import { breakDocument, breakScreen, breakSource } from './breaker'
 import { checkDocument, checkReading } from './guard'
+import { checkScreen } from './matchGuard'
 import { openExamples, openList, readNew } from './reader'
 import type { ClientId, Contract, Document, Examples, Fault, SavedCopy, TraceStep } from './types'
 
@@ -12,6 +13,7 @@ const idsOf = (contracts: Contract[]) => contracts.map(({ id }) => id)
 export function run(options: Options): TraceStep[] {
   if (options.fault === 'changed-article') return runDocument('article', options)
   if (options.fault === 'deleted-post') return runDocument('post', options)
+  if (options.fault === 'swapped-dates') return runScreen(options)
   return runList(options)
 }
 
@@ -33,6 +35,22 @@ function runList({ copy, client, fault, guardOn }: Options): TraceStep[] {
   // The guard asks the original again. It is not told which fault was chosen.
   const saved = reading.flatMap(({ contracts }) => contracts)
   return [...trace, ...checkReading({ source: original, bookmark, client, saved })]
+}
+
+// Every contract arrives. What goes wrong is how the client's screen shows it.
+function runScreen({ copy, client, fault, guardOn }: Options): TraceStep[] {
+  const original = openList(copy)
+  const published = readNew(original, copy.bookmark.updated, client).flatMap(({ contracts }) => contracts)
+  const shown = breakScreen(
+    published.map(({ id, title, body, amountEur, deadline }) => ({ id, title, body, amountEur, deadline })),
+    fault,
+  )
+
+  const trace: TraceStep[] = [
+    { kind: 'published', ids: idsOf(published) },
+    { kind: 'shown', contracts: shown },
+  ]
+  return guardOn ? [...trace, ...checkScreen({ source: original, shown })] : trace
 }
 
 function runDocument(kind: Document['kind'], { examples, fault, guardOn }: Options): TraceStep[] {

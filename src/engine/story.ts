@@ -17,6 +17,8 @@ export type Moment = {
   report: TeamReport | null
   /** What the team panel says while there is no report. */
   teamNote: string
+  /** Only in the last scene: what the client decides with. */
+  result: string | null
 }
 
 /** One moment of the story of the contracts, and where each one is. */
@@ -72,6 +74,7 @@ export function tellStory(trace: TraceStep[], contracts: Contract[], client: Cli
     clientState: null,
     report: null,
     teamNote: NOTES.nothing,
+    result: null,
   }
 
   const stoppedEarly = lastPageRead < pages
@@ -90,7 +93,8 @@ export function tellStory(trace: TraceStep[], contracts: Contract[], client: Cli
   }
 
   const believed: Scene = { ...reading, reader: 'Finished, no error', ...whatPiosShows(read, published, unseen, inList, guarded) }
-  if (!guarded) return [start, reading, believed]
+  const decidesWith = (count: number) => `Decides with ${count} of ${published.length} contracts`
+  if (!guarded) return [start, reading, { ...believed, result: decidesWith(read.length) }]
 
   const [first] = comparisons
   const last = comparisons.at(-1)!
@@ -118,6 +122,7 @@ export function tellStory(trace: TraceStep[], contracts: Contract[], client: Cli
       guard: `${first.saved} of ${first.published}`,
       guardState: 'solved',
       teamNote: NOTES.healthy,
+      result: decidesWith(first.saved),
     }
     return [start, reading, believed, healthy]
   }
@@ -151,6 +156,7 @@ export function tellStory(trace: TraceStep[], contracts: Contract[], client: Cli
     client: clientMessage({ state, saved: last.saved, late: late.length }),
     clientState: state,
     report: pick(trace, 'reported')[0].report,
+    result: decidesWith(last.saved),
   }
 
   return late.length > 0 ? [start, reading, believed, compared, recovering, end] : [start, reading, believed, compared, end]
@@ -179,7 +185,13 @@ function whatPiosShows(read: string[], published: string[], unseen: Contract[], 
 
 const byAmount = (contracts: Contract[]) => contracts.reduce((a, b) => (b.amountEur > a.amountEur ? b : a))
 
-const contractsOf = (count: number) => (count === 1 ? '1 contract' : `${count} contracts`)
+/** A number of contracts, such as "1 contract". */
+export const contractsOf = (count: number) => (count === 1 ? '1 contract' : `${count} contracts`)
+
+/** One story in two acts: the reading without the guard, and then the rest of the same reading with it. */
+export function inTwoActs<One extends Moment>(without: One[], guarded: One[]) {
+  return { scenes: [...without, ...guarded.slice(without.length)], guardFrom: without.length }
+}
 
 /** The steps of one kind, in order. */
 export function pick<Kind extends TraceStep['kind']>(trace: TraceStep[], kind: Kind) {

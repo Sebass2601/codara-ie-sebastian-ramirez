@@ -82,8 +82,8 @@ function lookBack(source: Source, bookmark: string, client: ClientId) {
   return { published, reachedBookmark: false }
 }
 
-// Undefined means that the source failed to answer. For a list, that proves as little as an early end.
-function ask<Answer>(question: () => Answer): Answer | undefined {
+/** Asks the source. Undefined means that it failed to answer, which proves as little as an early end. */
+export function ask<Answer>(question: () => Answer): Answer | undefined {
   try {
     return question()
   } catch {

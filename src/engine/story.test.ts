@@ -2,7 +2,7 @@
 import { expect, test } from 'vitest'
 import data from '../../data/contracts.json'
 import { run } from './run'
-import { tellStory } from './story'
+import { inTwoActs, tellStory } from './story'
 import { inventedCopy, inventedExamples as examples } from './testing'
 import type { Fault, SavedCopy, TraceStep } from './types'
 
@@ -102,4 +102,13 @@ test('tells the story of client B with its own contracts', () => {
   const scenes = tellStory(trace, real.contracts.filter(({ sector }) => sector === 'software'), 'software')
   expect(scenes[0].headline).toBe('20 software and IT contracts are open to offers.')
   expect(scenes[4].headline).toBe('It goes back and brings the 14 missing contracts.')
+})
+
+test('joins the two readings, so that the guard comes on where the client was left alone', () => {
+  const { scenes, guardFrom } = inTwoActs(story(false), story(true))
+  expect(guardFrom).toBe(3)
+  expect(scenes.map(({ headline }) => headline)).toEqual([
+    ...story(false).map(({ headline }) => headline),
+    ...story(true).slice(3).map(({ headline }) => headline),
+  ])
 })

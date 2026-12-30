@@ -1,5 +1,5 @@
 // Damages what the reader receives, only for the demo and the drill. It must never change the original.
-import type { DocumentSource, Fault, Source } from './types'
+import type { DocumentSource, Fault, ShownContract, Source } from './types'
 
 /** Wraps a list, so that whoever reads it gets the chosen fault. */
 export function breakSource(source: Source, fault: Fault): Source {
@@ -19,6 +19,18 @@ export function breakSource(source: Source, fault: Fault): Source {
   if (fault === 'repeated-page') return { readPage: (number) => source.readPage(Math.max(1, number - 1)) }
 
   return source
+}
+
+/** Imitates a program that reads 11/02 as 2 November. It damages only what the client sees. */
+export function breakScreen<Shown extends ShownContract>(contracts: Shown[], fault: Fault): Shown[] {
+  if (fault !== 'swapped-dates') return contracts
+  return contracts.map((contract) => ({ ...contract, deadline: swapDayAndMonth(contract.deadline) }))
+}
+
+function swapDayAndMonth(date: string) {
+  const [, year, month, day, hour] = date.match(/^(\d{4})-(\d\d)-(\d\d)(.*)$/) ?? []
+  // There is no month 13, so a program would notice it. Only the days from 1 to 12 go wrong in silence.
+  return Number(day) <= 12 ? `${year}-${day}-${month}${hour}` : date
 }
 
 /** Imitates an original that changes, or disappears, after somebody saved it. */

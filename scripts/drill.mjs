@@ -20,7 +20,10 @@ const results = runDrill({
   guardOn,
 })
 
-for (const { passed, breaks, said } of results) console.log(`${passed ? 'Passed' : 'FAILED'}  ${breaks}\n        ${said}`)
+for (const { passed, breaks, said, checks } of results) {
+  console.log(`\n${passed ? 'Passed' : 'FAILED'}  ${breaks}\n        ${said}`)
+  for (const { passed, what, expected, got } of checks) console.log(`        ${passed ? 'ok' : 'NO'}  ${what}: expected ${expected}, got ${got}`)
+}
 
 const passed = results.filter((result) => result.passed).length
 console.log(`\n${passed} of ${results.length} passed, with the guard ${guardOn ? 'on' : 'off'}.`)

@@ -1,7 +1,7 @@
 // Checks that the breaker damages only what the reader receives, and that the reader does not complain.
 import { expect, test } from 'vitest'
 import data from '../../data/contracts.json'
-import { breakGazette, breakSource } from './breaker'
+import { breakGazette, breakScreen, breakSource } from './breaker'
 import { readGazette } from './gazetteReader'
 import { listsFile } from './gazetteTesting'
 import { openList, readNew } from './reader'
@@ -50,4 +50,18 @@ test('sends a part alone when it has a single element, as the real gazette does'
   expect(readGazette(listsFile)).toHaveLength(2)
   expect(readGazette(broken)).toHaveLength(0)
   expect(broken).toContain('BOE-A-2030-2')
+})
+
+test('swaps the day and the month only when the result is still a date', () => {
+  const [ambiguous, clear, same] = ['2030-02-03T10:00', '2030-02-13T10:00', '2030-02-02T10:00'].map((deadline) => ({
+    ...inventedCopy.contracts[0],
+    deadline,
+  }))
+  const shown = breakScreen([ambiguous, clear, same], 'swapped-dates')
+  expect(shown.map(({ deadline }) => deadline)).toEqual(['2030-03-02T10:00', '2030-02-13T10:00', '2030-02-02T10:00'])
+  expect(ambiguous.deadline).toBe('2030-02-03T10:00')
+})
+
+test('shows the contracts as they are when there is no fault', () => {
+  expect(breakScreen(real.contracts, 'none')).toEqual(real.contracts)
 })

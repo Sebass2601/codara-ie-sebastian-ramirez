@@ -7,7 +7,15 @@ export const CLIENTS = ['construction', 'software'] as const
 export type ClientId = (typeof CLIENTS)[number]
 
 /** What the breaker can do to a copy. */
-export const FAULTS = ['none', 'lose-pages', 'empty-answer', 'repeated-page', 'changed-article', 'deleted-post'] as const
+export const FAULTS = [
+  'none',
+  'lose-pages',
+  'empty-answer',
+  'repeated-page',
+  'swapped-dates',
+  'changed-article',
+  'deleted-post',
+] as const
 export type Fault = (typeof FAULTS)[number]
 
 export type Contract = {
@@ -22,6 +30,16 @@ export type Contract = {
   deadline: string
   url: string
 }
+
+/** The facts of a contract that a client reads before deciding. */
+export const FACTS = ['title', 'body', 'amountEur', 'deadline'] as const
+export type Fact = (typeof FACTS)[number]
+
+/** One contract as the client sees it on the screen. */
+export type ShownContract = Pick<Contract, 'id' | Fact>
+
+/** One fact that is not the same on the screen and in the source. */
+export type Difference = { id: string; fact: Fact; source: string | number; shown: string | number }
 
 /** One page of a public list. `newest` is the time of its newest update, of any sector. */
 export type ListPage = { page: number; newest: string; contracts: Contract[] }
@@ -67,6 +85,7 @@ export type TopicState =
   | 'complete'
   | 'incomplete'
   | 'being checked'
+  | 'corrected'
   | 'the original changed'
   | 'no longer online'
 
@@ -75,6 +94,8 @@ export type TeamReport = {
   problem: string
   certainty: Certainty
   suggestion: string
+  /** Only when the screen was compared with the source: what the mistakes have in common. */
+  pattern?: string
   /** Only for lists. */
   missing?: number
   recovered?: number
@@ -88,6 +109,10 @@ export type TraceStep =
   | { kind: 'compared'; published: number; saved: number; missing: string[] }
   | { kind: 'recovered'; page: number; ids: string[] }
   | { kind: 'held'; ids: string[] }
+  | { kind: 'shown'; contracts: ShownContract[] }
+  | { kind: 'differs'; checked: number; differences: Difference[] }
+  | { kind: 'pattern'; fact: Fact; how: string; ids: string[] }
+  | { kind: 'corrected'; ids: string[] }
   | { kind: 'visited'; saved: Document; original: Document | null }
   | { kind: 'changed'; before: string[]; after: string[] }
   | { kind: 'gone' }

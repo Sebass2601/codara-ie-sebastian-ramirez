@@ -47,10 +47,10 @@ test('introduces the questions and the two views with a header', () => {
   expect(html).toContain('<h2>What each one would see in PIOS</h2>')
 })
 
-test('lists the seven rehearsals of the drill before anyone runs it, without a result', () => {
+test('lists the eight rehearsals of the drill before anyone runs it, without a result', () => {
   expect(html).toContain('Who checks the guard?')
-  expect(html).toContain('7 ways to test the guard')
-  expect(html.match(/data-rehearsal=/g)).toHaveLength(7)
+  expect(html).toContain('8 ways to test the guard')
+  expect(html.match(/data-rehearsal=/g)).toHaveLength(8)
   expect(html).not.toMatch(/Passed|Failed/)
 })
 

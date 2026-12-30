@@ -1,5 +1,6 @@
 // Turns the trace of one saved text into scenes. It must take every state and every sentence from the trace.
-import { TEXT_NOTES } from './howItWorks'
+import { sentencesOf, wordsThatDiffer } from './format'
+import { HOW_OFTEN, TEXT_NOTES } from './howItWorks'
 import { documentMessage } from './report'
 import { NOBODY_KNOWS, NOTES, pick, type Moment } from './story'
 import type { Document, TraceStep } from './types'
@@ -12,7 +13,11 @@ export type DocumentScene = Moment & {
   /** The sentences that are only in the old text, and only in the new one. */
   before: string[]
   after: string[]
+  /** The first words that changed, for the person who follows the story. Null while both texts are the same. */
+  change: Change | null
 }
+
+type Change = { oldSentence: string; newSentence: string; oldWords: string; newWords: string }
 
 /** Tells what happened to one saved text, one scene at a time. */
 export function tellDocumentStory(trace: TraceStep[]): DocumentScene[] {
@@ -21,6 +26,7 @@ export function tellDocumentStory(trace: TraceStep[]): DocumentScene[] {
   const name = kind === 'article' ? 'An article' : 'A post'
   const state = pick(trace, 'marked')[0]?.state ?? null
   const guarded = state !== null
+  const change = original && firstChange(saved, original)
   const same = original?.text === saved.text && original.heading === saved.heading
 
   const start: DocumentScene = {
@@ -33,10 +39,12 @@ export function tellDocumentStory(trace: TraceStep[]): DocumentScene[] {
     clientState: null,
     report: null,
     teamNote: NOTES.nothing,
+    result: null,
     original: saved,
     saved: null,
     before: [],
     after: [],
+    change: null,
   }
 
   const copied: DocumentScene = {
@@ -51,26 +59,27 @@ export function tellDocumentStory(trace: TraceStep[]): DocumentScene[] {
   const later: DocumentScene = {
     ...copied,
     original,
+    change,
     how: guarded ? TEXT_NOTES.schedule : TEXT_NOTES.noVisit,
-    ...whatHappensLater(kind, original, same, guarded),
+    ...whatHappensLater(kind, original, same, guarded, change),
   }
-  if (!guarded) return [start, copied, later]
+  if (!guarded) return [start, copied, { ...later, result: original ? 'Decides with the old text' : `Trusts a ${kind} that is gone` }]
 
-  const change = pick(trace, 'changed')[0]
+  const found = pick(trace, 'changed')[0]
   const report = pick(trace, 'reported')[0]?.report ?? null
   const checked = { client: documentMessage({ topic, kind, state }), clientState: state }
 
-  if (change) {
-    const count = Math.max(change.before.length, change.after.length)
+  if (found) {
+    const count = Math.max(found.before.length, found.after.length)
     const compared: DocumentScene = {
       ...later,
       headline: 'The guard reads the original again and compares.',
-      text: 'It looks at the two texts sentence by sentence, and marks only what is different.',
+      text: `It marks only what is different. ${HOW_OFTEN}`,
       how: TEXT_NOTES.compared,
       guard: count === 0 ? 'New order' : count === 1 ? '1 sentence changed' : `${count} sentences changed`,
       guardState: 'alert',
-      before: change.before,
-      after: change.after,
+      before: found.before,
+      after: found.after,
       teamNote: NOTES.working,
     }
     const end: DocumentScene = {
@@ -81,6 +90,7 @@ export function tellDocumentStory(trace: TraceStep[]): DocumentScene[] {
       how: TEXT_NOTES.team,
       guardState: 'solved',
       report,
+      result: 'Decides with both texts',
     }
     return [start, copied, later, compared, end]
   }
@@ -89,7 +99,7 @@ export function tellDocumentStory(trace: TraceStep[]): DocumentScene[] {
     const looked: DocumentScene = {
       ...later,
       headline: 'The guard looks for the original, and it does not exist.',
-      text: 'The source says that it is not there. Without an answer, the guard only suspects.',
+      text: `The source says that it is not there. ${HOW_OFTEN}`,
       how: TEXT_NOTES.gone,
       guard: 'No longer online',
       guardState: 'alert',
@@ -103,6 +113,7 @@ export function tellDocumentStory(trace: TraceStep[]): DocumentScene[] {
       how: TEXT_NOTES.team,
       guardState: 'solved',
       report,
+      result: `Knows that the ${kind} is gone`,
     }
     return [start, copied, later, looked, end]
   }
@@ -125,18 +136,36 @@ export function tellDocumentStory(trace: TraceStep[]): DocumentScene[] {
 }
 
 // The third scene: what the client still believes. It is the last one when the guard is off.
-function whatHappensLater(kind: Document['kind'], original: Document | null, same: boolean, guarded: boolean) {
+function whatHappensLater(
+  kind: Document['kind'],
+  original: Document | null,
+  same: boolean,
+  guarded: boolean,
+  change: Change | null,
+) {
   if (same) return { headline: 'Time passes, and the original stays the same.', text: 'The copy in PIOS is still right.' }
   if (!guarded) {
     return {
       headline: original
         ? 'Without the guard, the client decides with the old text.'
         : `Without the guard, the client trusts a ${kind} that is gone.`,
-      text: NOBODY_KNOWS,
+      text: change
+        ? `The original now says ${change.newWords}. PIOS still says ${change.oldWords}, and nobody knows.`
+        : NOBODY_KNOWS,
     }
   }
   return {
     headline: `The original ${original ? 'changes' : 'disappears'}, and nothing looks wrong in PIOS.`,
     text: 'No error appears. The client still sees the copy that was saved before.',
   }
+}
+
+// Finds one sentence in each text that the other does not have. Moving sentences around gives nothing to show.
+function firstChange(saved: Document, original: Document): Change | null {
+  const [old, now] = [sentencesOf(saved), sentencesOf(original)]
+  const oldSentence = old.find((sentence) => !now.includes(sentence))
+  const newSentence = now.find((sentence) => !old.includes(sentence))
+  if (!oldSentence || !newSentence) return null
+  const [oldWords, newWords] = wordsThatDiffer(oldSentence, newSentence)
+  return oldWords && newWords ? { oldSentence, newSentence, oldWords, newWords } : null
 }

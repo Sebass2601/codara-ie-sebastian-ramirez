@@ -1,5 +1,5 @@
 // Writes what the client sees and what the team receives. It must not send anything to anyone.
-import type { Document, TeamReport, TopicState } from './types'
+import type { Difference, Document, TeamReport, TopicState } from './types'
 
 /** The name of the topic, as a client would say it. */
 export const TOPIC = 'Public contracts'
@@ -64,6 +64,52 @@ function suggest(missing: number, reachedBookmark: boolean) {
 }
 
 const contractsOf = (count: number) => (count === 1 ? '1 contract' : `${count} contracts`)
+
+type ScreenFacts = { state: TopicState | null; shown: number; corrected: number }
+
+/** The message on the client's screen about the facts of its contracts. The state is null when no guard has compared them. */
+export function screenMessage({ state, shown, corrected }: ScreenFacts) {
+  const title = `${TOPIC}: ${state ?? 'up to date'}`
+  if (state === 'corrected') {
+    return { title, text: `${contractsOf(corrected)} had a wrong fact. Now ${corrected === 1 ? 'it shows' : 'they show'} what the source says.` }
+  }
+  if (state === 'being checked') return { title, text: 'We could not compare every contract with the source. Open the official page before you decide.' }
+  return { title, text: `${shown} open contracts for you.` }
+}
+
+type ScreenFindings = {
+  differences: Difference[]
+  /** How many contracts could not be found in the source. */
+  notCompared: number
+  pattern: { how: string; count: number } | null
+}
+
+/** The report for the Codara team about what a client saw. It counts the mistakes, and never repeats what the client saw. */
+export function writeScreenReport({ differences, notCompared, pattern }: ScreenFindings): TeamReport {
+  const wrong = differences.length
+  const problems: string[] = []
+  if (wrong > 0) problems.push(`${wrong === 1 ? '1 fact' : `${wrong} facts`} on the screen did not match the source.`)
+  if (notCompared > 0) problems.push(`${contractsOf(notCompared)} could not be compared with the source.`)
+
+  const report: TeamReport = {
+    problem: problems.join(' '),
+    certainty: wrong > 0 ? 'confirmed' : 'suspected',
+    suggestion: 'Compare again when the source answers.',
+  }
+  if (wrong === 0) return report
+  if (!pattern) {
+    return {
+      ...report,
+      pattern: wrong === 1 ? 'None yet. One mistake can be an accident.' : 'None yet. Too few of the mistakes are the same.',
+      suggestion: 'Compare these contracts by hand with their official pages.',
+    }
+  }
+  return {
+    ...report,
+    pattern: `The same mistake in ${pattern.count === wrong ? 'all ' : ''}${pattern.count}${pattern.count === wrong ? '' : ` of ${wrong}`}: ${pattern.how}.`,
+    suggestion: 'Correct how this fact is read. Then look for the same mistake in every client that uses this source.',
+  }
+}
 
 type DocumentFacts = { topic: string; kind: Document['kind']; state: TopicState | null }
 
