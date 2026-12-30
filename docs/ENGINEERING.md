@@ -150,7 +150,7 @@ The difference is the reader of the result. Those systems warn an engineer. This
 
 ## 7. What is still open
 
-The demo reads a saved copy, saves nothing, starts by hand and has been tested with about a hundred contracts. [PLAN.md](PLAN.md#what-comes-next) says what a real version would need. These are the open points of the design itself:
+The demo reads saved copies and one live source, saves nothing, starts by hand and has been tested with about a hundred contracts. [PLAN.md](PLAN.md#what-comes-next) says what a real version would need. These are the open points of the design itself:
 
 | Open point | What happens today | A way forward |
 |---|---|---|
@@ -161,4 +161,4 @@ The demo reads a saved copy, saves nothing, starts by hand and has been tested w
 | A change between two late visits | It is seen at the next visit, or when an alert uses the text | Show the client the date of the last visit |
 | Sources without a list | The completeness is unknown, and the gate stays closed | A person decides what to do with them |
 
-The full list of concepts, each with its public source, is in [concepts.ts](../src/engine/concepts.ts) and at the end of the page.
+The full list of concepts, each with its public source, is in [concepts.ts](../src/engine/concepts.ts). On the page, each step links to its own.

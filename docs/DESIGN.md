@@ -14,20 +14,20 @@ Everything else stays quiet: a lot of white, a soft teal mist, large and light h
 |---|---|---|
 | **1. Real cases** | Does this really happen? | Next, Back, or skip to the story |
 | **2. The tool** | What does it do, and which program does the work? | Next |
-| **3. The story** | What happens to a client, without the guard and with it? | Turn the guard on |
-| **Why a gap matters** | What does a gap do to an alert? | Move the control |
-| **Thousands of texts** | Can this work at a large scale? | Move the days |
-| **Who checks the guard?** | How do we know that it still works? | Run the drill, guard on or off |
+| **3. The story** | Who is the client, and what happens to it, without the guard and with it? | Turn the guard on |
+| **4. One week at Codara** | What does the team do with the reports, and how do we know that the guard still works? | Press the PIOS reader, then Next, and run the drill |
 | **The engineering** | Can a technical reader trust the design? | Open the code and the sources |
+| **Limits and next steps** | What can it not catch, and how can it grow? | Open the part that each step starts from |
 
 The reviewers may open the link alone, so the headline of each step must tell the story by itself.
 
 - **Real cases:** the number of squares comes from the numbers of the source, and a test checks it.
 - **The tool:** the way through PIOS has six parts. A solid circle means that Codara has published that part, and a hollow one that we suppose it. The gate is the only dark part, because it is what we add.
+- **The client:** who it is, its goal and the task of PIOS. Its contracts are the squares that travel to the first scene, and each one opens its real title and official link. It does not reveal that something will fail.
 - **The story, first act:** the information arrives, something goes wrong, and nothing looks wrong on the client's screen. Do not hint at the problem. That is the point.
-- **The story, second act:** the person turns the guard on. It compares, recovers or corrects, and reports. The end puts the two results side by side.
+- **The story, second act:** the person turns the guard on. It compares, recovers or corrects, and reports. The end puts the two results side by side, and the same button leads to the next question. After the last one, it leads to the week.
 - **The line with four stops** says where each step happens. A closed gate cuts it, and an open one lets it pass.
-- **Why a gap matters:** cause on the left, result on the right. One square for each item, and one row for each usual week.
+- **One week at Codara:** the whole panel is dark, because it is inside Codara. A map stays at the top of every step: the gazette, the PIOS reader, each PIOS and the team. The reader is the square that a person presses to begin. Below it, the week stays on the left, and its hollow squares fill after each correction. While a correction is being tested, a border says "Inside Codara" and a dark test PIOS takes the place of the clients. The drill is the step after the solution. One line, always visible, says what is live, what is a copy and what is invented.
 
 ## 3. Shapes
 
@@ -77,6 +77,7 @@ Movement shows where something goes. It never decorates.
 
 - **Nothing plays by itself.** Everything moves only when a person presses something. A test checks that there is no timer.
 - **A square travels** from the list, through the reader and the guard, to PIOS. The count goes up as squares land, and never before.
+- **In the week**, squares travel over the map in turns: the reader asks, the gazette answers, and each PIOS receives. A line says what one square is. A state appears when its squares have landed. The questions repeat only while the gazette has not answered.
 - **A wrong date** travels too. When the day and the month are swapped, their paths cross.
 - **A new text** rises into its place, the title first. A text that stays the same does not move.
 - **A new part** arrives after the old one has left, and the line of the menu slides to it.

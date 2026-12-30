@@ -10,7 +10,7 @@ The steps of the project, in logical order. Each one builds on the one before. A
 | 4. Four questions | Is anything missing? Does it match the source? Has it changed? Does it still exist? | 12 wrong dates are reported as one mistake, 12 times |
 | 5. Audit gate | A measured completeness, the same audit in PostgreSQL, and a plan of visits | Both audits agree, and the work of a day stops growing after 85 days |
 | 6. Drill | Eight rehearsals, a campaign of faults and a model in TLA+ | 630 faults found, no false alarm, and the model finds its four planted mistakes |
-| 7. Page | Real cases, the tool and the story, with the concept and the code of each step | Works at laptop and phone size, and with the keyboard |
+| 7. Page | Real cases, the tool, the story and a week at Codara, with the concept and the code of each step | Works at laptop and phone size, and with the keyboard |
 | 8. Publication | The page is live on Codara Cloud | The link opens without an account |
 
 The article and the post are drafted with Claude, reviewed by Sebastian. Both carry the label "invented example".
@@ -34,9 +34,11 @@ These are the limitations of the demo, and the work of a future version.
 
 | Limitation | What a real version needs | What is ready |
 |---|---|---|
-| **Live sources.** The guard reads a saved copy | A connection for each source, with waits, retries and limits | The guard receives its source from outside, so it can be another one. It cannot wait for a slow answer yet |
+| **Live sources.** The story reads a saved copy, and only the gazette is live | A connection for each source, with waits, retries and limits | The week at Codara reads one live source, with a time limit and a saved copy. It does not retry |
 | **Memory.** The demo saves nothing | A place for the bookmarks and the audits of each client | The tables in [schema.sql](../db/schema.sql) |
 | **A scheduler.** Nothing starts the guard by itself | A timer that starts it at the right time | The plan of visits in [schedule.ts](../src/engine/schedule.ts) |
 | **Scale.** It has been tested with about a hundred contracts | A test with thousands of sources | A calculation of the work, not a test |
+
+With many clients, the team would also need one inbox that groups the reports of every PIOS. [week.ts](../src/engine/week.ts) already groups those of the week at Codara.
 
 The open technical points are at the end of [ENGINEERING.md](ENGINEERING.md).

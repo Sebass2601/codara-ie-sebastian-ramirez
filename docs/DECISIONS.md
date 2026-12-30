@@ -50,14 +50,23 @@ The decisions of this project and their reasons. Each section leads to the next.
 
 | Decision | Why |
 |---|---|
-| Three parts: real cases, the tool, the story | The reader sees that the problem is real before seeing the solution |
+| Four parts: real cases, the tool, the story, a week at Codara | The reader sees that the problem is real, then the solution, and then the work it makes possible |
+| The story opens with the client, its goal and the task of PIOS | A loss only matters when the reader knows what is at stake |
+| The week at Codara reads the real gazette live | It shows the daily work with a source that nobody prepared |
+| A person presses the PIOS reader to begin the week | They see where the information comes from, and that a program has to bring it |
+| The week first ends without any error | The loss appears only when the guard compares, as in real life |
+| Each correction is tested inside Codara, with a copy of the week | A first correction can fail, and no client should live with it. The better reader goes out only when the guard finds nothing missing |
+| The drill is a step of the week | It follows from the failure: once it is solved, it must not come back unseen |
+| It keeps a copy for when the gazette is slow, and says so | A slow source must not stop the page, and a copy must never look live |
+| Several PIOSs report the same failure, and none is named | One cause and one solution improve all of them, without showing one client to another |
+| Only general laws are named as examples | Other notices of the gazette name people |
 | Two acts: without the guard, and with it | The difference is clear |
 | One client on the page, two in the tests | One is enough to follow the story. The second proves that the guard does not depend on one list, and that no contract crosses to another client |
 | One square is one real thing | A gap can be seen without a chart |
 | Nothing plays by itself | The reader sets the pace |
 | Every step names its concept and its code | It is a real program, and a technical reader can check it |
 | The screen only draws the trace of the engine | It cannot show something that the engine did not do |
-| Saved copies, not live sources | The same copy always gives the same result |
+| The story uses saved copies | The same copy always gives the same result |
 | What is invented or supposed is marked | The reader must know what is real |
 | The look follows Codara's website, without its logo | It feels at home next to PIOS, and the page says that it is not official |
 

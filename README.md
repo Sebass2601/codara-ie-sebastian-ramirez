@@ -56,8 +56,9 @@ The whole design is in [ENGINEERING.md](docs/ENGINEERING.md).
 1. **Real cases.** Four of them, each with its source.
 2. **The tool.** Where it would sit in PIOS, and the program behind it.
 3. **The story.** An invented construction company with real contracts, first without the guard and then with it.
+4. **One week at Codara.** You press the PIOS reader, and the real official gazette travels to each PIOS, live. Then come the reports, one failure that repeats, its cause, its correction, the drill that keeps it solved and a better PIOS for every client.
 
-Below the story, the page shows how a gap can hide an alert, how the work stays small with thousands of texts, the drill, and the engineering.
+Below the story, the page explains the engineering, what the guard cannot catch, how it can grow and the source of the data.
 
 ## 5. The code
 
@@ -72,6 +73,7 @@ The guard is written in **TypeScript** and runs on **Node.js**. It uses no AI an
 | [audit.ts](src/engine/audit.ts) | Measures the completeness of a reading, and opens or closes the gate |
 | [report.ts](src/engine/report.ts) | Writes what the client reads and what the team receives |
 | [drill.ts](src/engine/drill.ts) and [campaign.ts](src/engine/campaign.ts) | Run eight rehearsals, and then one fault in every possible place: 630 |
+| [week.ts](src/engine/week.ts) | Runs a week of the official gazette in several PIOSs, and groups their reports |
 | [db/](db/audit.sql) | The same audit in PostgreSQL. The tests check that both agree |
 | [verification/](verification/SourceGuard.tla) | The model of the design, in TLA+ |
 
@@ -90,7 +92,7 @@ npm run verify:model    # the model of the design. It needs Docker
 ## 6. Limits
 
 - **It is a small imitation**, built from public information. It is not PIOS, it has no access to PIOS, and I do not know how much of this PIOS already covers.
-- **The contracts are real**, from a saved copy with its date. The client, the article and the post are invented examples. Every failure is made on purpose, and nothing is sent to anyone.
+- **The contracts and the gazette are real.** The clients, the article and the post are invented examples. In the story, every failure is made on purpose on a saved copy. In the week at Codara, the notices are lost by a reader that we wrote with a common mistake. Nothing is sent to anyone.
 - **A real version would still need** live sources, a memory, a scheduler and a test at a larger scale. See [what comes next](docs/PLAN.md#what-comes-next).
 
 ## Read more

@@ -34,7 +34,7 @@ flowchart LR
 | The data | A checksum: the saved copy is equal to the extracted original |
 | The counts | A program counts them from the official list |
 | The real cases and the concepts | Each one was read in its source, which is linked next to it |
-| The code | More than 240 tests, which run without internet |
+| The code | More than 270 tests, which run without internet |
 | The SQL | The tests run it in PGlite. A normal PostgreSQL 17 server also accepts it |
 | The design | TLC, the tool of TLA+. The design passes, and each planted mistake breaks its rule |
 | The page | Chrome at laptop and phone size, with the keyboard and with "reduce motion" |

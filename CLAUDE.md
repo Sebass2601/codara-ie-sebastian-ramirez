@@ -21,11 +21,12 @@ A person with no technical background must understand the whole process by looki
 
 1. **Public information only.** Nothing behind a login. No passwords, keys or tokens in the code, the history or the deployed app.
 2. **Nothing goes out to real people.** Reports are drafts shown on the screen. No email, Slack or GitHub messages.
-3. **Be honest on the page.** Say that this is a small imitation, not the real PIOS, and that the client is invented. Label every invented item "invented example". Show the source and date of the real data.
+3. **Be honest on the page.** Say that this is a small imitation, not the real PIOS, and that the clients are invented. Label every invented item "invented example". Show the source and date of the real data.
 4. **Never show "nothing new" when the truth is "we could not read everything".**
 5. **The guard must not know what the breaker did.** `src/engine/guard.ts` never imports `breaker.ts` and never receives the name of the fault. A test checks this.
 6. **The screen never invents a result.** Every number and state comes from the engine's trace. No hard-coded 81, 30 or 51 in components.
 7. **No client's information is shown to another client.** Only the type of failure is shared.
+8. **The gazette and its notices are real.** The reader that loses them is ours, written with a common mistake. The PIOSs that report them are invented examples, and the screen says so. Two invented clients can read the same gazette, so their guards report the same failure. Show it as one pattern, with how many PIOSs reported it. Never say "live" when it is a copy, and never show a notice that names a person.
 
 ## Stack
 
@@ -40,7 +41,7 @@ A person with no technical background must understand the whole process by looki
 | Node | 22, fixed in `engines` |
 | Hosting | Codara Cloud |
 
-The page has no database, no accounts and no saved state on the server. `@electric-sql/pglite` is only for the tests of `db/`. Two people can open the demo at once without affecting each other. Ask Sebastian before adding any dependency.
+The page has no database, no accounts and no saved state on the server, except the last answer of the gazette. `@electric-sql/pglite` is only for the tests of `db/`. Two people can open the demo at once without affecting each other. Ask Sebastian before adding any dependency.
 
 ## Commands
 
@@ -59,6 +60,7 @@ npm start          # production server. Reads the PORT variable
 data/contracts.json      real public contracts, saved copy
 data/examples.json       invented article and post
 data/gazette.json        invented gazette, only for the drill
+data/week.json           a week of the real gazette, saved copy
 src/engine/types.ts      shared types
 src/engine/reader.ts     brings the contracts in
 src/engine/breaker.ts    damages a copy, only for the demo and the drill
@@ -76,8 +78,13 @@ src/engine/story.ts      turns the trace into scenes for the screen
 src/engine/matchStory.ts     the same, for what the client sees
 src/engine/documentStory.ts  the same, for the article and the post
 src/engine/howItWorks.ts the short technical note of each scene
-src/engine/gazetteReader.ts  a simple reader of the official gazette, with a common mistake
+src/engine/gazetteReader.ts  a simple reader of the official gazette, with a common mistake and its two corrections
 src/engine/gazetteGuard.ts   finds what that reader lost
+src/engine/week.ts       a week of the gazette in several PIOSs, and the pattern of their reports
+src/engine/weekStory.ts  turns that week into scenes
+src/engine/weekMap.ts    what each stop of the map shows, and what travels between them
+src/engine/gazetteShapes.ts  small invented files, one for each shape of the gazette
+src/app/gazette.ts       downloads the gazette. The only file that uses the internet
 src/app/plays.ts         runs every story without the guard and with it, for each client
 src/app/realCode.ts      reads real code from its files, to show it on the page
 src/engine/format.ts     writes dates and amounts
@@ -92,11 +99,16 @@ src/components/Tool.tsx  introduces the tool, for each client and for the team
 src/components/ToolDetail.tsx  how the guard finds and solves each problem
 src/components/DrillStack.tsx  how the drill checks, with links to the real files
 src/components/Pipeline.tsx  the way through PIOS, and what is supposed
+src/components/MeetClient.tsx  presents the client, its goal and the task of PIOS
+src/components/Week.tsx      one week at Codara, live or with the saved copy
+src/components/WeekMap.tsx   the map of the week, and the reader that a person presses
+src/components/Packets.tsx   the squares that travel between the stops of a map
+src/components/Lanes.tsx     what the reader does with each shape of the gazette
+src/components/DrillLab.tsx  runs the drill, as a step of the week
 src/components/Route.tsx     where each step of a story happens, and the gate
-src/components/GapImpact.tsx  the effect of a gap on an alert, with one square for each item
 src/components/fly.ts        the movements: squares that travel, parts that fade, links that glide
-src/components/VisitPlan.tsx  the plan of visits, and its work after some time
 src/components/Engineering.tsx  the design, for a technical reader
+src/components/Growth.tsx    four next steps, and the part that each one starts from
 src/components/questions.ts  the four questions, and the real case behind each one, with its source
 design/reference.html    early sketch of the page. docs/DESIGN.md wins
 ```
@@ -105,7 +117,7 @@ The engine is plain TypeScript. It must not import React or Next.js, so that it 
 
 ## How the engine works
 
-`POST /api/run` receives `{ client, fault, guardOn }`, runs the engine and returns a trace. The page does not call it: it has every trace from the start, so that the story never waits. `POST /api/drill` receives `{ guardOn }` and returns `{ results, campaign }`: each rehearsal with its checks, and the campaign when the guard is on. Validate the input and answer 400 to anything unknown.
+`POST /api/run` receives `{ client, fault, guardOn }`, runs the engine and returns a trace. The page does not call it: it has every trace from the start, so that the story never waits. `POST /api/drill` receives `{ guardOn }` and returns `{ results }`: each rehearsal with its checks. The campaign runs only in the terminal and in the tests. Validate the input and answer 400 to anything unknown. `GET /api/week` reads the last seven days of the gazette, and answers "no answer" if one of them cannot be read. The server remembers the answer for one hour.
 
 A **trace** is an ordered list of what happened. The screen only plays it.
 

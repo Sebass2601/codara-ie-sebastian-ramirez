@@ -35,3 +35,11 @@ The file keeps only the 101 contracts in the last two columns. It does not inclu
 `examples.json` holds one article, in two versions, and one post. **Everything in it is invented:** the town, the mayor, the association and the contract. The two versions differ in one sentence, the deadline. On the screen, both always carry the label "invented example".
 
 `gazette.json` is an invented gazette with six notices, in the same format as the real one. Only the drill uses it.
+
+## A week of the official gazette
+
+`week.json` is a saved copy of the **real** summaries of the BOE, the official gazette of Spain, from 24 to 30 December 2026. It was read on 30 December 2026 at 19:21, from its [open data](https://www.boe.es/datosabiertos/). There was no gazette on Sunday 27.
+
+- The page reads the last seven days live, and uses this copy only when the gazette does not answer in time.
+- The copy keeps the structure, the ids and the links. It keeps only the titles of general laws, because other notices name people.
+- It holds 1,292 notices. Our simple reader loses 231 of them, and 26 after its first correction.
