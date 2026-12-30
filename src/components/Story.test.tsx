@@ -3,79 +3,82 @@ import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
 import { contracts, plays } from '../app/plays'
-import { CLIENTS, type ClientId } from '../engine/types'
+import { savedCopy } from '../app/savedCopy'
+import { CLIENT } from './client'
 import { Difference } from './Difference'
+import { QUESTIONS } from './questions'
+import { ReportFacts } from './ReportFacts'
+import { Route } from './Route'
 import { Story, tell } from './Story'
+import type { Moment } from '../engine/story'
 
-const html = (client: ClientId) =>
-  renderToStaticMarkup(<Story client={client} contracts={contracts[client]} plays={plays[client]} onOtherClient={() => {}} />)
+const html = () => renderToStaticMarkup(<Story contracts={contracts} plays={plays} />)
 
-test('opens without the guard, with one square for each contract of this client', () => {
-  for (const client of CLIENTS) {
-    const page = html(client)
-    expect(page.match(/data-published=/g)).toHaveLength(contracts[client].length)
-    expect(page).toContain(`aria-label="${contracts[client][0].title}"`)
-    expect(page).toContain('data-guard="off"')
-    expect(page).toContain('invented example')
-  }
+test('opens without the guard, with one square for each contract of the client', () => {
+  const page = html()
+  expect(page.match(/data-published=/g)).toHaveLength(contracts.length)
+  expect(page).toContain(`aria-label="${contracts[0].title}"`)
+  expect(page).toContain('data-guard="off"')
 })
 
-test('never shows the contracts of one client on the screen of the other', () => {
-  for (const { id } of contracts.software) expect(html('construction')).not.toContain(id)
-  for (const { id } of contracts.construction) expect(html('software')).not.toContain(id)
+test('introduces the client with its goal, and says that it is invented', () => {
+  const [intro] = html().match(/<p[^>]*data-client.*?<\/p>/s)!
+  for (const words of [CLIENT.who, CLIENT.goal, 'invented example']) expect(intro.toLowerCase()).toContain(words.toLowerCase())
 })
 
-test('offers to each client only the questions about what it reads', () => {
-  expect(html('construction')).toContain('Does it still exist?')
-  expect(html('software')).toContain('Does it match the source?')
-  expect(html('software')).not.toContain('Does it still exist?')
+test('never sends the contracts of another client to the page', () => {
+  const others = savedCopy.contracts.filter(({ sector }) => sector !== CLIENT.id)
+  expect(others.length).toBeGreaterThan(0)
+  const sent = JSON.stringify({ contracts, plays })
+  for (const { id } of others) expect(sent).not.toContain(`"${id}"`)
+})
+
+test('offers the four questions, and no other client', () => {
+  for (const { ask } of QUESTIONS) expect(html()).toContain(ask)
+  expect(html()).not.toMatch(/client [AB]\b/i)
 })
 
 test('shows a real case with its source in every story', () => {
-  expect(html('construction')).toContain('This really happened')
-  expect(html('construction')).toContain('can silently miss rows')
+  expect(html()).toContain('This really happened')
+  expect(html()).toContain('can silently miss rows')
 })
 
 test('introduces the situations and the two views with a header', () => {
-  expect(html('construction')).toContain('Situations that can happen')
-  expect(html('construction')).toContain('What each one would see in PIOS')
+  expect(html()).toContain('Situations that can happen')
+  expect(html()).toContain('What each one would see in PIOS')
 })
 
 test('every story goes from no guard to guard, and ends with two different results', () => {
-  for (const client of CLIENTS) {
-    for (const [question, play] of Object.entries(plays[client])) {
-      const { scenes, guardFrom } = tell(question as 'lose-pages', play, contracts[client], client)
-      expect(scenes.slice(0, guardFrom).every(({ guardState, report }) => guardState === 'off' && report === null)).toBe(true)
-      expect(scenes.slice(guardFrom).every(({ guardState }) => guardState !== 'off')).toBe(true)
+  for (const [question, play] of Object.entries(plays)) {
+    const { scenes, guardFrom } = tell(question as 'lose-pages', play, contracts)
+    expect(scenes.slice(0, guardFrom).every(({ guardState, report }) => guardState === 'off' && report === null)).toBe(true)
+    expect(scenes.slice(guardFrom).every(({ guardState }) => guardState !== 'off')).toBe(true)
 
-      const [before, after] = [scenes[guardFrom - 1], scenes.at(-1)!]
-      expect(before.result).not.toBe(after.result)
-      const end = renderToStaticMarkup(<Difference before={before} after={after} />)
-      for (const words of [before.result!, after.result!, before.client!.title, after.client!.title]) {
-        expect(end).toContain(words.replaceAll("'", '&#x27;'))
-      }
-      expect(end).toContain(after.report!.problem)
+    const [before, after] = [scenes[guardFrom - 1], scenes.at(-1)!]
+    expect(before.result).not.toBe(after.result)
+    const end = renderToStaticMarkup(<Difference before={before} after={after} />)
+    for (const words of [before.result!, after.result!, before.client!.title, after.client!.title]) {
+      expect(end).toContain(words.replaceAll("'", '&#x27;'))
     }
+    expect(end).toContain(after.report!.problem)
   }
 })
 
 test('says that the client is invented on every panel of every story', () => {
-  for (const client of CLIENTS) {
-    for (const [question, play] of Object.entries(plays[client])) {
-      const { scenes, board } = tell(question as 'lose-pages', play, contracts[client], client)
-      scenes.forEach((_, index) => expect(renderToStaticMarkup(board(index))).toContain('(invented example)'))
-    }
+  for (const [question, play] of Object.entries(plays)) {
+    const { scenes, board } = tell(question as 'lose-pages', play, contracts)
+    scenes.forEach((_, index) => expect(renderToStaticMarkup(board(index))).toContain('(invented example)'))
   }
 })
 
 test('compares the two decisions with the numbers of the trace', () => {
-  const { scenes, guardFrom } = tell('lose-pages', plays.construction['lose-pages']!, contracts.construction, 'construction')
+  const { scenes, guardFrom } = tell('lose-pages', plays['lose-pages']!, contracts)
   expect(scenes[guardFrom - 1].result).toBe('Decides with 30 of 81 contracts')
   expect(scenes.at(-1)!.result).toBe('Decides with 81 of 81 contracts')
 })
 
 test('nothing plays by itself: a person moves every story with Back and Next', () => {
-  const page = html('construction')
+  const page = html()
   expect(page).toMatch(/>Back<.*>Next</)
   expect(page).not.toMatch(/>(Play|Pause|Replay)</)
   for (const file of ['Story', 'Background', 'Journey']) {
@@ -84,12 +87,12 @@ test('nothing plays by itself: a person moves every story with Back and Next', (
 })
 
 test('shows the old and the new date together at the moment when the article changes', () => {
-  const { scenes, guardFrom, board } = tell('changed-article', plays.construction['changed-article']!, contracts.construction, 'construction')
+  const { scenes, guardFrom, board } = tell('changed-article', plays['changed-article']!, contracts)
   const [before, moment] = [guardFrom - 2, guardFrom - 1].map((index) => renderToStaticMarkup(board(index)))
   expect(before).not.toMatch(/<del|<ins/)
   expect(moment).toMatch(/<del[^>]*>29 January 2027<\/del>.*<ins[^>]*>15 January 2027<\/ins>/)
   // Only the original shows it. On the screen of the client, nothing looks different.
-  expect(moment.slice(moment.indexOf('PIOS of client A'))).not.toMatch(/<del|<ins|<mark/)
+  expect(moment.slice(moment.indexOf(CLIENT.pios))).not.toMatch(/<del|<ins|<mark/)
   // Then the guard says it with its own marks, one on each text.
   const compared = renderToStaticMarkup(board(guardFrom))
   expect(compared).not.toMatch(/<del|<ins/)
@@ -98,7 +101,7 @@ test('shows the old and the new date together at the moment when the article cha
 })
 
 test('keeps the swapped day and month marked until the guard corrects them', () => {
-  const { scenes, guardFrom, board } = tell('swapped-dates', plays.construction['swapped-dates']!, contracts.construction, 'construction')
+  const { scenes, guardFrom, board } = tell('swapped-dates', plays['swapped-dates']!, contracts)
   const moved = scenes.map((_, index) => {
     const [source, screen] = renderToStaticMarkup(board(index)).split('data-side="screen"')
     expect(source).not.toContain('data-moved')
@@ -113,12 +116,12 @@ test('keeps the swapped day and month marked until the guard corrects them', () 
 })
 
 test('gives a transition to every text that changes with the step', () => {
-  const page = html('construction')
+  const page = html()
   expect(page).toMatch(/<h1[^>]*data-enter[^>]*>81 construction/)
   expect(page).toMatch(/<aside[^>]*><div data-enter/)
   expect(page).toMatch(/data-enter[^>]*><b>This really happened\./)
   for (const fault of ['lose-pages', 'swapped-dates', 'changed-article'] as const) {
-    const { board, scenes } = tell(fault, plays.construction[fault]!, contracts.construction, 'construction')
+    const { board, scenes } = tell(fault, plays[fault]!, contracts)
     scenes.forEach((scene, index) => {
       expect(renderToStaticMarkup(board(index))).toContain(`<b>Guard</b><span data-enter="1">${scene.guard}</span>`)
     })
@@ -126,9 +129,29 @@ test('gives a transition to every text that changes with the step', () => {
 })
 
 test('names the script of the step, and links to its code', () => {
-  for (const client of CLIENTS) {
-    const { script } = tell('lose-pages', plays[client]['lose-pages']!, contracts[client], client).scenes[0].how
-    expect(html(client)).toContain(`blob/main/${script.file}"`)
-    expect(html(client)).toContain(script.does)
-  }
+  const { script } = tell('lose-pages', plays['lose-pages']!, contracts).scenes[0].how
+  expect(html()).toContain(`blob/main/${script.file}"`)
+  expect(html()).toContain(script.does)
+})
+
+test('names the engineering concept of the step, and links to its source', () => {
+  const { concept } = tell('lose-pages', plays['lose-pages']!, contracts).scenes[0].how
+  expect(html()).toContain(concept.name)
+  expect(html()).toContain(`href="${concept.url}"`)
+})
+
+test('says where in the pipeline each step happens, and if the gate is open', () => {
+  const { scenes, guardFrom } = tell('lose-pages', plays['lose-pages']!, contracts)
+  const route = (scene: Moment) => renderToStaticMarkup(<Route scene={scene} />)
+  expect(route(scenes[0])).toMatch(/aria-current="step"[^>]*>Source</)
+  expect(route(scenes[0])).toContain('No gate')
+  expect(route(scenes[guardFrom])).toMatch(/aria-current="step"[^>]*>Gate closed</)
+  expect(route(scenes.at(-1)!)).toContain('Gate open')
+})
+
+test('gives the team the completeness and the gate of the audit', () => {
+  const { scenes } = tell('lose-pages', plays['lose-pages']!, contracts)
+  const facts = renderToStaticMarkup(<ReportFacts report={scenes.at(-1)!.report!} />)
+  expect(facts).toContain('37%, and 100% after the recovery')
+  expect(facts).toMatch(/Gate<\/dt><dd>Open/)
 })

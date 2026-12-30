@@ -2,10 +2,7 @@
 // It must not know how the screen was damaged, and it must never say that something matches without having compared it.
 import { ask } from './guard'
 import { TOPIC, writeScreenReport } from './report'
-import { FACTS, MAX_PAGES, type Contract, type Difference, type ShownContract, type Source, type TopicState, type TraceStep } from './types'
-
-// Two equal mistakes can still be chance. With three, the team should look for one cause.
-export const PATTERN_FROM = 3
+import { FACTS, MAX_PAGES, PATTERN_FROM, type Contract, type Difference, type ShownContract, type Source, type TopicState, type TraceStep } from './types'
 
 /** Compares every fact on the screen with the source, and returns what happened, in order. */
 export function checkScreen({ source, shown }: { source: Source; shown: ShownContract[] }): TraceStep[] {

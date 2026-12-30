@@ -4,6 +4,8 @@ import { expect, test } from 'vitest'
 import data from '../../data/contracts.json'
 import { tellDocumentStory } from './documentStory'
 import { run } from './run'
+import { CONCEPTS } from './concepts'
+import { fingerprint } from './fingerprint'
 import { HOW_OFTEN } from './howItWorks'
 import { tellMatchStory } from './matchStory'
 import { inTwoActs, tellStory } from './story'
@@ -39,7 +41,7 @@ test('says when the guard checks each kind of source', () => {
   for (const fault of ['changed-article', 'deleted-post'] as const) {
     const { how } = text(fault, true)[2]
     expect(how.title).toBe('When the guard goes back')
-    expect(how.text).toContain('once a day')
+    expect(how.text).toContain(HOW_OFTEN)
   }
 })
 
@@ -89,9 +91,35 @@ test('names the guard only when the guard is working', () => {
 })
 
 test('says how often the guard looks again, in a step that everybody sees', () => {
-  expect(HOW_OFTEN).toMatch(/^In a real PIOS.*every hour.*once a day\.$/)
+  expect(HOW_OFTEN).toBe('In a real PIOS, it would look again after 1 hour, and then wait twice as long each time, for 85 days.')
   for (const fault of ['changed-article', 'deleted-post'] as const) {
     const { scenes, guardFrom } = inTwoActs(text(fault, false), text(fault, true))
     expect(scenes[guardFrom].text).toContain(HOW_OFTEN)
   }
+})
+
+test('names the engineering concept of every step, and the part of the pipeline where it happens', () => {
+  for (const scenes of [...stories, match(true), match(false)]) {
+    for (const { how } of scenes) expect(Object.values(CONCEPTS)).toContain(how.concept)
+  }
+  const route = (scenes: { how: { stage: string } }[]) => scenes.map(({ how }) => how.stage).join(' ')
+  expect(route(contracts(true))).toBe('source reader client gate gate client')
+  expect(route(match(true))).toBe('source reader client gate gate client')
+  expect(route(text('changed-article', true))).toBe('source reader source gate client')
+  expect(route(text('deleted-post', true))).toBe('source reader source gate client')
+  // Without the guard there is no gate.
+  expect(route(contracts(false))).toBe('source reader client')
+  expect(route(match(false))).toBe('source reader client')
+  expect(route(text('changed-article', false))).toBe('source reader source')
+})
+
+test('shows the real fingerprints of the two texts', () => {
+  const [, , , { saved, original, how }] = text('changed-article', true)
+  expect(how.text).toContain(fingerprint(saved!).slice(0, 8))
+  expect(how.text).toContain(fingerprint(original!).slice(0, 8))
+  expect(how.text).toContain('different')
+})
+
+test('says that XML is the format of the source, and not what the client gets', () => {
+  expect(contracts(true)[0].how.text).toMatch(/publishes its list in XML.*the client never sees it/)
 })

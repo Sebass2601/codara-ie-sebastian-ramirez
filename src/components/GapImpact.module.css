@@ -1,0 +1,163 @@
+.impact {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px 64px;
+  align-items: start;
+  margin-top: 88px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.impact h2 {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 450;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.impact p {
+  margin: 12px 0 0;
+  font-size: 18px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.impact label {
+  display: block;
+  margin-top: 26px;
+}
+
+.impact label b {
+  font-variant-numeric: tabular-nums;
+}
+
+.impact input {
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin: 4px 0;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+
+.impact small {
+  display: block;
+  color: var(--soft-ink);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.result {
+  padding: 60px 28px 26px;
+  border-radius: 16px;
+  background: var(--mist-soft);
+}
+
+/* The whole width is what the source published. */
+.scale {
+  position: relative;
+  height: 52px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 10px;
+}
+
+.bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 9px;
+  background: var(--teal);
+  transition: width 0.25s;
+}
+
+.bar:not([data-verdict='alert']) {
+  background: repeating-linear-gradient(115deg, var(--teal) 0 7px, var(--teal-bright) 7px 14px);
+}
+
+.mark {
+  position: absolute;
+  inset: -10px auto -10px;
+  width: 2px;
+  background: var(--ink);
+  font-style: normal;
+}
+
+.mark span {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  padding-bottom: 3px;
+  font-size: 15px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.result .count {
+  margin-top: 20px;
+}
+
+.count b {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.result dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin: 16px 0 0;
+}
+
+.result dl > div {
+  min-height: 124px;
+  padding-top: 12px;
+  border-top: 3px solid var(--teal);
+}
+
+.result dl > div[data-verdict='quiet'] {
+  border-top: 3px dashed var(--orange);
+}
+
+.result dt {
+  color: var(--soft-ink);
+  font-size: 15px;
+}
+
+.result dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.result dd b {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 900px) {
+  .impact {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 64px;
+    padding-top: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .result {
+    padding: 52px 16px 18px;
+  }
+
+  .result dl {
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+}

@@ -3,16 +3,16 @@
 import { useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react'
 import type { DocumentScene } from '../engine/documentStory'
 import { sentencesOf } from '../engine/format'
-import type { ClientId, Document } from '../engine/types'
-import { CLIENT } from './clients'
+import type { Document } from '../engine/types'
+import { CLIENT } from './client'
 import styles from './DocumentBoard.module.css'
 
 const TRAVEL_MS = 1100
 
-type Props = { client: ClientId; scene: DocumentScene }
+type Props = { scene: DocumentScene }
 
 /** The panel with the original on one side and the saved copy on the other. */
-export function DocumentBoard({ client, scene }: Props) {
+export function DocumentBoard({ scene }: Props) {
   const { original, saved, before, after, change, guard, guardState } = scene
   // It has just changed, and the guard has not said it yet.
   const justChanged = change !== null && after.length === 0
@@ -46,9 +46,9 @@ export function DocumentBoard({ client, scene }: Props) {
         </span>
       </div>
 
-      <section className={styles.side} aria-label={CLIENT[client].pios}>
-        <h2>{CLIENT[client].pios}</h2>
-        <p>{CLIENT[client].who} (invented example)</p>
+      <section className={styles.side} aria-label={CLIENT.pios}>
+        <h2>{CLIENT.pios}</h2>
+        <p>{CLIENT.who} (invented example)</p>
         <div ref={copy}>
           {saved ? (
             <Paper document={saved} marked={before} mark="Old" words={change?.oldWords} />

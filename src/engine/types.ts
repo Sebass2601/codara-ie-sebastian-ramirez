@@ -89,6 +89,24 @@ export type TopicState =
   | 'the original changed'
   | 'no longer online'
 
+/** From when a mistake counts as a pattern. Two equal mistakes can still be chance. With three, the team should look for one cause. */
+export const PATTERN_FROM = 3
+
+/** The record of one reading. It holds counts, never what a client saved. */
+export type Audit = {
+  /** Only what was published after the bookmark, and until the reading began, is judged. */
+  window: { after: string; upTo: string }
+  /** Null when the list could not be read back to the bookmark, because then nobody knows. */
+  published: number | null
+  arrived: number
+  recovered: number
+  repeated: number
+  /** From 0 to 1, before and after the recovery. */
+  completeness: { before: number; after: number } | null
+  /** Open: the reading can feed the alerts that count, and the bookmark can move. */
+  gate: 'open' | 'closed'
+}
+
 /** What the Codara team receives. It holds counts and pages, never what a client saved. */
 export type TeamReport = {
   problem: string
@@ -99,6 +117,7 @@ export type TeamReport = {
   /** Only for lists. */
   missing?: number
   recovered?: number
+  audit?: Audit
 }
 
 /** One thing that happened. A trace is an ordered list of these, and the screen only plays it. */
@@ -109,11 +128,13 @@ export type TraceStep =
   | { kind: 'compared'; published: number; saved: number; missing: string[] }
   | { kind: 'recovered'; page: number; ids: string[] }
   | { kind: 'held'; ids: string[] }
+  | { kind: 'audited'; audit: Audit }
   | { kind: 'shown'; contracts: ShownContract[] }
   | { kind: 'differs'; checked: number; differences: Difference[] }
   | { kind: 'pattern'; fact: Fact; how: string; ids: string[] }
   | { kind: 'corrected'; ids: string[] }
   | { kind: 'visited'; saved: Document; original: Document | null }
+  | { kind: 'fingerprinted'; saved: string; original: string }
   | { kind: 'changed'; before: string[]; after: string[] }
   | { kind: 'gone' }
   | { kind: 'marked'; topic: string; state: TopicState }

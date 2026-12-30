@@ -14,7 +14,7 @@ test('returns the trace', async () => {
 })
 
 test('runs the changed article and the deleted post too', async () => {
-  for (const [fault, kind] of [['changed-article', 'changed'], ['deleted-post', 'gone']]) {
+  for (const [fault, kind] of [['changed-article', 'fingerprinted'], ['deleted-post', 'gone']]) {
     const trace = await (await post(JSON.stringify({ ...good, fault }))).json()
     expect(trace[1].kind).toBe(kind)
   }

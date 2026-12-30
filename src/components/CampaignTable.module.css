@@ -1,0 +1,84 @@
+/* Dark, as the rest of the drill, because it happens inside Codara. */
+.campaign {
+  margin-top: 16px;
+  padding: 26px 28px;
+  border-radius: 16px;
+  background: var(--teal-deep);
+  color: var(--white);
+  animation: rise 0.5s 0.9s backwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.campaign h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.campaign p {
+  max-width: 88ch;
+  margin: 8px 0 16px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.campaign table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.campaign th,
+.campaign td {
+  padding: 9px 0 9px 10px;
+  text-align: right;
+}
+
+.campaign th:first-child {
+  padding-left: 0;
+  text-align: left;
+  font-weight: 500;
+}
+
+.campaign thead th {
+  color: var(--mist);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.campaign tbody tr {
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+}
+
+.campaign td {
+  width: 15%;
+  font-weight: 600;
+}
+
+.campaign small {
+  display: block;
+  margin-top: 12px;
+  color: var(--mist);
+  font-size: 15px;
+}
+
+@media (max-width: 600px) {
+  .campaign {
+    padding: 20px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campaign {
+    animation: none;
+  }
+}

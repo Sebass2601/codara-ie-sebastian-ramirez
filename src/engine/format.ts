@@ -16,6 +16,9 @@ export const dayAndHour = (date: string) => `${day(date)} at ${date.slice(11, 16
 export const euros = (amount: number) =>
   new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(amount)
 
+/** A share from 0 to 1 as a percentage. It rounds down, so that something incomplete never looks like 100%. */
+export const percent = (share: number) => `${Math.floor(Number((share * 100).toFixed(6)))}%`
+
 /** The title and the sentences of a text, without extra spaces. */
 export function sentencesOf({ heading, text }: { heading: string; text: string }) {
   const parts = new Intl.Segmenter('en', { granularity: 'sentence' }).segment(text.replace(/\s+/g, ' '))

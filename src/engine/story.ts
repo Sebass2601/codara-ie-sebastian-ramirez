@@ -53,6 +53,7 @@ export function tellStory(trace: TraceStep[], contracts: Contract[], client: Cli
   const lastPageRead = pick(trace, 'stopped')[0].page
   const comparisons = pick(trace, 'compared')
   const states = pick(trace, 'marked').map(({ state }) => state)
+  const upTo = pick(trace, 'audited')[0]?.audit.window.upTo
 
   const inList = contracts.filter(({ id }) => published.includes(id))
   const pages = Math.max(...inList.map(({ page }) => page))
@@ -109,7 +110,7 @@ export function tellStory(trace: TraceStep[], contracts: Contract[], client: Cli
     guardState: 'alert',
     missing: first.missing,
     total: first.published,
-    client: clientMessage({ state: states[0], saved: read.length, late: 0 }),
+    client: clientMessage({ state: states[0], saved: read.length, late: 0, upTo }),
     clientState: states[0],
     teamNote: NOTES.working,
   }
@@ -153,7 +154,7 @@ export function tellStory(trace: TraceStep[], contracts: Contract[], client: Cli
     how: LIST_NOTES.team,
     guard: `${last.saved} of ${last.published}`,
     guardState: solved ? 'solved' : 'alert',
-    client: clientMessage({ state, saved: last.saved, late: late.length }),
+    client: clientMessage({ state, saved: last.saved, late: late.length, upTo }),
     clientState: state,
     report: pick(trace, 'reported')[0].report,
     result: decidesWith(last.saved),

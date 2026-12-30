@@ -35,13 +35,6 @@
   cursor: default;
 }
 
-.parts .other {
-  margin-left: auto;
-  color: var(--teal);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 @media (max-width: 600px) {
   .parts {
     justify-content: space-between;
@@ -50,10 +43,5 @@
 
   .parts button {
     font-size: 14px;
-  }
-
-  /* The third part already lets a person change of client. */
-  .parts .other {
-    display: none;
   }
 }

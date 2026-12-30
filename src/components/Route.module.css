@@ -1,0 +1,62 @@
+/* One line with four stops. The current one is solid, so that nobody needs the colour. */
+.route {
+  display: flex;
+  max-width: 560px;
+  margin: 14px 0 0;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.3;
+  list-style: none;
+}
+
+.route li {
+  position: relative;
+  flex: 1;
+  padding-top: 13px;
+  color: var(--soft-ink);
+}
+
+.route li::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--teal);
+  border-radius: 3px;
+  background: var(--white);
+}
+
+.route li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 9px;
+  right: 0;
+  height: 1px;
+  background: var(--teal);
+}
+
+.route li[aria-current] {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.route li[aria-current]::before {
+  background: var(--teal);
+}
+
+/* A closed gate cuts the line, and an open one lets it pass. */
+.route li[data-gate='alert']::after,
+.route li[data-gate='waiting']::after {
+  background: repeating-linear-gradient(90deg, var(--orange) 0 4px, transparent 4px 8px);
+}
+
+@media (max-width: 600px) {
+  .route {
+    margin: 0 0 14px;
+  }
+}

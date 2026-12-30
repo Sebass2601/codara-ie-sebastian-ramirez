@@ -1,6 +1,6 @@
 // Turns the trace of one saved text into scenes. It must take every state and every sentence from the trace.
 import { sentencesOf, wordsThatDiffer } from './format'
-import { HOW_OFTEN, TEXT_NOTES } from './howItWorks'
+import { HOW_OFTEN, TEXT_NOTES, fingerprintNote } from './howItWorks'
 import { documentMessage } from './report'
 import { NOBODY_KNOWS, NOTES, pick, type Moment } from './story'
 import type { Document, TraceStep } from './types'
@@ -66,6 +66,7 @@ export function tellDocumentStory(trace: TraceStep[]): DocumentScene[] {
   if (!guarded) return [start, copied, { ...later, result: original ? 'Decides with the old text' : `Trusts a ${kind} that is gone` }]
 
   const found = pick(trace, 'changed')[0]
+  const prints = pick(trace, 'fingerprinted')[0]
   const report = pick(trace, 'reported')[0]?.report ?? null
   const checked = { client: documentMessage({ topic, kind, state }), clientState: state }
 
@@ -75,7 +76,7 @@ export function tellDocumentStory(trace: TraceStep[]): DocumentScene[] {
       ...later,
       headline: 'The guard reads the original again and compares.',
       text: `It marks only what is different. ${HOW_OFTEN}`,
-      how: TEXT_NOTES.compared,
+      how: fingerprintNote(prints.saved, prints.original),
       guard: count === 0 ? 'New order' : count === 1 ? '1 sentence changed' : `${count} sentences changed`,
       guardState: 'alert',
       before: found.before,
@@ -126,7 +127,7 @@ export function tellDocumentStory(trace: TraceStep[]): DocumentScene[] {
       ? 'The guard compares, and nothing has changed.'
       : 'The source does not answer, so the guard cannot be sure.',
     text: sure ? 'The guard stays silent when all is well.' : 'It says so, and it does not call the text deleted without proof.',
-    how: sure ? TEXT_NOTES.compared : TEXT_NOTES.noAnswer,
+    how: prints ? fingerprintNote(prints.saved, prints.original) : TEXT_NOTES.noAnswer,
     guard: sure ? 'No changes' : 'Not sure',
     guardState: sure ? 'solved' : 'alert',
     report,

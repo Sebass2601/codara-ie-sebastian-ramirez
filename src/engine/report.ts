@@ -1,13 +1,20 @@
 // Writes what the client sees and what the team receives. It must not send anything to anyone.
+import { dayAndHour } from './format'
 import type { Difference, Document, TeamReport, TopicState } from './types'
 
 /** The name of the topic, as a client would say it. */
 export const TOPIC = 'Public contracts'
 
-type ClientFacts = { state: TopicState | null; saved: number; late: number }
+type ClientFacts = {
+  state: TopicState | null
+  saved: number
+  late: number
+  /** Until when the source was checked. */
+  upTo?: string
+}
 
 /** The message on the client's screen. The state is null when no guard has checked. */
-export function clientMessage({ state, saved, late }: ClientFacts) {
+export function clientMessage({ state, saved, late, upTo }: ClientFacts) {
   // Without a check, PIOS sees no problem. This calm message is exactly the danger that the demo shows.
   const title = `${TOPIC}: ${state ?? 'up to date'}`
 
@@ -15,7 +22,11 @@ export function clientMessage({ state, saved, late }: ClientFacts) {
   if (state === 'incomplete') {
     return { title, text: `${saved} contracts are ready. We could not check the rest, so there may be more.` }
   }
-  return { title, text: `${saved} open contracts for you.${late > 0 ? ` ${late} arrived late.` : ''}` }
+  const parts = [`${saved} open contracts for you.`]
+  if (late > 0) parts.push(`${late} arrived late.`)
+  // The source never stops, so "complete" is true only until a moment.
+  if (state === 'complete' && upTo) parts.push(`Checked up to ${dayAndHour(upTo)}.`)
+  return { title, text: parts.join(' ') }
 }
 
 type Findings = {

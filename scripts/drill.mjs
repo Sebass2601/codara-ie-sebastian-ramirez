@@ -10,15 +10,12 @@ registerHooks({
   },
 })
 const { runDrill } = await import('../src/engine/drill')
+const { runCampaign } = await import('../src/engine/campaign')
 
 const read = (name) => readFileSync(new URL(`../data/${name}.json`, import.meta.url), 'utf8')
 const guardOn = !process.argv.includes('--guard-off')
-const results = runDrill({
-  copy: JSON.parse(read('contracts')),
-  examples: JSON.parse(read('examples')),
-  gazette: read('gazette'),
-  guardOn,
-})
+const [copy, examples] = [JSON.parse(read('contracts')), JSON.parse(read('examples'))]
+const results = runDrill({ copy, examples, gazette: read('gazette'), guardOn })
 
 for (const { passed, breaks, said, checks } of results) {
   console.log(`\n${passed ? 'Passed' : 'FAILED'}  ${breaks}\n        ${said}`)
@@ -28,3 +25,14 @@ for (const { passed, breaks, said, checks } of results) {
 const passed = results.filter((result) => result.passed).length
 console.log(`\n${passed} of ${results.length} passed, with the guard ${guardOn ? 'on' : 'off'}.`)
 if (passed < results.length) process.exitCode = 1
+
+if (guardOn) {
+  const { faults, healthy } = runCampaign({ copy, examples })
+  console.log('\nThe campaign: one fault at a time, in every possible place')
+  for (const { breaks, injected, found, solved } of faults) {
+    console.log(`        ${breaks}: ${injected} made, ${found} found, ${solved} solved`)
+    if (found < injected || solved < injected) process.exitCode = 1
+  }
+  console.log(`        Healthy runs: ${healthy.runs}, false alarms: ${healthy.falseAlarms}`)
+  if (healthy.falseAlarms > 0) process.exitCode = 1
+}

@@ -1,0 +1,229 @@
+.engineering {
+  margin-top: 88px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.engineering h2 {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 450;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.engineering h3 {
+  margin: 56px 0 0;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.lead {
+  max-width: 78ch;
+  margin: 12px 0 0;
+  font-size: 20px;
+  font-weight: 450;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.lead b {
+  font-weight: 600;
+}
+
+.text {
+  max-width: 78ch;
+  margin: 8px 0 18px;
+  text-wrap: pretty;
+}
+
+/* Both boxes of code start at the same height, whatever the text above them. */
+.proofs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 48px;
+}
+
+.proofs > div {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  align-content: start;
+}
+
+.proofs p {
+  margin: 8px 0 16px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.proofs pre {
+  overflow-x: auto;
+  margin: 0;
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: var(--teal-deep);
+  color: var(--white);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.proofs .files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  margin: 10px 0 0;
+}
+
+.engineering a code {
+  font-size: 14px;
+}
+
+.mistakes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mistakes li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px 330px;
+  gap: 4px 28px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.mistakes li > code {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mistakes a {
+  overflow-wrap: anywhere;
+}
+
+.basis {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.basis th {
+  padding: 0 28px 8px 0;
+  color: var(--soft-ink);
+  font-size: 15px;
+  font-weight: 550;
+}
+
+.basis td {
+  width: 38%;
+  padding: 12px 28px 12px 0;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+  text-wrap: pretty;
+}
+
+.basis td:last-child {
+  width: 24%;
+  padding-right: 0;
+}
+
+.basis b {
+  font-weight: 650;
+}
+
+.concepts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 40px;
+  margin: 0;
+}
+
+.concepts > div {
+  padding: 14px 0 18px;
+  border-top: 1px solid var(--line);
+}
+
+.concepts dt {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.concepts dd {
+  margin: 2px 0 0;
+  font-size: 15.5px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.concepts dd > span {
+  color: var(--teal);
+}
+
+.concepts small {
+  display: block;
+  margin-top: 4px;
+  color: var(--soft-ink);
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .engineering {
+    margin-top: 64px;
+    padding-top: 32px;
+  }
+
+  .proofs,
+  .concepts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mistakes li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .proofs pre {
+    padding: 14px 16px;
+    font-size: 13px;
+  }
+
+  /* Each row becomes a block, so that nothing goes past the side. */
+  .basis thead {
+    display: none;
+  }
+
+  .basis tr,
+  .basis td,
+  .basis td:last-child {
+    display: block;
+    width: auto;
+  }
+
+  .basis tr {
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .basis td {
+    padding: 2px 0;
+    border: 0;
+  }
+
+  .basis td:first-child {
+    font-weight: 550;
+  }
+
+  .lead {
+    font-size: 18px;
+  }
+}

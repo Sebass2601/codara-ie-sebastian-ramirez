@@ -11,21 +11,24 @@ const bookmark = inventedCopy.bookmark.updated
 const [a, , b] = inventedCopy.contracts
 
 const check = (saved = [a], source: Source = original) =>
-  checkReading({ source, bookmark, client: 'construction', saved })
+  checkReading({ source, bookmark, startedAt: '2030-01-01T13:00', client: 'construction', saved })
 
 const states = (steps: TraceStep[]) => steps.flatMap((step) => (step.kind === 'marked' ? [step.state] : []))
 const reports = (steps: TraceStep[]) => steps.flatMap((step) => (step.kind === 'reported' ? [step.report] : []))
 
 test('stays silent when everything arrived', () => {
-  expect(check([a, b])).toEqual([
+  const steps = check([a, b])
+  expect(steps.slice(0, 2)).toEqual([
     { kind: 'compared', published: 2, saved: 2, missing: [] },
     { kind: 'marked', topic: 'Public contracts', state: 'complete' },
   ])
+  // It leaves an audit, and no report.
+  expect(steps.slice(2).map(({ kind }) => kind)).toEqual(['audited'])
 })
 
 test('finds the gap, recovers it, counts again and still reports', () => {
   const steps = check()
-  expect(steps.map(({ kind }) => kind)).toEqual(['compared', 'marked', 'recovered', 'compared', 'marked', 'reported'])
+  expect(steps.map(({ kind }) => kind)).toEqual(['compared', 'marked', 'recovered', 'compared', 'marked', 'audited', 'reported'])
   expect(steps[0]).toEqual({ kind: 'compared', published: 2, saved: 1, missing: ['b'] })
   expect(steps[2]).toEqual({ kind: 'recovered', page: 3, ids: ['b'] })
   expect(steps[3]).toEqual({ kind: 'compared', published: 2, saved: 2, missing: [] })

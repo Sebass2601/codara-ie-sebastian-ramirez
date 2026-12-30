@@ -2,8 +2,8 @@
 // Draws the path of the contracts: public list, reader, guard and PIOS. It must only show what the scene says.
 import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import type { Scene } from '../engine/story'
-import type { ClientId, Contract } from '../engine/types'
-import { CLIENT } from './clients'
+import type { Contract } from '../engine/types'
+import { CLIENT } from './client'
 import styles from './Board.module.css'
 
 const TRAVEL_MS = 1500
@@ -12,7 +12,6 @@ const DELAY_MS = 18
 const LANES = 7
 
 type Props = {
-  client: ClientId
   contracts: Contract[]
   scene: Scene
   picked: Contract | null
@@ -20,7 +19,7 @@ type Props = {
 }
 
 /** The panel where every contract is one square. */
-export function Board({ client, contracts, scene, picked, onPick }: Props) {
+export function Board({ contracts, scene, picked, onPick }: Props) {
   const board = useRef<HTMLDivElement>(null)
   const count = useTravel(board, scene)
   const pages = Array.from({ length: Math.max(...contracts.map(({ page }) => page)) }, (_, index) => index + 1)
@@ -77,9 +76,9 @@ export function Board({ client, contracts, scene, picked, onPick }: Props) {
         </span>
       </div>
 
-      <section className={styles.pios} aria-label={CLIENT[client].pios}>
-        <h2>{CLIENT[client].pios}</h2>
-        <p>{CLIENT[client].who} (invented example)</p>
+      <section className={styles.pios} aria-label={CLIENT.pios}>
+        <h2>{CLIENT.pios}</h2>
+        <p>{CLIENT.who} (invented example)</p>
         <p className={styles.count}>
           <b>{count}</b> {scene.total === null ? 'contracts' : `of ${scene.total}`}
         </p>

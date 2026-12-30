@@ -7,8 +7,16 @@ const post = (body: string) => POST(new Request('http://localhost/api/drill', { 
 test('returns every rehearsal, with the guard on or off', async () => {
   const on = await (await post('{"guardOn":true}')).json()
   const off = await (await post('{"guardOn":false}')).json()
-  expect(on.filter(({ passed }: { passed: boolean }) => passed)).toHaveLength(8)
-  expect(off.filter(({ passed }: { passed: boolean }) => passed)).toHaveLength(1)
+  expect(on.results.filter(({ passed }: { passed: boolean }) => passed)).toHaveLength(8)
+  expect(off.results.filter(({ passed }: { passed: boolean }) => passed)).toHaveLength(1)
+})
+
+test('returns the campaign only with the guard, because without it nobody looks', async () => {
+  const on = await (await post('{"guardOn":true}')).json()
+  const off = await (await post('{"guardOn":false}')).json()
+  expect(on.campaign.faults).toHaveLength(6)
+  expect(on.campaign.healthy.falseAlarms).toBe(0)
+  expect(off.campaign).toBeNull()
 })
 
 test.each(['{"guardOn":"yes"}', '{}', '{"guardOn":true,"copy":{}}', 'null', '[]', 'hello'])('refuses %s', async (body) => {

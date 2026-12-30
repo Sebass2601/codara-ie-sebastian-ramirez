@@ -37,8 +37,9 @@ test('stays at 30 without the guard, and nothing in the trace says that somethin
 
 test('reports nothing after a healthy reading', () => {
   const trace = run({ copy, examples, client: 'construction', fault: 'none', guardOn: true })
-  expect(kinds(trace)).toEqual(['published', 'read', 'read', 'read', 'stopped', 'compared', 'marked'])
-  expect(trace.at(-1)).toMatchObject({ state: 'complete' })
+  expect(kinds(trace)).toEqual(['published', 'read', 'read', 'read', 'stopped', 'compared', 'marked', 'audited'])
+  expect(trace.at(-2)).toMatchObject({ state: 'complete' })
+  expect(trace.at(-1)).toMatchObject({ kind: 'audited', audit: { published: 81, arrived: 81, gate: 'open' } })
 })
 
 test('works with another list', () => {
@@ -48,7 +49,7 @@ test('works with another list', () => {
 
 test('changes the article after it was saved, and the guard notices', () => {
   const trace = run({ copy, examples, client: 'construction', fault: 'changed-article', guardOn: true })
-  expect(kinds(trace)).toEqual(['visited', 'changed', 'marked', 'reported'])
+  expect(kinds(trace)).toEqual(['visited', 'fingerprinted', 'changed', 'marked', 'reported'])
   expect(trace[0]).toMatchObject({ saved: { text: 'One. Two.' }, original: { text: 'One. Three.' } })
 })
 

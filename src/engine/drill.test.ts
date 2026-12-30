@@ -93,6 +93,8 @@ test('runs in the terminal, and ends with an error when a rehearsal fails', () =
   const terminal = (...options: string[]) => execFileSync('node', ['scripts/drill.mjs', ...options], { encoding: 'utf8', stdio: 'pipe' })
   expect(terminal()).toContain('8 of 8 passed')
   expect(terminal()).toContain('Contracts recovered by the guard: expected 51, got 51')
+  expect(terminal()).toContain('Lose one contract: 101 made, 101 found, 101 solved')
+  expect(terminal()).toMatch(/Healthy runs: \d+, false alarms: 0/)
   let failure: { status?: number; stdout?: string } = {}
   try {
     terminal('--guard-off')

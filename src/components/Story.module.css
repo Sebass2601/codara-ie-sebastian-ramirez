@@ -1,3 +1,14 @@
+.intro {
+  margin: 0 0 10px;
+  font-size: 18px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.intro b {
+  font-weight: 600;
+}
+
 /* One row on a laptop, so that the panel below stays on the screen. */
 .situations {
   display: flex;
@@ -69,7 +80,7 @@
 .how {
   align-self: start;
   /* The same height in every step, so that the buttons below do not move. */
-  min-height: 194px;
+  min-height: 218px;
   padding: 14px 20px 16px;
   border-radius: 14px;
   background: var(--teal-deep);
@@ -94,7 +105,7 @@
 .how .script {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 10px;
+  gap: 0 22px;
   margin-top: 8px;
   padding-top: 8px;
   border-top: 1px solid var(--teal-bright);
@@ -103,6 +114,10 @@
 
 .script a {
   color: inherit;
+}
+
+.script span:last-child {
+  flex: 1 0 100%;
 }
 
 .script code {
@@ -143,13 +158,20 @@
 
 .main,
 .button {
+  display: inline-block;
   min-width: 84px;
   padding: 10px 20px;
   border: 1px solid var(--line-strong);
   border-radius: 9px;
   background: var(--white);
   font-weight: 550;
+  text-align: center;
+  text-decoration: none;
   cursor: pointer;
+}
+
+a.button {
+  color: inherit;
 }
 
 .main {
@@ -159,7 +181,8 @@
   color: var(--white);
 }
 
-.button:hover:enabled {
+.button:hover:enabled,
+a.button:hover {
   border-color: var(--ink);
 }
 

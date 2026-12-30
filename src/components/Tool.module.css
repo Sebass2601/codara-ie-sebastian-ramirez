@@ -129,6 +129,11 @@
   text-wrap: pretty;
 }
 
+.concept {
+  display: block;
+  font-weight: 600;
+}
+
 .files {
   display: flex;
   flex-wrap: wrap;

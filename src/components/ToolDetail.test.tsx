@@ -2,9 +2,9 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
+import { CONCEPTS } from '../engine/concepts'
 import { HOW_OFTEN } from '../engine/howItWorks'
-import { PATTERN_FROM } from '../engine/matchGuard'
-import { FACTS } from '../engine/types'
+import { FACTS, PATTERN_FROM } from '../engine/types'
 import { QUESTIONS } from './questions'
 import { ToolDetail } from './ToolDetail'
 
@@ -18,7 +18,7 @@ test('the engine really uses no other library', () => {
   const files = readdirSync('src/engine').filter((file) => file.endsWith('.ts') && !file.endsWith('.test.ts'))
   const imports = files.flatMap((file) => [...readFileSync(`src/engine/${file}`, 'utf8').matchAll(/from '([^']+)'/g)])
   expect(imports.length).toBeGreaterThan(0)
-  for (const [, from] of imports) expect(from).toMatch(/^\./)
+  for (const [, from] of imports) expect(from).toMatch(/^(\.|node:)/)
 })
 
 test('says how the guard finds and solves each question, with the script of each step', () => {
@@ -48,4 +48,11 @@ test('says what happens when the guard cannot be sure', () => {
 
 test('says how often the guard looks again, with the same words as the stories', () => {
   expect(html).toContain(HOW_OFTEN)
+})
+
+test('names the engineering concept of each step, with its public source', () => {
+  for (const { name, url } of [CONCEPTS.reconciliation, CONCEPTS.backfill, CONCEPTS.grouping, CONCEPTS.hash, CONCEPTS.tombstone]) {
+    expect(html).toContain(name)
+    expect(html).toContain(`href="${url}"`)
+  }
 })

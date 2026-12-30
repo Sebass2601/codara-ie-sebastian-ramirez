@@ -1,3 +1,6 @@
 {
-  "checks": [{ "id": "drill", "run": "npm run drill", "when": ["src/engine/**", "data/**", "scripts/**", "package.json"] }]
+  "checks": [
+    { "id": "drill", "run": "npm run drill", "when": ["src/engine/**", "data/**", "scripts/**", "package.json"] },
+    { "id": "tests", "run": "npm test", "when": ["src/**", "db/**", "data/**", "package.json"] }
+  ]
 }

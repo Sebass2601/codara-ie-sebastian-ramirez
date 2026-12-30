@@ -2,10 +2,9 @@
 import { breakGazette } from './breaker'
 import { checkGazette } from './gazetteGuard'
 import { readGazette } from './gazetteReader'
-import { PATTERN_FROM } from './matchGuard'
 import { run } from './run'
 import { pick } from './story'
-import type { Examples, Fault, SavedCopy, TeamReport, TraceStep } from './types'
+import { PATTERN_FROM, type Examples, type Fault, type SavedCopy, type TeamReport, type TraceStep } from './types'
 
 /** One thing that can go wrong, and what the guard must do about it. */
 export type Rehearsal = { id: Fault | 'alone'; breaks: string; mustDo: string }

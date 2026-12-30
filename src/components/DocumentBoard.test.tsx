@@ -13,7 +13,7 @@ test.each(['changed-article', 'deleted-post'] as const)('labels every text in ev
     const trace = run({ copy: inventedCopy, examples: inventedExamples, client: 'construction', fault, guardOn })
 
     for (const scene of tellDocumentStory(trace)) {
-      const html = renderToStaticMarkup(<DocumentBoard client="construction" scene={scene} />)
+      const html = renderToStaticMarkup(<DocumentBoard scene={scene} />)
       const texts = [scene.original, scene.saved].filter((text) => text !== null).length
 
       expect(count(html, '<article')).toBe(texts)

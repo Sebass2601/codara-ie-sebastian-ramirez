@@ -47,7 +47,7 @@ test('names the largest contract that the client does not know about', () => {
 
 test('gives the client a calm message and the team the report at the end', () => {
   const last = story(true).at(-1)!
-  expect(last.client?.text).toBe('81 open contracts for you. 51 arrived late.')
+  expect(last.client?.text).toBe('81 open contracts for you. 51 arrived late. Checked up to 28 December 2026 at 20:03.')
   expect(last.clientState).toBe('complete')
   expect(last.report).toMatchObject({ missing: 51, recovered: 51 })
 })

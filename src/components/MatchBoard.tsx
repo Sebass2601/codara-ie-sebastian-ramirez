@@ -3,18 +3,17 @@
 import { useLayoutEffect, useRef, type RefObject } from 'react'
 import { day } from '../engine/format'
 import type { MatchScene } from '../engine/matchStory'
-import type { ClientId } from '../engine/types'
-import { CLIENT } from './clients'
+import { CLIENT } from './client'
 import { flyFrom, prefersCalm } from './fly'
 import styles from './MatchBoard.module.css'
 import { Square } from './Square'
 
 const PARTS = ['day', 'month', 'year'] as const
 
-type Props = { client: ClientId; scene: MatchScene }
+type Props = { scene: MatchScene }
 
 /** The panel where a date can change on its way to the client. */
-export function MatchBoard({ client, scene }: Props) {
+export function MatchBoard({ scene }: Props) {
   const { example, ids, wrong, corrected, pattern, guard, guardState } = scene
   const board = useRef<HTMLDivElement>(null)
   useDateTravel(board, example.source, example.shown)
@@ -51,9 +50,9 @@ export function MatchBoard({ client, scene }: Props) {
         </span>
       </div>
 
-      <section className={styles.side} data-side="screen" data-wrong={isWrong || undefined} aria-label={CLIENT[client].pios}>
-        <h2>{CLIENT[client].pios}</h2>
-        <p>{CLIENT[client].who} (invented example)</p>
+      <section className={styles.side} data-side="screen" data-wrong={isWrong || undefined} aria-label={CLIENT.pios}>
+        <h2>{CLIENT.pios}</h2>
+        <p>{CLIENT.who} (invented example)</p>
         {example.shown ? <DateParts date={example.shown} source={example.source} /> : <div className={styles.empty}>Nothing on the screen yet.</div>}
         <p key={status} data-enter="2">
           {status}
@@ -65,7 +64,7 @@ export function MatchBoard({ client, scene }: Props) {
           <h3 key={`${compared} ${fine.length}`} data-enter="1">
             {compared
               ? `${fine.length} match the source${corrected.length > 0 ? `, ${corrected.length} of them corrected` : ''}`
-              : `${ids.length} contracts on the screen of ${CLIENT[client].name}`}
+              : `${ids.length} contracts on the screen of the client`}
           </h3>
           <div className={styles.squares}>
             {fine.map((id) => (

@@ -82,7 +82,7 @@ export function Background({ onDone, onSkip }: Props) {
           ))}
         </ol>
         <button type="button" className={styles.skip} onClick={onSkip}>
-          Skip to the clients
+          Skip to the story
         </button>
       </div>
     </div>

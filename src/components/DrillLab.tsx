@@ -1,11 +1,13 @@
 'use client'
 // Runs the drill and shows how each rehearsal ended. It must not decide any result.
 import { useState } from 'react'
+import type { Campaign } from '../engine/campaign'
 import type { Check, DrillResult, Rehearsal } from '../engine/drill'
+import { CampaignTable } from './CampaignTable'
 import styles from './DrillLab.module.css'
 import { DrillCode, DrillSteps } from './DrillStack'
 
-type Run = { guardOn: boolean; results: DrillResult[] }
+type Run = { guardOn: boolean; results: DrillResult[]; campaign: Campaign | null }
 
 type Props = {
   rehearsals: Rehearsal[]
@@ -27,7 +29,7 @@ export function DrillLab({ rehearsals, code }: Props) {
     try {
       const response = await fetch('/api/drill', { method: 'POST', body: JSON.stringify({ guardOn }) })
       if (!response.ok) throw new Error('The drill did not run')
-      setLast({ guardOn, results: await response.json() })
+      setLast({ guardOn, ...(await response.json()) })
     } catch {
       setFailed(true)
     }
@@ -89,6 +91,7 @@ export function DrillLab({ rehearsals, code }: Props) {
           )
         })}
       </ol>
+      {last?.campaign && <CampaignTable campaign={last.campaign} />}
       <DrillCode code={code} />
     </section>
   )

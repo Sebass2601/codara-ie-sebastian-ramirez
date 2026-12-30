@@ -22,6 +22,9 @@ function runList({ copy, client, fault, guardOn }: Options): TraceStep[] {
   const bookmark = copy.bookmark.updated
   const published = readNew(original, bookmark, client).flatMap(({ contracts }) => contracts)
 
+  // Any update of any sector marks the moment, so it is known even when this client has nothing new.
+  const startedAt = original.readPage(1)?.newest ?? bookmark
+
   // Only the reader gets the damaged list.
   const reading = readNew(breakSource(original, fault), bookmark, client)
 
@@ -34,7 +37,7 @@ function runList({ copy, client, fault, guardOn }: Options): TraceStep[] {
 
   // The guard asks the original again. It is not told which fault was chosen.
   const saved = reading.flatMap(({ contracts }) => contracts)
-  return [...trace, ...checkReading({ source: original, bookmark, client, saved })]
+  return [...trace, ...checkReading({ source: original, bookmark, startedAt, client, saved })]
 }
 
 // Every contract arrives. What goes wrong is how the client's screen shows it.

@@ -1,0 +1,191 @@
+.plan {
+  margin-top: 88px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.plan h2 {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 450;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.lead {
+  max-width: 82ch;
+  margin: 12px 0 0;
+  font-size: 18px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* Each space is wider than the one before, as the waits are. The real ones would not fit on a screen. */
+.visits {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1.3fr 1.5fr 1.7fr 1.9fr 2.2fr 2.5fr 2.8fr 3.2fr auto;
+  margin: 34px 0 0;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  list-style: none;
+}
+
+.visits li {
+  position: relative;
+  padding-top: 26px;
+  white-space: nowrap;
+}
+
+.visits li::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 22%;
+  background: var(--teal);
+}
+
+.visits li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 16px;
+  right: 0;
+  height: 2px;
+  background: var(--line-strong);
+}
+
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 32px 64px;
+  align-items: start;
+  margin-top: 34px;
+}
+
+.work > div {
+  padding: 22px 28px 24px;
+  border-radius: 16px;
+  background: var(--mist-soft);
+}
+
+.work label b,
+.work dd b {
+  font-variant-numeric: tabular-nums;
+}
+
+.work input {
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin: 2px 0 0;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+
+.work dl {
+  margin: 0;
+}
+
+.work dl > div {
+  margin-top: 14px;
+}
+
+.work dt {
+  font-size: 16px;
+}
+
+.work dd {
+  margin: 4px 0 0;
+}
+
+.work dd i {
+  display: block;
+  min-width: 3px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--teal);
+  transition: width 0.2s;
+}
+
+.work div[data-how='daily'] i {
+  background: var(--orange);
+}
+
+.work dd b {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.work small {
+  display: block;
+  margin-top: 16px;
+  color: var(--soft-ink);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.work small code {
+  font-size: 14px;
+}
+
+.work ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.work li {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.work li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.work li b {
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .plan {
+    margin-top: 64px;
+    padding-top: 32px;
+  }
+
+  .work {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Four in each row, because eleven labels do not fit side by side. */
+  .visits {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px 0;
+  }
+
+  .visits li:nth-child(4n)::after {
+    right: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .work > div {
+    padding: 18px 16px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work dd i {
+    transition: none;
+  }
+}

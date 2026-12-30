@@ -81,3 +81,13 @@ test('tells the team what happened to a text, without its content', () => {
     certainty: 'suspected',
   })
 })
+
+test('says until when the topic was checked, because the source never stops publishing', () => {
+  const upTo = '2026-12-28T20:03'
+  expect(clientMessage({ state: 'complete', saved: 9, late: 4, upTo }).text).toBe(
+    '9 open contracts for you. 4 arrived late. Checked up to 28 December 2026 at 20:03.',
+  )
+  // Without proof, a time would sound like one.
+  expect(clientMessage({ state: 'incomplete', saved: 5, late: 0, upTo }).text).not.toContain('Checked')
+  expect(clientMessage({ state: null, saved: 5, late: 0, upTo }).text).not.toContain('Checked')
+})

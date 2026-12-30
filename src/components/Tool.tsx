@@ -1,16 +1,9 @@
 'use client'
 // Introduces the tool between the real cases and the clients: what it does for each client, and how the team works with it.
-import { Square } from './Square'
+import { CONCEPTS } from '../engine/concepts'
+import { ConceptLink } from './ConceptLink'
+import { Pipeline } from './Pipeline'
 import styles from './Tool.module.css'
-
-const SQUARES = Array.from({ length: 12 }, (_, order) => order)
-const LOST = 4
-
-const FOR_CLIENTS = [
-  { title: 'A source publishes', text: 'A public list, an article or a post.', shape: 'fine' },
-  { title: 'The guard compares', text: 'What was published, what PIOS saved, and what the client sees.', shape: 'missing' },
-  { title: 'The client knows', text: 'The guard recovers what it can, and the screen says what is not certain.', shape: 'corrected' },
-] as const
 
 const FOR_THE_TEAM = [
   { title: 'Read the report', text: 'It says what failed, and if the same mistake repeats.' },
@@ -25,29 +18,17 @@ type Props = { onBack: () => void; onDone: () => void }
 export function Tool({ onBack, onDone }: Props) {
   return (
     <div className={styles.tool}>
-      <h1 tabIndex={-1} data-enter="1">
+      <h1 className={styles.wide} tabIndex={-1} data-enter="1">
         Source guard checks the information before a client trusts it.
       </h1>
-      <p className={styles.lead} data-enter="2">
-        One guard would live inside each client&apos;s PIOS. It asks four questions about every source: is anything missing, does
-        it match, has it changed, does it still exist?
+      <p className={`${styles.lead} ${styles.wide}`} data-enter="2">
+        It asks four questions about every source: is anything missing, does it match, has it changed, does it still exist? Engineers
+        call this pattern <ConceptLink concept={CONCEPTS.gate} />: new information waits until it passes the check.
       </p>
 
       <section className={styles.lane} aria-labelledby="for-clients" data-enter="3">
-        <h2 id="for-clients">For each client, every time PIOS reads</h2>
-        <ol>
-          {FOR_CLIENTS.map(({ title, text, shape }) => (
-            <li key={title}>
-              <span className={styles.squares}>
-                {SQUARES.map((order) => (
-                  <Square key={order} flies order={order} shape={order >= SQUARES.length - LOST ? shape : 'fine'} />
-                ))}
-              </span>
-              <b>{title}</b>
-              <span>{text}</span>
-            </li>
-          ))}
-        </ol>
+        <h2 id="for-clients">Where it would sit in the PIOS of each client</h2>
+        <Pipeline />
       </section>
 
       <section className={`${styles.lane} ${styles.team}`} aria-labelledby="for-team" data-enter="4">

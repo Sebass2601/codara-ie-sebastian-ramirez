@@ -1,13 +1,15 @@
 'use client'
 // Explains how the guard works, one question at a time, with the script of each step. It must say only what the engine really does.
+import { CONCEPTS, type Concept } from '../engine/concepts'
 import { HOW_OFTEN } from '../engine/howItWorks'
-import { PATTERN_FROM } from '../engine/matchGuard'
+import { PATTERN_FROM } from '../engine/types'
+import { ConceptLink } from './ConceptLink'
 import { FileLink } from './FileLink'
 import { QUESTIONS, type Question } from './questions'
 import { Square } from './Square'
 import styles from './Tool.module.css'
 
-type Step = { text: string; files: string[] }
+type Step = { concept: Concept; text: string; files: string[] }
 
 const GUARD = 'src/engine/guard.ts'
 const MATCH = 'src/engine/matchGuard.ts'
@@ -16,34 +18,39 @@ const REPORT = 'src/engine/report.ts'
 const HOW: Record<Question, { finds: Step; solves: Step }> = {
   'lose-pages': {
     finds: {
+      concept: CONCEPTS.reconciliation,
       text: 'It reads the list again, page by page, back to the last update saved. Then it compares the id of every contract.',
       files: [GUARD],
     },
-    solves: { text: 'It asks only for the pages with missing ids, adds those contracts and counts again.', files: [GUARD] },
+    solves: { concept: CONCEPTS.backfill, text: 'It asks only for the pages with missing ids, adds those contracts and counts again.', files: [GUARD] },
   },
   'swapped-dates': {
     finds: {
+      concept: CONCEPTS.dataContract,
       text: 'It compares four fields of each contract with the source: title, public body, amount and deadline.',
       files: [MATCH],
     },
     solves: {
+      concept: CONCEPTS.grouping,
       text: `It puts back what the source says. From ${PATTERN_FROM} equal mistakes, it reports a pattern to the team.`,
       files: [MATCH, REPORT],
     },
   },
   'changed-article': {
     finds: {
-      text: 'It opens the original again, splits both texts into sentences and looks for the ones that differ.',
+      concept: CONCEPTS.hash,
+      text: 'It opens the original again and compares two fingerprints. If they differ, it looks for the sentences that changed.',
       files: [GUARD],
     },
-    solves: { text: 'It marks the old and the new sentence, and writes a warning for the client.', files: [GUARD, REPORT] },
+    solves: { concept: CONCEPTS.versions, text: 'It marks the old and the new sentence, and writes a warning for the client.', files: [GUARD, REPORT] },
   },
   'deleted-post': {
     finds: {
+      concept: CONCEPTS.gone,
       text: 'It opens the original again. Only a clear “it does not exist” counts. An error or silence proves nothing.',
       files: [GUARD],
     },
-    solves: { text: 'It keeps the saved copy, and tells the client that it is no longer online.', files: [GUARD, REPORT] },
+    solves: { concept: CONCEPTS.tombstone, text: 'It keeps the saved copy, and tells the client that it is no longer online.', files: [GUARD, REPORT] },
   },
 }
 
@@ -86,7 +93,7 @@ export function ToolDetail({ onBack, onDone }: Props) {
       <p className={styles.sure} data-enter="4">
         <b>How often does it look for changes?</b> {HOW_OFTEN}
         <br />
-        <b>And if it cannot be sure?</b> It never says “complete” without proof. The client reads “updating” or “incomplete”, and
+        <b>And if it cannot be sure?</b> The gate stays closed (<ConceptLink concept={CONCEPTS.gate} />). It never says “complete” without proof. The client reads “updating” or “incomplete”, and
         the team always gets a report.
       </p>
 
@@ -106,6 +113,9 @@ export function ToolDetail({ onBack, onDone }: Props) {
 function StepCell({ label, step }: { label: string; step: Step }) {
   return (
     <td data-label={label}>
+      <span className={styles.concept}>
+        <ConceptLink concept={step.concept} />
+      </span>
       {step.text}
       <span className={styles.files}>
         {step.files.map((file) => (
