@@ -57,7 +57,7 @@ npm start          # production server. Reads the PORT variable
 
 ```
 data/contracts.json      real public contracts, saved copy
-data/examples.json       invented article and post (step 6)
+data/examples.json       invented article and post
 data/gazette.json        invented gazette, only for the drill
 src/engine/types.ts      shared types
 src/engine/reader.ts     brings the contracts in
@@ -98,7 +98,7 @@ src/components/fly.ts        the movements: squares that travel, parts that fade
 src/components/VisitPlan.tsx  the plan of visits, and its work after some time
 src/components/Engineering.tsx  the design, for a technical reader
 src/components/questions.ts  the four questions, and the real case behind each one, with its source
-design/reference.html    interactive visual reference
+design/reference.html    early sketch of the page. docs/DESIGN.md wins
 ```
 
 The engine is plain TypeScript. It must not import React or Next.js, so that it could move into another product without this website.
@@ -176,8 +176,8 @@ Sebastian reviews every change and must be able to explain every line.
 3. Write the test first. Run it and show that it **fails** for the right reason.
 4. Write the simplest code that passes. Prefer clear code over clever code.
 5. Break the code on purpose once, show that the test notices, and undo it.
-6. Suggest an entry for `docs/DECISIONS.md` when something was decided, rejected, measured or wrong, including your own mistakes. Never invent an entry.
-7. Update `docs/PROCESS.md` and the status table in `README.md` when a step ends.
+6. Suggest a row for `docs/DECISIONS.md` when something is decided: the decision and its reason. Never invent one.
+7. Keep the documents concise and linear. They describe the final product, and not the attempts, the changes of mind or the questions on the way.
 8. One change per commit, titled `feat:`, `fix:`, `test:`, `docs:` or `chore:`. Never commit, push or deploy without his yes.
 
 If a test cannot pass, say so. Never weaken a test or hide an error to make it green.

@@ -57,6 +57,27 @@ A job that stops halfway ends with exit code 0. To the platform it is a success,
 | Write the audit | Completeness indicator | The share that arrived, before and after. It is empty when nobody knows the total | [audit.ts](../src/engine/audit.ts) |
 | Open or close the gate | Write, audit, publish | The bookmark moves only if the gate opens | [audit.sql](../db/audit.sql) |
 
+```mermaid
+sequenceDiagram
+  participant S as Public source
+  participant R as Reader
+  participant G as Guard
+  participant P as Client's PIOS
+  participant T as Codara team
+  S->>R: Page 1 of 3
+  Note over R: Stops early, without an error
+  R->>P: 30 contracts
+  Note over G: Gate closed
+  G->>S: What did you publish?
+  S-->>G: 81 contracts
+  G->>P: What did you save?
+  P-->>G: 30 contracts
+  G->>S: Send me the 51 missing
+  G->>P: 51 recovered, marked late
+  Note over G: Counts again. Gate open
+  G->>T: Report: what failed and what was recovered
+```
+
 **What a closed gate stops.** Items that arrived are proof that something happened, so an alert that they already justify goes out. What waits is any conclusion that depends on *how few* there are. PIOS shows an example of 64 news items when 16 are usual. If only 37% arrive, which is what the first story measures, 64 look like 24, and an alert set at twice the usual number stays quiet. [signal.ts](../src/engine/signal.ts) makes this calculation. The limit of twice is our assumption.
 
 **Texts** have no list to compare with. The guard compares the SHA-256 of the saved text with the SHA-256 of the original. If they are equal, it stops. If not, it looks for the sentences that changed. Only a clear "it does not exist" ([404 or 410](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.11)) means deleted.
@@ -129,11 +150,15 @@ The difference is the reader of the result. Those systems warn an engineer. This
 
 ## 7. What is still open
 
-- **Two updates in the same minute.** If one arrives before the reading begins and the other after, the bookmark could pass the second one. A real PIOS should start each window a little before the bookmark. The backfill already accepts repetitions.
-- **A list that moves during the recovery.** New items push the others to later pages, so the guard may not find an item where it was. It then says "incomplete", and never "complete".
-- **The cost of reading twice.** The guard reads the list again. For sources that allow it, a [conditional request](https://www.rfc-editor.org/rfc/rfc9110.html#section-13) makes this cheap.
-- **The rhythm of each source.** Doubling the wait and stopping after 85 days are our proposal. With a history of changes, each source could have its own plan.
-- **A change between two late visits.** It is seen at the next visit, or when an alert uses the text. The client should see the date of the last visit.
-- **Sources without a list.** Without a total, the completeness is unknown and the gate cannot open by itself. A person must decide what to do with those sources.
+The demo reads a saved copy, saves nothing, starts by hand and has been tested with about a hundred contracts. [PLAN.md](PLAN.md#what-comes-next) says what a real version would need. These are the open points of the design itself:
+
+| Open point | What happens today | A way forward |
+|---|---|---|
+| Two updates in the same minute, one before the reading begins and one after | The bookmark could pass the second one | Start each window a little before the bookmark. The backfill already accepts repetitions |
+| A list that moves during the recovery | It says "incomplete", and never "complete" | Read the list again from the start |
+| The cost of reading twice | The guard reads the whole list again | A [conditional request](https://www.rfc-editor.org/rfc/rfc9110.html#section-13), where the source allows it |
+| The rhythm of each source | The same plan for every text. It is our proposal | A plan for each source, from its history of changes |
+| A change between two late visits | It is seen at the next visit, or when an alert uses the text | Show the client the date of the last visit |
+| Sources without a list | The completeness is unknown, and the gate stays closed | A person decides what to do with them |
 
 The full list of concepts, each with its public source, is in [concepts.ts](../src/engine/concepts.ts) and at the end of the page.

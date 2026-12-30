@@ -7,7 +7,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'Source guard',
-  description: 'A small demo: is the information complete, unchanged and still there?',
+  description: 'A small demo: is the information complete, right, unchanged and still there?',
 }
 
 /** Wraps every page of the app. */
