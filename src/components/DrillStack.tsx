@@ -13,7 +13,7 @@ const RUNS: { when: string; text: string; file: string; command?: string }[] = [
   { when: 'On this page', text: 'The buttons above run the same code on the server.', file: 'src/app/api/drill/route.ts' },
   { when: 'Before a change', text: 'This command ends with an error if one drill fails.', command: 'npm run drill', file: 'scripts/drill.mjs' },
   { when: 'Before a change of the design', text: 'This one checks the model with TLC, inside Docker.', command: 'npm run verify:model', file: 'verification/check.sh' },
-  { when: 'In Codara Studio', text: 'This file asks to run the drill and the tests when the engine changes. It has not been tried inside Studio yet.', file: '.codara/verify.json' },
+  { when: 'In Codara Studio', text: 'This file is prepared to ask for the drill and the tests when the engine changes.', file: '.codara/verify.json' },
 ]
 
 /** The four steps of every drill, in order. */
