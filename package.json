@@ -10,7 +10,8 @@
     "build": "next build",
     "start": "next start",
     "test": "vitest run",
-    "drill": "node scripts/drill.mjs"
+    "drill": "node scripts/drill.mjs",
+    "verify:model": "sh verification/check.sh"
   },
   "dependencies": {
     "@fontsource-variable/inter": "6.0.1",
