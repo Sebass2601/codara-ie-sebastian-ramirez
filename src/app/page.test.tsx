@@ -1,5 +1,5 @@
 // Checks that the page opens with the story, and is honest about what it is and what it cannot do.
-import { existsSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
 import data from '../../data/contracts.json'
@@ -65,7 +65,8 @@ test('explains the drill with its real files, and with a real test copied from t
 test('shows what a gap does to an alert, with the figure measured by the engine', () => {
   expect(html).toContain('Why a gap matters: PIOS can miss an alert')
   expect(html).toContain('the number can look normal, and nobody is warned')
-  expect(html).toMatch(/type="range"[^>]*value="37"/)
+  expect(html).toMatch(/type="range"[^>]*value="24"/)
+  expect(html).toContain('37%')
   expect(html).toContain('our assumption')
   expect(html).toContain('codarasolutions.com/pios')
 })
@@ -87,4 +88,16 @@ test('says what is published about PIOS and what is supposed', () => {
   expect(html).toContain('What we know about PIOS, and what we suppose')
   expect(html).toContain('We have not seen the inside of PIOS')
   expect(html).toContain('a second invented client')
+})
+
+test('the open part has the name that the soft change looks for', () => {
+  const css = readFileSync(new URL('./globals.css', import.meta.url), 'utf8')
+  const [, name] = css.match(/::view-transition-old\((\w+)\)/)!
+  expect(html).toContain(`view-transition-name:${name}"`)
+})
+
+test('shows the mark of the browser tab next to the name', () => {
+  const [header] = html.match(/<header.*?<\/header>/s)!
+  expect(header).toMatch(/<strong><img[^>]*src="\/icon\.svg"[^>]*\/>Source guard<\/strong>/)
+  expect(existsSync(new URL('./icon.svg', import.meta.url))).toBe(true)
 })

@@ -2,7 +2,9 @@
   scroll-margin-top: 8px;
 }
 
+/* The name lets the browser move the menu on its own. globals.css says how. */
 .parts {
+  view-transition-name: parts;
   display: flex;
   flex-wrap: wrap;
   gap: 4px 28px;
@@ -11,10 +13,10 @@
 }
 
 .parts button {
+  position: relative;
   margin-bottom: -1px;
-  padding: 8px 0;
+  padding: 8px 0 10px;
   border: 0;
-  border-bottom: 2px solid transparent;
   background: none;
   color: var(--soft-ink);
   font-size: 15px;
@@ -27,8 +29,17 @@
 }
 
 .parts button[aria-current] {
-  border-bottom-color: var(--teal);
   color: var(--teal);
+}
+
+/* The line has a name, so that it slides from one part to the next. */
+.parts button[aria-current]::after {
+  view-transition-name: open-part;
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--teal);
 }
 
 .parts button:disabled {

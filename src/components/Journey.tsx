@@ -1,9 +1,10 @@
 'use client'
 // Joins the three parts of the page: what happened to others, the tool, and the story of a client. It must not decide any result.
 import { useLayoutEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import type { Contract } from '../engine/types'
 import { Background } from './Background'
-import { flyFrom, placesOf } from './fly'
+import { changeSoftly, flyFrom, placesOf } from './fly'
 import styles from './Journey.module.css'
 import type { Plays } from './questions'
 import { Story } from './Story'
@@ -22,8 +23,11 @@ export function Journey({ contracts, plays }: Props) {
   const leaving = useRef<DOMRect[] | null>(null)
 
   function go(next: Part) {
-    leaving.current = placesOf(stage.current!.querySelectorAll('[data-fly]'))
-    setPart(next)
+    changeSoftly(() => {
+      leaving.current = placesOf(stage.current!.querySelectorAll('[data-fly]'))
+      // The browser takes the new picture right after this, so React must not wait.
+      flushSync(() => setPart(next))
+    })
   }
 
   useLayoutEffect(() => {
@@ -32,7 +36,7 @@ export function Journey({ contracts, plays }: Props) {
     leaving.current = null
     // The button that was pressed is gone, so the focus goes to the new headline.
     stage.current.querySelector('h1')?.focus({ preventScroll: true })
-    // The story is taller than the other parts, so it starts at the top of the window.
+    // The story is taller than the other parts, so it starts at the top of the window. The soft change hides this jump.
     if (part === 'story' || stage.current.getBoundingClientRect().top < 0) stage.current.scrollIntoView()
     flyFrom([...stage.current.querySelectorAll('[data-fly]')], places)
   }, [part])
@@ -51,10 +55,13 @@ export function Journey({ contracts, plays }: Props) {
         </button>
       </nav>
 
-      {part === 'background' && <Background onDone={() => go('tool')} onSkip={() => go('story')} />}
-      {part === 'tool' && <Tool onBack={() => go('background')} onDone={() => go('detail')} />}
-      {part === 'detail' && <ToolDetail onBack={() => go('tool')} onDone={() => go('story')} />}
-      {part === 'story' && <Story contracts={contracts} plays={plays} />}
+      {/* globals.css uses this name. In a CSS Module, the build would change it. */}
+      <div style={{ viewTransitionName: 'part' }}>
+        {part === 'background' && <Background onDone={() => go('tool')} onSkip={() => go('story')} />}
+        {part === 'tool' && <Tool onBack={() => go('background')} onDone={() => go('detail')} />}
+        {part === 'detail' && <ToolDetail onBack={() => go('tool')} onDone={() => go('story')} />}
+        {part === 'story' && <Story contracts={contracts} plays={plays} />}
+      </div>
     </div>
   )
 }

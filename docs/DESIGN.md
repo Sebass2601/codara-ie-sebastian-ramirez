@@ -102,6 +102,8 @@ One family, **Inter**, the same one that Codara's website uses. It is served by 
 - The count goes up as squares land. It never jumps ahead of them.
 - Stop or restart cleanly if someone presses quickly.
 - A text that changes rises into its place, the title first. A text that stays the same does not move, so the eye goes to what is new.
+- **One part of the page fades into the next.** The old one leaves first, so that two texts are never on top of each other. The line of the menu slides to the open part.
+- A link to another section glides there in 1.4 seconds, slow at the start and at the end. It stops if the reader moves the page.
 - With "reduce motion" active, show each final state at once.
 
 ## Quality checks for every screen

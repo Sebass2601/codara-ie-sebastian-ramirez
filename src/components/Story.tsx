@@ -13,6 +13,7 @@ import { ContractsStage } from './ContractsStage'
 import { Difference } from './Difference'
 import { DocumentBoard } from './DocumentBoard'
 import { FileLink } from './FileLink'
+import { GlideLink } from './GlideLink'
 import { MatchBoard } from './MatchBoard'
 import { Outcome } from './Outcome'
 import { QUESTIONS, type Play, type Plays, type Question } from './questions'
@@ -166,9 +167,9 @@ export function Story({ contracts, plays }: Props) {
               Next: {next.ask}
             </button>
           )}
-          <a className={next ? styles.button : styles.main} href="#drill">
+          <GlideLink to="drill" className={next ? styles.button : styles.main}>
             See who checks the guard
-          </a>
+          </GlideLink>
         </Difference>
       ) : (
         <div key={question} className={styles.stage} data-scan={index === guardFrom || undefined}>

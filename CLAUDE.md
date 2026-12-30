@@ -93,7 +93,8 @@ src/components/ToolDetail.tsx  how the guard finds and solves each problem
 src/components/DrillStack.tsx  how the drill checks, with links to the real files
 src/components/Pipeline.tsx  the way through PIOS, and what is supposed
 src/components/Route.tsx     where each step of a story happens, and the gate
-src/components/GapImpact.tsx  the effect of a gap on an alert
+src/components/GapImpact.tsx  the effect of a gap on an alert, with one square for each item
+src/components/fly.ts        the movements: squares that travel, parts that fade, links that glide
 src/components/VisitPlan.tsx  the plan of visits, and its work after some time
 src/components/Engineering.tsx  the design, for a technical reader
 src/components/questions.ts  the four questions, and the real case behind each one, with its source

@@ -21,7 +21,11 @@ export default function Page() {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <strong>Source guard</strong>
+        <strong>
+          {/* The name follows it, so a screen reader can skip the picture. */}
+          <img src="/icon.svg" alt="" width={26} height={26} />
+          Source guard
+        </strong>
         <span>A demo by Sebastian Ramirez, not an official Codara page</span>
       </header>
 

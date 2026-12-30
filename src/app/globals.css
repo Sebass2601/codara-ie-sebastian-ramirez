@@ -70,6 +70,39 @@ a {
   }
 }
 
+/* When the reader opens another part, the menu and the line under it slide. It never blocks a click. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.45, 0.05, 0.2, 1);
+}
+
+/* The old part leaves before the new one arrives, so that two texts are never on top of each other. */
+::view-transition-old(part) {
+  animation: leave 0.2s ease-in both;
+}
+
+::view-transition-new(part) {
+  animation: arrive 0.4s 0.18s ease-out both;
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-enter] {
     animation: none;

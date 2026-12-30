@@ -5,6 +5,7 @@ import { HOW_OFTEN } from '../engine/howItWorks'
 import { PATTERN_FROM } from '../engine/types'
 import { ConceptLink } from './ConceptLink'
 import { FileLink } from './FileLink'
+import { GlideLink } from './GlideLink'
 import { QUESTIONS, type Question } from './questions'
 import { Square } from './Square'
 import styles from './Tool.module.css'
@@ -65,7 +66,7 @@ export function ToolDetail({ onBack, onDone }: Props) {
       </h1>
       <p className={`${styles.lead} ${styles.wide}`} data-enter="2">
         It is written in <b>TypeScript</b> and runs on <b>Node.js</b>. It uses no AI: it follows fixed rules, so the same data
-        always gives the same answer. The page only draws what the program finds. <a href="#drill">Run it yourself</a>
+        always gives the same answer. The page only draws what the program finds. <GlideLink to="drill">Run it yourself</GlideLink>
       </p>
 
       <table className={styles.how} data-enter="3">
