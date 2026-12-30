@@ -8,11 +8,11 @@ This repository is **public**. Write every file, commit and comment as if anyone
 
 A small live demo for Codara Solutions, made by Sebastian Ramirez as an internship exercise.
 
-**The problem:** a client may be deciding on information that is incomplete, has changed or no longer exists, and nobody knows.
+**The problem:** a client may be deciding on information that is incomplete, wrong, changed or gone, and nobody knows.
 
 **The tool has two parts:**
 
-- **The guard** would live inside each client's PIOS, because each client has its own sources. It compares what a source published with what was saved, recovers what it can, marks only the affected topic, and always reports.
+- **The guard** would live inside each client's PIOS, because each client has its own sources. It compares what a source published with what was saved and with what the client sees, recovers what it can, marks only the affected topic, and always reports. When the same mistake repeats, it reports the pattern.
 - **The drill** runs only inside Codara, on saved copies of public sources. It breaks a copy on purpose to prove that the guard notices.
 
 A person with no technical background must understand the whole process by looking at the screen.
@@ -62,21 +62,27 @@ src/engine/types.ts      shared types
 src/engine/reader.ts     brings the contracts in
 src/engine/breaker.ts    damages a copy, only for the demo and the drill
 src/engine/guard.ts      compares, recovers, marks
+src/engine/matchGuard.ts  compares what the client sees with the source, and finds mistakes that repeat
 src/engine/report.ts     what the client sees and what the team receives
 src/engine/run.ts        joins the parts and returns a trace
 src/engine/story.ts      turns the trace into scenes for the screen
+src/engine/matchStory.ts     the same, for what the client sees
 src/engine/documentStory.ts  the same, for the article and the post
 src/engine/howItWorks.ts the short technical note of each scene
 src/engine/gazetteReader.ts  a simple reader of the official gazette, with a common mistake
 src/engine/gazetteGuard.ts   finds what that reader lost
-src/app/gazette.ts       downloads one day of the gazette. The only file that uses the internet
-src/app/firstRuns.ts     the first run of each story, for each client
+src/app/plays.ts         runs every story without the guard and with it, for each client
+src/app/realTests.ts     reads two real tests of the drill, to show them on the page
 src/engine/format.ts     writes dates and amounts
 src/engine/drill.ts      runs every rehearsal
 scripts/drill.mjs        the drill in the terminal
 .codara/verify.json      tells Codara Studio when to run the drill
 src/app/                 pages and API routes
 src/components/          the visual parts
+src/components/Tool.tsx  introduces the tool, for each client and for the team
+src/components/ToolDetail.tsx  how the guard finds and solves each problem
+src/components/DrillStack.tsx  how the drill checks, with links to the real files
+src/components/questions.ts  the four questions, and the real case behind each one, with its source
 design/reference.html    interactive visual reference
 ```
 
@@ -84,13 +90,13 @@ The engine is plain TypeScript. It must not import React or Next.js, so that it 
 
 ## How the engine works
 
-`POST /api/run` receives `{ client, fault, guardOn }`, runs the engine and returns a trace. `POST /api/check` receives `{ date }`, reads that day of the official gazette live and returns what is missing. `POST /api/drill` receives `{ guardOn }` and returns all the results. Validate the input and answer 400 to anything unknown.
+`POST /api/run` receives `{ client, fault, guardOn }`, runs the engine and returns a trace. The page does not call it: it has every trace from the start, so that the story never waits. `POST /api/drill` receives `{ guardOn }` and returns all the results, each one with its checks: what was expected and what was found. Validate the input and answer 400 to anything unknown.
 
 A **trace** is an ordered list of what happened. The screen only plays it.
 
 ```ts
 type ClientId = 'construction' | 'software'
-type Fault = 'none' | 'lose-pages' | 'empty-answer' | 'repeated-page' | 'changed-article' | 'deleted-post'
+type Fault = 'none' | 'lose-pages' | 'empty-answer' | 'repeated-page' | 'swapped-dates' | 'changed-article' | 'deleted-post'
 type Certainty = 'confirmed' | 'suspected'
 
 type TraceStep =
@@ -100,6 +106,10 @@ type TraceStep =
   | { kind: 'compared'; published: number; saved: number; missing: string[] }
   | { kind: 'recovered'; page: number; ids: string[] }
   | { kind: 'held'; ids: string[] }
+  | { kind: 'shown'; contracts: ShownContract[] }
+  | { kind: 'differs'; checked: number; differences: Difference[] }
+  | { kind: 'pattern'; fact: Fact; how: string; ids: string[] }
+  | { kind: 'corrected'; ids: string[] }
   | { kind: 'visited'; saved: Document; original: Document | null }
   | { kind: 'changed'; before: string[]; after: string[] }
   | { kind: 'gone' }
@@ -128,6 +138,7 @@ If the first page is empty and the bookmark was not reached, the answer is "noth
 | Repeated | Wait for a person | "being checked" |
 | Changed | Marked, with old and new text | "the original changed" |
 | Gone | Keep the saved copy | "no longer online" |
+| Not as the source says | Wait until it is corrected | "corrected", with how many were wrong |
 | Recovered late | Go out, marked late | "complete", with "arrived late" |
 
 ### What the guard cannot catch

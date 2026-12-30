@@ -10,26 +10,40 @@ You see it in the public list, you see it travel, and you see where it ends. Whe
 
 The look follows Codara's public website, so that the demo feels at home next to PIOS: a lot of white, a soft teal mist, large and light headlines, thin lines and small status pills. The squares are our own idea, and they are the only strong element on the page.
 
-## Three screens
+## The page
 
-| Screen | Question it answers | Main action |
+| Part | Question it answers | Main action |
 |---|---|---|
-| **Follow a reading** | What happens to the information, step by step? | Play, Next, Back, guard on or off |
+| **1. Real cases** | Does this really happen? | Next, Back, or skip to the clients |
+| **2. The tool** | What does it do, for the client and for the team? A second page says that a real program does the work: its technology, how it finds and solves each problem, and the script of each step | Next |
+| **3. The client** | Who decides with this information, and what do they want? | Choose client A or B |
+| **4. The story** | What happens to that client, without the guard and with it? | Turn the guard on |
 | **Drill lab** | How do we know that the guard still works? | Run the drills, guard on or off |
-| **Check a real source** | Does a simple reader lose anything in a real source today? | Choose a day and check it |
 
-"Follow a reading" opens first. The reviewers may open the link alone, without anyone explaining it, so the headline of each step must tell the story by itself.
+The reviewers may open the link alone, without anyone explaining it, so the headline of each step must tell the story by itself.
 
-## The story, step by step
+**The same squares travel** from the hundred of the opening to the two clients, and from the chosen client to its story.
 
-1. The contracts are open in the public list.
-2. The reader stops after the first page.
-3. PIOS shows 30, and **nothing looks wrong**. Do not hint at the problem on the client's screen. That is the point.
-4. The guard compares, and the missing squares appear as empty orange outlines.
-5. It goes back and brings them. They travel in green.
-6. The client gets a calm answer, and the team gets a report. It says what did not arrive, and does not guess why.
+## The shapes
 
-With the guard off, the story ends at step 3: "Without the guard, the client decides with 30 of 81."
+Each failure has its own shape. It is the same in the opening, in the buttons and in the panels.
+
+| Shape | Meaning |
+|---|---|
+| Hollow square | Missing |
+| Diamond | Does not match the source |
+| Half square | Changed |
+| Small dot | Gone |
+
+In the opening, the number of squares must come from the numbers of the source. A test checks it. The first three must be recent, so that nobody thinks that the problem is already solved. The last one looks back ten years, because pages disappear little by little.
+
+## The story, in two acts
+
+1. **Without the guard**, three scenes. The information arrives, something goes wrong, and **nothing looks wrong**. Do not hint at the problem on the client's screen. That is the point. The third scene shows the damage.
+2. **"Turn the guard on"** is for the person to press. The same reading goes on: the guard compares, recovers or corrects, and reports. It says what it saw, and does not guess why.
+3. **The end** puts the two results side by side.
+
+In "Does it match the source?", the numbers of the date travel from the source to the screen. When the day and the month are swapped, their paths cross. Then the wrong contracts leave the others and come together, because the pattern is what the team needs.
 
 ## Light and dark have a meaning
 
@@ -67,16 +81,18 @@ One family, **Inter**, the same one that Codara's website uses. It is served by 
 - Big count: 500, 64 px, with digits of equal width.
 - Description below the headline: 450, 20 px, in the main text colour.
 - Technical note: 16 px with a teal title, to the right of the headline. On a phone it goes after the panel.
-- In the real check, a square is one notice. Solid teal: found by the simple reader. Hollow orange: found only by the guard.
 - Text: 400, 17 px. Nothing smaller than 14 px.
 
 ## Movement
 
 - A saved text travels from the original to PIOS in the same way, behind the guard.
-- Squares move only when a person presses something, or while the story is playing.
+- **Nothing plays by itself.** Everything moves only when a person presses something. A test checks that there is no timer.
+- When the article changes, the old date is crossed out on the original and the new one lands next to it. The client's copy stays calm.
+- When the day and the month are swapped, both numbers stay orange until the guard corrects them. The orange is for the person who watches, so the panel also says "The client gets no warning."
 - A square leaves its place in the list, passes the reader and the guard, and lands in PIOS. About 1.5 seconds, with a short delay between squares.
 - The count goes up as squares land. It never jumps ahead of them.
 - Stop or restart cleanly if someone presses quickly.
+- A text that changes rises into its place, the title first. A text that stays the same does not move, so the eye goes to what is new.
 - With "reduce motion" active, show each final state at once.
 
 ## Quality checks for every screen

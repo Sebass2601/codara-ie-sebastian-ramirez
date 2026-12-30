@@ -1,30 +1,33 @@
 # Source guard
 
-**Is the information complete, unchanged and still there?**
+**Is the information complete, right, unchanged and still there?**
 
 A small live demo by Sebastian Ramirez, made as an exercise for [Codara Solutions](https://www.codarasolutions.com).
 
 **Try it: [source-guard.codara.cloud](https://source-guard.codara.cloud)**
 
-![The guard compares the public list with what was saved, and finds 51 missing contracts](design/screen-story.png)
+![The guard compares each date with the source, and finds the same mistake 12 times](design/screen-story.png)
 
 ## Try it in two minutes
 
-1. **Press Play.** Follow 81 real contracts, and see 51 of them get lost without an error. Then turn the guard off and see who notices. Client B, a software company, has the same failure with its own contracts: it sees 6 of 20.
-2. **Press "Run the drill".** It breaks saved copies in seven ways, to prove that the guard still notices.
+1. **Start with the real cases.** Four of them, each with its source. Move with Next and Back.
+2. **Meet the tool.** What it would do for each client, and how the team would work with it. A second page explains the program behind the screen: its technology, and the script of each step.
+3. **Choose a client.** Each one has a goal and its own real contracts.
+4. **Follow its screen.** First without the guard, until the damage is done. Then turn the guard on, and compare the two endings. In "Does it match the source?", 12 of 81 deadlines are wrong, and the guard sees that it is the same mistake 12 times.
+5. **Press "Run the drill".** It breaks saved copies in eight ways, to prove that the guard still notices. Open the checks of each one to see what it expected and what it found.
 
 ## The problem
 
-A client may be deciding on information that is incomplete, has changed or no longer exists, and nobody knows.
+A client may be deciding on information that is incomplete, wrong, changed or gone, and nobody knows.
 
 An example with real data: on 28 December 2026, Spain's list of public contracts held 81 construction contracts open to offers in its three newest pages. A program that reads only the first page shows **30**, and no error appears. The largest of the 81, worth €70.7 million before tax, is one of the 51 it misses.
 
 ## The idea
 
-- **The guard** would live inside each client's PIOS. It compares what a source published with what was saved, recovers what it can, and always reports to the team.
+- **The guard** would live inside each client's PIOS. It compares what a source published with what was saved and with what the client sees. It recovers what it can, and always reports to the team. If the same mistake repeats, it reports the pattern.
 - **The drill** would run only inside Codara. It breaks saved copies on purpose, to prove that the guard still notices.
 
-Each real failure becomes a new drill, and the improved guard protects every client.
+Each real failure becomes a new drill. The team corrects PIOS, so that its reader does not make the same mistake again, and the better PIOS goes to every client.
 
 ```mermaid
 flowchart TB
@@ -37,9 +40,9 @@ flowchart TB
     T["Team<br/>finds the cause"] --> D["Drill<br/>repeats the failure on a copy"]
   end
   A -- report --> T
-  D -- improved guard --> A
-  D -- improved guard --> B
-  D -- improved guard --> C
+  D -- better PIOS --> A
+  D -- better PIOS --> B
+  D -- better PIOS --> C
 ```
 
 ## Run it on your computer
@@ -50,7 +53,7 @@ It needs Node 22.
 npm install
 npm run dev      # the page, at localhost:3000
 npm test         # all the tests, without internet
-npm run drill    # the seven rehearsals, in the terminal
+npm run drill    # the eight rehearsals, in the terminal
 ```
 
 ## What this is not
@@ -64,7 +67,7 @@ The simple reader of the gazette was written for this demo, with a common mistak
 - [How it was made](docs/PROCESS.md)
 - [How it should look](docs/DESIGN.md)
 - [Plan, step by step](docs/PLAN.md)
-- [Decisions, mistakes and hours](docs/DECISIONS.md)
+- [Decisions](docs/DECISIONS.md)
 - [Where the data comes from](data/README.md)
 
 Built with Claude Code, one reviewed step at a time.

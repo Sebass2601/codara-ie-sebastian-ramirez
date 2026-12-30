@@ -29,6 +29,8 @@ The article and the post are drafted with Claude, reviewed by Sebastian. Both ca
 It replaces the animation of the whole system, which was one more demonstration. The gazette sends a part alone when it has a single element, and a simple reader that expects lists loses it. The three situations still use saved copies, so they always work.
 
 ### Step 8
+An eighth rehearsal came later, with the fourth question.
+
 | What we break | What the guard must do |
 |---|---|
 | Remove pages 2 and 3 | Find the gap, recover, report |
@@ -36,6 +38,7 @@ It replaces the animation of the whole system, which was one more demonstration.
 | Send page 1 twice | Count each contract once and hold the false increase |
 | Change one sentence in an article | Show the old and the new version |
 | Delete a post | Keep the copy and say that it is no longer online |
+| Swap the day and the month of the deadlines | Show what the source says, and report the pattern |
 | Send a notice alone, not in a list | Find it anyway and report it. This failure comes from the real gazette |
 | Break nothing | Stay silent |
 
@@ -43,7 +46,12 @@ Add `.codara/verify.json` so that Codara Studio could run the drill when the eng
 
 ### Extra, only with time left
 - [x] A second client on the same screen. Each client sees only its own contracts
+- [x] A fourth question: does the client see what the source says? With the pattern reported to the team
+- [x] A story in two acts, with real cases first and the two results at the end
+- [x] The live check of the real gazette leaves the page, so that nothing competes with the story
 - [ ] Mexico's evening edition
+
+Tried and removed: a searcher of real public sources. It answered another question, and it was never published. The live check of step 7 was published and later removed. Its failure stays as a drill.
 
 ## Final check
 
@@ -53,7 +61,7 @@ Add `.codara/verify.json` so that Codara Studio could run the drill when the eng
 - [x] No keys, private notes or PDF files in the repository or its history
 - [x] The app is always on, and the "Service down" alert is active
 - [ ] Sebastian can explain every file
-- [ ] `docs/DECISIONS.md` is complete, with the hours
+- [x] `docs/DECISIONS.md` holds the final decisions, in order
 
 ## First message for Claude Code
 
