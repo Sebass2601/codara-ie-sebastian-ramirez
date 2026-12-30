@@ -14,15 +14,17 @@ The look follows Codara's public website, so that the demo feels at home next to
 
 | Part | Question it answers | Main action |
 |---|---|---|
-| **1. Real cases** | Does this really happen? | Next, Back, or skip to the clients |
-| **2. The tool** | What does it do, for the client and for the team? A second page says that a real program does the work: its technology, how it finds and solves each problem, and the script of each step | Next |
-| **3. The client** | Who decides with this information, and what do they want? | Choose client A or B |
-| **4. The story** | What happens to that client, without the guard and with it? | Turn the guard on |
+| **1. Real cases** | Does this really happen? | Next, Back, or skip to the story |
+| **2. The tool** | What does it do, for the client and for the team? The first page draws the way through PIOS, with the gate that the guard adds. A second page says that a real program does the work: its technology, and the concept and the script of each step | Next |
+| **3. The story** | Who decides with this information, and what happens to them, without the guard and with it? | Turn the guard on |
+| **A gap can silence an alert** | Why does a gap matter? | Move the control |
+| **Thousands of texts** | Can this work at a large scale? | Move the days |
 | **Drill lab** | How do we know that the guard still works? | Run the drills, guard on or off |
+| **The engineering** | Can a technical reader trust the design? | Open the code and the sources |
 
 The reviewers may open the link alone, without anyone explaining it, so the headline of each step must tell the story by itself.
 
-**The same squares travel** from the hundred of the opening to the two clients, and from the chosen client to its story.
+**The same squares travel** from the hundred of the opening to the tool, and from the tool to the story of the client.
 
 ## The shapes
 
@@ -44,6 +46,12 @@ In the opening, the number of squares must come from the numbers of the source. 
 3. **The end** puts the two results side by side.
 
 In "Does it match the source?", the numbers of the date travel from the source to the screen. When the day and the month are swapped, their paths cross. Then the wrong contracts leave the others and come together, because the pattern is what the team needs.
+
+## The way through PIOS
+
+The drawing of the tool has six parts and the same eight squares in each one. A solid circle means that Codara has published that part, a hollow one that we suppose it. The gate is the only dark part, because it is what we add.
+
+In the story, a thin line with four stops says where each step happens. A closed gate cuts the line, and an open one lets it pass. The word next to it always says which one it is.
 
 ## Light and dark have a meaning
 
@@ -80,7 +88,7 @@ One family, **Inter**, the same one that Codara's website uses. It is served by 
 - Section title: 500, 28 px.
 - Big count: 500, 64 px, with digits of equal width.
 - Description below the headline: 450, 20 px, in the main text colour.
-- Technical note: 16 px on a dark teal card, to the right of the headline. It ends with the script that does the step and a link to its code. It keeps the same height in every step, so that the buttons do not move. On a phone it goes after the panel.
+- Technical note: 16 px on a dark teal card, to the right of the headline. It ends with the engineering concept, the script that does the step and a link to each one. It keeps the same height in every step, so that the buttons do not move. On a phone it goes after the panel.
 - "This really happened": a soft orange block with larger text, so that nobody skips it.
 - Text: 400, 17 px. Nothing smaller than 14 px.
 

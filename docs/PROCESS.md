@@ -23,7 +23,8 @@ flowchart LR
 | Build | A reader, a breaker and a guard that compares, recovers, counts again and reports | 30 returns to 81. Without the guard, it stays at 30 |
 | Extend | The same idea for a text that changes, a post that disappears and a date that is shown wrong | Four questions, and a report that finds the mistake that repeats |
 | Prove | A drill that breaks saved copies in eight ways | All pass with the guard. Without it, only "Break nothing" passes |
-| Tell | Real cases, the tool, a client to choose, and two acts: without the guard and with it | A person with no technical background can follow it, and a technical one can open the code of each step |
+| Tell | Real cases, the tool, the story of one client, and two acts: without the guard and with it | A person with no technical background can follow it, and a technical one can open the code of each step |
+| Design | Read standards, books and similar systems, and everything that Codara has published about PIOS | An audit gate that fits in PIOS, with the names that engineers use, proved in PostgreSQL and in TLA+ |
 
 ## The method
 
@@ -45,6 +46,8 @@ flowchart LR
 | How does the guard find out, and why tell the team? | Every step has a short technical note |
 | What gets better, the guard or PIOS? | PIOS: the team corrects its reader, so that the mistake does not come back |
 | Is this a real program? | Every step names its script and links to its code |
+| Is it practical with thousands of texts? | A plan of visits that get further apart, and then stop |
+| How would it fit in the real PIOS? | An audit gate before the engine, and a table of what is known and what is supposed |
 
 ## How the parts work together
 
@@ -58,12 +61,14 @@ sequenceDiagram
   S->>R: Page 1 of 3
   Note over R: Stops early, without an error
   R->>P: 30 contracts
+  Note over G: Gate closed
   G->>S: What did you publish?
   S-->>G: 81 contracts
   G->>P: What did you save?
   P-->>G: 30 contracts
   G->>S: Send me the 51 missing
   G->>P: 51 recovered, marked late
+  Note over G: Counts again. Gate open
   G->>T: Report: what failed and what was recovered
 ```
 
@@ -72,7 +77,10 @@ sequenceDiagram
 - **The data:** the saved copy was compared with the extracted original using a checksum, a code that changes if one character changes. They matched.
 - **The counts:** taken by a program from the official list, not by hand.
 - **The real cases:** each number was read in the original page or study, which is linked next to it.
-- **The code:** more than 170 tests run without internet.
+- **The code:** more than 220 tests run without internet.
+- **The SQL:** the tests run it in PGlite, which is PostgreSQL inside Node.js. Its tables and statements were also accepted by a normal PostgreSQL 17 server.
+- **The model:** checked with TLC, the tool of TLA+. The design passes, and each planted mistake breaks its rule.
+- **The concepts:** each link was opened, to see that it says what we use it for.
 - **The tests:** each part was broken on purpose. Most breaks were noticed at once. The others showed what was missing, such as a test for the label "invented example" and one for the crossed-out date. Now they exist.
 - **The page:** opened in Chrome at laptop and phone size, with the keyboard, with quick presses and with "reduce motion" active, without errors.
 - **Not checked:** `.codara/verify.json` has not run inside Codara Studio.
@@ -84,6 +92,7 @@ sequenceDiagram
 | What is this? | [README.md](../README.md) |
 | What are the rules? | [CLAUDE.md](../CLAUDE.md) |
 | What was built, step by step? | [PLAN.md](PLAN.md) |
+| How would it work in a real PIOS? | [ENGINEERING.md](ENGINEERING.md) |
 | Why was it decided? | [DECISIONS.md](DECISIONS.md) |
 | How should it look? | [DESIGN.md](DESIGN.md) |
 | Where is the data from? | [data/README.md](../data/README.md) |

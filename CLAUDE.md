@@ -1,6 +1,6 @@
 # Source guard
 
-Instructions for Claude Code in this repository. Read this file, `docs/DESIGN.md` and `docs/PLAN.md` before writing code.
+Instructions for Claude Code in this repository. Read this file, `docs/ENGINEERING.md`, `docs/DESIGN.md` and `docs/PLAN.md` before writing code.
 
 This repository is **public**. Write every file, commit and comment as if anyone could read it.
 
@@ -21,7 +21,7 @@ A person with no technical background must understand the whole process by looki
 
 1. **Public information only.** Nothing behind a login. No passwords, keys or tokens in the code, the history or the deployed app.
 2. **Nothing goes out to real people.** Reports are drafts shown on the screen. No email, Slack or GitHub messages.
-3. **Be honest on the page.** Say that this is a small imitation, not the real PIOS, and that the clients are invented. Label every invented item "invented example". Show the source and date of the real data.
+3. **Be honest on the page.** Say that this is a small imitation, not the real PIOS, and that the client is invented. Label every invented item "invented example". Show the source and date of the real data.
 4. **Never show "nothing new" when the truth is "we could not read everything".**
 5. **The guard must not know what the breaker did.** `src/engine/guard.ts` never imports `breaker.ts` and never receives the name of the fault. A test checks this.
 6. **The screen never invents a result.** Every number and state comes from the engine's trace. No hard-coded 81, 30 or 51 in components.
@@ -40,7 +40,7 @@ A person with no technical background must understand the whole process by looki
 | Node | 22, fixed in `engines` |
 | Hosting | Codara Cloud |
 
-No database, no accounts and no saved state on the server. Two people can open the demo at once without affecting each other. Ask Sebastian before adding any dependency.
+The page has no database, no accounts and no saved state on the server. `@electric-sql/pglite` is only for the tests of `db/`. Two people can open the demo at once without affecting each other. Ask Sebastian before adding any dependency.
 
 ## Commands
 
@@ -48,6 +48,7 @@ No database, no accounts and no saved state on the server. Two people can open t
 npm run dev        # local app
 npm test           # all tests, without internet
 npm run drill      # the drill in the terminal. Exits with an error if a drill fails
+npm run verify:model  # checks the model of the design with TLC. Needs Docker
 npm run build      # must pass before every push
 npm start          # production server. Reads the PORT variable
 ```
@@ -63,6 +64,12 @@ src/engine/reader.ts     brings the contracts in
 src/engine/breaker.ts    damages a copy, only for the demo and the drill
 src/engine/guard.ts      compares, recovers, marks
 src/engine/matchGuard.ts  compares what the client sees with the source, and finds mistakes that repeat
+src/engine/audit.ts      the audit record: window, completeness and gate
+src/engine/fingerprint.ts  the SHA-256 of a text. Only on the server
+src/engine/signal.ts     what a gap does to an alert that counts
+src/engine/schedule.ts   when to go back to a text, and how much work that is
+src/engine/campaign.ts   one fault in every possible place, and the false alarms
+src/engine/concepts.ts   the engineering concepts, each with its public source
 src/engine/report.ts     what the client sees and what the team receives
 src/engine/run.ts        joins the parts and returns a trace
 src/engine/story.ts      turns the trace into scenes for the screen
@@ -72,16 +79,23 @@ src/engine/howItWorks.ts the short technical note of each scene
 src/engine/gazetteReader.ts  a simple reader of the official gazette, with a common mistake
 src/engine/gazetteGuard.ts   finds what that reader lost
 src/app/plays.ts         runs every story without the guard and with it, for each client
-src/app/realTests.ts     reads two real tests of the drill, to show them on the page
+src/app/realCode.ts      reads real code from its files, to show it on the page
 src/engine/format.ts     writes dates and amounts
 src/engine/drill.ts      runs every rehearsal
 scripts/drill.mjs        the drill in the terminal
+db/                      the same audit in PostgreSQL, and the test that both agree
+verification/            the model of the design in TLA+, with planted mistakes
 .codara/verify.json      tells Codara Studio when to run the drill
 src/app/                 pages and API routes
 src/components/          the visual parts
 src/components/Tool.tsx  introduces the tool, for each client and for the team
 src/components/ToolDetail.tsx  how the guard finds and solves each problem
 src/components/DrillStack.tsx  how the drill checks, with links to the real files
+src/components/Pipeline.tsx  the way through PIOS, and what is supposed
+src/components/Route.tsx     where each step of a story happens, and the gate
+src/components/GapImpact.tsx  the effect of a gap on an alert
+src/components/VisitPlan.tsx  the plan of visits, and its work after some time
+src/components/Engineering.tsx  the design, for a technical reader
 src/components/questions.ts  the four questions, and the real case behind each one, with its source
 design/reference.html    interactive visual reference
 ```
@@ -90,7 +104,7 @@ The engine is plain TypeScript. It must not import React or Next.js, so that it 
 
 ## How the engine works
 
-`POST /api/run` receives `{ client, fault, guardOn }`, runs the engine and returns a trace. The page does not call it: it has every trace from the start, so that the story never waits. `POST /api/drill` receives `{ guardOn }` and returns all the results, each one with its checks: what was expected and what was found. Validate the input and answer 400 to anything unknown.
+`POST /api/run` receives `{ client, fault, guardOn }`, runs the engine and returns a trace. The page does not call it: it has every trace from the start, so that the story never waits. `POST /api/drill` receives `{ guardOn }` and returns `{ results, campaign }`: each rehearsal with its checks, and the campaign when the guard is on. Validate the input and answer 400 to anything unknown.
 
 A **trace** is an ordered list of what happened. The screen only plays it.
 
@@ -106,11 +120,13 @@ type TraceStep =
   | { kind: 'compared'; published: number; saved: number; missing: string[] }
   | { kind: 'recovered'; page: number; ids: string[] }
   | { kind: 'held'; ids: string[] }
+  | { kind: 'audited'; audit: Audit }
   | { kind: 'shown'; contracts: ShownContract[] }
   | { kind: 'differs'; checked: number; differences: Difference[] }
   | { kind: 'pattern'; fact: Fact; how: string; ids: string[] }
   | { kind: 'corrected'; ids: string[] }
   | { kind: 'visited'; saved: Document; original: Document | null }
+  | { kind: 'fingerprinted'; saved: string; original: string }
   | { kind: 'changed'; before: string[]; after: string[] }
   | { kind: 'gone' }
   | { kind: 'marked'; topic: string; state: TopicState }
@@ -123,10 +139,11 @@ Add step kinds when a new fault needs them. Discuss the change first.
 
 1. It keeps a **bookmark**: the newest update saved before this reading.
 2. It walks the list from the newest page towards older ones until it reaches the bookmark.
-3. It compares the unique ids it saw with the ids that were saved.
+3. It ignores what was published after the reading began: that belongs to the next one. Then it compares the unique ids it saw with the ids that were saved.
 4. If ids are missing and the original is available, it recovers them and **counts again**.
 5. If something is still missing, the topic stays "updating" or becomes "incomplete". It never says "complete".
-6. It always writes a report, even if everything was recovered.
+6. It always writes an audit. If something was wrong, it also writes a report, even if everything was recovered.
+7. The gate opens, and the bookmark can move, only if nothing is missing or repeated.
 
 If the first page is empty and the bookmark was not reached, the answer is "nothing arrived", not "nothing happened".
 

@@ -11,8 +11,10 @@ One step at a time. Each step ends with something you can see or run. All the st
 | 5. Changed and gone | An invented article and an invented post, with their two failures | Old and new text side by side, and "no longer online" |
 | 6. What the client sees | The guard compares each fact on the screen with the source | 12 of 81 dates are wrong, and the report says that it is one mistake, 12 times |
 | 7. Drill | Eight rehearsals on the page and in `npm run drill` | All pass with the guard. Without it, only "Break nothing" passes |
-| 8. Story | Real cases, the tool, two clients, and two acts: without the guard and with it | A person who knows nothing about it can explain it back |
+| 8. Story | Real cases, the tool, one client, and two acts: without the guard and with it | A person who knows nothing about it can explain it back |
 | 9. The program behind it | Every step names its script and links to its code | A technical reader can go from any step to its file |
+| 10. The engineering | An audit gate with a measured completeness, the same audit in PostgreSQL, a campaign of faults and a formal model | Both audits agree, no fault escapes, no healthy reading raises an alarm, and the model finds its four planted mistakes |
+| 11. The visits | A plan that says when to go back to each text | The work of a day stops growing after 85 days, and a text is always checked before an alert uses it |
 
 ## Details
 
@@ -38,13 +40,14 @@ The article and the post are drafted with Claude, reviewed by Sebastian. Both ca
 | Send a notice alone, not in a list | Find it anyway and report it |
 | Break nothing | Stay silent |
 
-`.codara/verify.json` asks Codara Studio to run the drill when the engine changes. It follows the rules in their public code, but it has not been tried inside Studio.
+`.codara/verify.json` asks Codara Studio to run the drill and the tests when the code changes. It follows the rules in their public code, but it has not been tried inside Studio.
 
 ## What a real PIOS would still need
 
 - A part that downloads each live source, and a guard that waits for it.
-- A timer, so that the guard looks again at each text.
-- A place to keep the bookmarks and the reports.
+- A timer that follows the plan of `src/engine/schedule.ts`.
+- The tables of `db/schema.sql` in the database of each client, for the bookmarks and the audits.
+- The open points at the end of [ENGINEERING.md](ENGINEERING.md), such as two updates in the same minute.
 - A person at Codara who says how much of this PIOS already covers.
 
 ## Final check
