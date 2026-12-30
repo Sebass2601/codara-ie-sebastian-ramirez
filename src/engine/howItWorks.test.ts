@@ -94,7 +94,7 @@ test('says how often the guard looks again, in a step that everybody sees', () =
   expect(HOW_OFTEN).toBe('In a real PIOS, it would look again after 1 hour, and then wait twice as long each time, for 85 days.')
   for (const fault of ['changed-article', 'deleted-post'] as const) {
     const { scenes, guardFrom } = inTwoActs(text(fault, false), text(fault, true))
-    expect(scenes[guardFrom].text).toContain(HOW_OFTEN)
+    expect(scenes[guardFrom].text).toContain(`${HOW_OFTEN} This keeps clients up to date without overloading the guard. Search engines call this a crawl budget.`)
   }
 })
 

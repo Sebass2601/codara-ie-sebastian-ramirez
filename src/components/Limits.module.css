@@ -17,3 +17,9 @@
   color: var(--ink);
   font-weight: 550;
 }
+
+.start {
+  display: block;
+  margin-top: 2px;
+  font-size: 15px;
+}

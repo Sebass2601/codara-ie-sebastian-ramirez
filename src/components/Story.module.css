@@ -1,14 +1,3 @@
-.intro {
-  margin: 0 0 10px;
-  font-size: 18px;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
-}
-
-.intro b {
-  font-weight: 600;
-}
-
 /* One row on a laptop, so that the panel below stays on the screen. */
 .situations {
   display: flex;
@@ -80,7 +69,7 @@
 .how {
   align-self: start;
   /* The same height in every step, so that the buttons below do not move. */
-  min-height: 218px;
+  min-height: 230px;
   padding: 14px 20px 16px;
   border-radius: 14px;
   background: var(--teal-deep);

@@ -39,7 +39,7 @@ export function Background({ onDone, onSkip }: Props) {
             </>
           ) : (
             <>
-              <h1 tabIndex={-1} data-enter="1">What if your screen is wrong, and nobody knows?</h1>
+              <h1 tabIndex={-1} data-enter="1">What if our data report is wrong, and nobody knows?</h1>
               <p data-enter="2">It has already happened to others. Here are four real cases.</p>
             </>
           )}

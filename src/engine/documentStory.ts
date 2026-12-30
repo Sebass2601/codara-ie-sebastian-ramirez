@@ -1,6 +1,6 @@
 // Turns the trace of one saved text into scenes. It must take every state and every sentence from the trace.
 import { sentencesOf, wordsThatDiffer } from './format'
-import { HOW_OFTEN, TEXT_NOTES, fingerprintNote } from './howItWorks'
+import { HOW_OFTEN, TEXT_NOTES, WHY_THIS_PLAN, fingerprintNote } from './howItWorks'
 import { documentMessage } from './report'
 import { NOBODY_KNOWS, NOTES, pick, type Moment } from './story'
 import type { Document, TraceStep } from './types'
@@ -75,7 +75,7 @@ export function tellDocumentStory(trace: TraceStep[]): DocumentScene[] {
     const compared: DocumentScene = {
       ...later,
       headline: 'The guard reads the original again and compares.',
-      text: `It marks only what is different. ${HOW_OFTEN}`,
+      text: `It marks only what is different. ${HOW_OFTEN} ${WHY_THIS_PLAN}`,
       how: fingerprintNote(prints.saved, prints.original),
       guard: count === 0 ? 'New order' : count === 1 ? '1 sentence changed' : `${count} sentences changed`,
       guardState: 'alert',
@@ -100,7 +100,7 @@ export function tellDocumentStory(trace: TraceStep[]): DocumentScene[] {
     const looked: DocumentScene = {
       ...later,
       headline: 'The guard looks for the original, and it does not exist.',
-      text: `The source says that it is not there. ${HOW_OFTEN}`,
+      text: `The source says that it is not there. ${HOW_OFTEN} ${WHY_THIS_PLAN}`,
       how: TEXT_NOTES.gone,
       guard: 'No longer online',
       guardState: 'alert',
@@ -151,7 +151,7 @@ function whatHappensLater(
         ? 'Without the guard, the client decides with the old text.'
         : `Without the guard, the client trusts a ${kind} that is gone.`,
       text: change
-        ? `The original now says ${change.newWords}. PIOS still says ${change.oldWords}, and nobody knows.`
+        ? `The owners changed the original source, and now it says ${change.newWords}. PIOS still says ${change.oldWords}, and nobody knows.`
         : NOBODY_KNOWS,
     }
   }

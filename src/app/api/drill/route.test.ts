@@ -11,12 +11,8 @@ test('returns every rehearsal, with the guard on or off', async () => {
   expect(off.results.filter(({ passed }: { passed: boolean }) => passed)).toHaveLength(1)
 })
 
-test('returns the campaign only with the guard, because without it nobody looks', async () => {
-  const on = await (await post('{"guardOn":true}')).json()
-  const off = await (await post('{"guardOn":false}')).json()
-  expect(on.campaign.faults).toHaveLength(6)
-  expect(on.campaign.healthy.falseAlarms).toBe(0)
-  expect(off.campaign).toBeNull()
+test('returns only the rehearsals, because the campaign runs in the terminal', async () => {
+  expect(Object.keys(await (await post('{"guardOn":true}')).json())).toEqual(['results'])
 })
 
 test.each(['{"guardOn":"yes"}', '{}', '{"guardOn":true,"copy":{}}', 'null', '[]', 'hello'])('refuses %s', async (body) => {

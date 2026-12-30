@@ -1,0 +1,81 @@
+.lanes {
+  margin-bottom: 18px;
+}
+
+.lanes small {
+  color: var(--mist);
+  font-size: 14px;
+}
+
+.lanes li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 132px 66px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+  font-size: 16px;
+}
+
+.lanes b {
+  font-weight: 600;
+}
+
+/* The line in the middle is the reader. */
+.lane {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  height: 14px;
+}
+
+.lane::before {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  left: 64px;
+  border-left: 2px solid rgb(255 255 255 / 0.6);
+  content: '';
+}
+
+.lane i {
+  width: 14px;
+  height: 14px;
+  border-radius: 3.5px;
+}
+
+.lane i[data-passes='true'] {
+  background: #8fd8d0;
+  transform: translateX(76px);
+  animation: pass 0.8s cubic-bezier(0.45, 0.05, 0.3, 1) backwards;
+}
+
+.lane i[data-passes='false'] {
+  border: 2px solid #ffb765;
+  animation: stop 0.8s ease-out backwards;
+}
+
+@keyframes pass {
+  from {
+    transform: none;
+  }
+}
+
+/* It reaches the reader, and comes back empty. */
+@keyframes stop {
+  from {
+    background: #8fd8d0;
+    border-color: #8fd8d0;
+  }
+
+  55% {
+    background: #8fd8d0;
+    transform: translateX(44px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lane i[data-passes] {
+    animation: none;
+  }
+}

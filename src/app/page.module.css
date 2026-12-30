@@ -48,6 +48,15 @@
   letter-spacing: -0.03em;
 }
 
+.limits + .limits {
+  margin-top: 0;
+}
+
+.limits p {
+  max-width: 78ch;
+  margin: 8px 0 0;
+}
+
 .honest {
   margin: 28px 0 0;
   color: var(--soft-ink);

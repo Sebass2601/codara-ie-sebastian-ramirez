@@ -1,4 +1,4 @@
-// Explains the design to a technical reader: what we suppose about PIOS, why the design can be trusted, and its concepts. It must not hold any result.
+// Explains the design to a technical reader: what we suppose about PIOS, and why the design can be trusted. It must not hold any result.
 import { CONCEPTS } from '../engine/concepts'
 import { ConceptLink } from './ConceptLink'
 import styles from './Engineering.module.css'
@@ -115,22 +115,6 @@ export function Engineering({ gateRule, modelRules, mistakes }: Props) {
           </tr>
         </tbody>
       </table>
-
-      <h3>The names behind each step</h3>
-      <p className={styles.text}>None of these ideas is ours. Each one links to the standard, the book or the team that explains it.</p>
-      <dl className={styles.concepts}>
-        {Object.values(CONCEPTS).map((concept) => (
-          <div key={concept.name} data-concept={concept.name}>
-            <dt>
-              <ConceptLink concept={concept} />
-            </dt>
-            <dd>
-              {concept.means} <span>{concept.here}</span>
-              <small>{concept.source}</small>
-            </dd>
-          </div>
-        ))}
-      </dl>
     </section>
   )
 }

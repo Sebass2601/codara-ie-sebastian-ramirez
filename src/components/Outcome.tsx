@@ -13,7 +13,7 @@ export function Outcome({ scene }: { scene: Moment }) {
       <h2>What each one would see in PIOS</h2>
       <div className={styles.sides}>
         <section className={styles.client}>
-          <h3>What the client sees</h3>
+          <h3>What the client sees in the PIOS dashboard</h3>
           {client ? (
             <div data-enter="1" key={`${client.title} ${client.text}`}>
               <p className={styles.status}>

@@ -32,3 +32,12 @@ export const plantedMistakes = () =>
       const [expect, what] = read(`verification/${file}`).split('\n')
       return { file: `verification/${file}`, breaks: expect.replace('\\* expect: ', ''), what: what.replace('\\* ', '') }
     })
+
+const readerLine = (name: string) => cut('src/engine/gazetteReader.ts', `const ${name} =`, '\n').trim()
+
+/** The line of the gazette reader with the mistake, and the two that solve it. */
+export const readerLines = () => ({
+  mistake: readerLine('onlyLists'),
+  first: readerLine('listOrOne'),
+  second: readerLine('insideText'),
+})

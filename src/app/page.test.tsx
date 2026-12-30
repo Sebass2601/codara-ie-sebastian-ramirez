@@ -3,7 +3,6 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
 import data from '../../data/contracts.json'
-import { CONCEPTS } from '../engine/concepts'
 import Page from './page'
 
 const html = renderToStaticMarkup(<Page />)
@@ -11,7 +10,7 @@ const html = renderToStaticMarkup(<Page />)
 test('says that it is an imitation with invented clients', () => {
   expect(html).toContain('small imitation')
   expect(html).toContain('not the real PIOS')
-  expect(html).toContain('the client is invented')
+  expect(html).toContain('the clients are invented')
 })
 
 test('shows the source of the saved copy', () => {
@@ -25,50 +24,33 @@ test('says what the guard cannot catch', () => {
   }
 })
 
-test('lists the eight rehearsals of the drill before anyone runs it, without a result', () => {
-  expect(html).toContain('Who checks the guard?')
-  expect(html).toContain('8 ways to test the guard')
-  expect(html.match(/data-rehearsal=/g)).toHaveLength(8)
-  expect(html).not.toMatch(/Passed|Failed/)
+test('leaves the drill inside the week at Codara, and not below the story', () => {
+  expect(html).not.toMatch(/id="drill"|data-rehearsal=/)
 })
 
 test('opens with the background, and lets anyone skip it or go step by step', () => {
-  expect(html).toContain('What if your screen is wrong, and nobody knows?')
+  expect(html).toContain('What if our data report is wrong, and nobody knows?')
   expect(html).toContain('Skip to the story')
-  const [nav] = html.match(/<nav.*?<\/nav>/s)!
-  expect([...nav.matchAll(/>(\d\. [^<]+)</g)].map(([, name]) => name)).toEqual(['1. Real cases', '2. The tool', '3. The story'])
+  const nav = html.match(/<nav.*?<\/nav>/s)![0].replace(/<\/?span>/g, '')
+  expect([...nav.matchAll(/>(\d\. [^<]+)</g)].map(([, name]) => name)).toEqual(['1. Real cases', '2. The tool', '3. The story', '4. One week at Codara'])
   expect(html).toMatch(/>Back<.*>Next</)
 })
 
 test('ends with the limits and the source, without a live check or a long explanation', () => {
   expect(html).not.toContain('What you are looking at')
   expect(html).not.toMatch(/<details|real source, live/)
+  expect(html).not.toContain('without endless work')
 })
 
 test('gives a transition to every text of the opening', () => {
-  expect(html).toMatch(/<h1[^>]*data-enter[^>]*>What if your screen is wrong/)
+  expect(html).toMatch(/<h1[^>]*data-enter[^>]*>What if our data report is wrong/)
   expect(html).toMatch(/<p data-enter[^>]*>It has already happened/)
   expect(html).toMatch(/<p data-enter[^>]*>Everything looks fine\./)
 })
 
-test('explains the drill with its real files, and with a real test copied from the project', () => {
-  for (const file of ['data/contracts.json', 'src/engine/breaker.ts', 'src/engine/guard.ts', 'src/engine/drill.ts', '.codara/verify.json']) {
-    expect(existsSync(file)).toBe(true)
-    expect(html).toContain(`blob/main/${file}`)
-  }
-  const [code] = html.match(/<pre.*?<\/pre>/s)!
-  expect(code).toContain('every rehearsal passes with the guard')
-  expect(code).toContain('without the guard')
-  expect(code.match(/expect\(/g)!.length).toBeGreaterThan(1)
-})
-
-test('shows what a gap does to an alert, with the figure measured by the engine', () => {
-  expect(html).toContain('Why a gap matters: PIOS can miss an alert')
-  expect(html).toContain('the number can look normal, and nobody is warned')
-  expect(html).toMatch(/type="range"[^>]*value="24"/)
-  expect(html).toContain('37%')
-  expect(html).toContain('our assumption')
-  expect(html).toContain('codarasolutions.com/pios')
+test('goes from the story to the engineering, with nothing between them and no list of concepts', () => {
+  expect([...html.matchAll(/<h2 id="(\w+)"/g)].map(([, id]) => id)).toEqual(['engineering', 'limits', 'growth'])
+  expect(html).not.toMatch(/Why a gap matters|The names behind each step|data-concept=/)
 })
 
 test('shows the rule of the database and the rules of the model, copied from their files', () => {
@@ -79,9 +61,13 @@ test('shows the rule of the database and the rules of the model, copied from the
   expect(html.match(/data-mistake=/g)).toHaveLength(mistakes.length)
 })
 
-test('lists every engineering concept with its source', () => {
-  for (const { url } of Object.values(CONCEPTS)) expect(html).toContain(`href="${url}"`)
-  expect(html.match(/data-concept=/g)).toHaveLength(Object.keys(CONCEPTS).length)
+test('says how the project can grow, that none of it is built, and what each part starts from', () => {
+  const [section] = html.match(/<section[^>]*aria-labelledby="growth".*?<\/section>/s)!
+  expect(section.match(/<li/g)).toHaveLength(4)
+  expect(section).toContain('None of them is built yet')
+  const files = [...section.matchAll(/blob\/main\/([^"]+)"/g)].map(([, file]) => file)
+  expect(files).toHaveLength(4)
+  for (const file of files) expect(existsSync(file)).toBe(true)
 })
 
 test('says what is published about PIOS and what is supposed', () => {

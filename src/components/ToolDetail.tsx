@@ -5,7 +5,6 @@ import { HOW_OFTEN } from '../engine/howItWorks'
 import { PATTERN_FROM } from '../engine/types'
 import { ConceptLink } from './ConceptLink'
 import { FileLink } from './FileLink'
-import { GlideLink } from './GlideLink'
 import { QUESTIONS, type Question } from './questions'
 import { Square } from './Square'
 import styles from './Tool.module.css'
@@ -55,10 +54,10 @@ const HOW: Record<Question, { finds: Step; solves: Step }> = {
   },
 }
 
-type Props = { onBack: () => void; onDone: () => void }
+type Props = { onBack: () => void; onDone: () => void; onWeek: () => void }
 
 /** The second page of the tool: a real program, and the script of each step. */
-export function ToolDetail({ onBack, onDone }: Props) {
+export function ToolDetail({ onBack, onDone, onWeek }: Props) {
   return (
     <div className={styles.tool}>
       <h1 className={styles.wide} tabIndex={-1} data-enter="1">
@@ -66,7 +65,10 @@ export function ToolDetail({ onBack, onDone }: Props) {
       </h1>
       <p className={`${styles.lead} ${styles.wide}`} data-enter="2">
         It is written in <b>TypeScript</b> and runs on <b>Node.js</b>. It uses no AI: it follows fixed rules, so the same data
-        always gives the same answer. The page only draws what the program finds. <GlideLink to="drill">Run it yourself</GlideLink>
+        always gives the same answer. The page only draws what the program finds.{' '}
+        <button type="button" className={styles.link} onClick={onWeek}>
+          Run it yourself, in the week at Codara
+        </button>
       </p>
 
       <table className={styles.how} data-enter="3">
@@ -105,7 +107,7 @@ export function ToolDetail({ onBack, onDone }: Props) {
         <button type="button" className={styles.main} onClick={onDone}>
           Next
         </button>
-        <p>Each link opens the real code. The demo reads saved copies, not live sources.</p>
+        <p>Each link opens the real code. The story reads saved copies. Only the last part reads a live source.</p>
       </div>
     </div>
   )

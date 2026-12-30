@@ -8,12 +8,11 @@ import { tellMatchStory } from '../engine/matchStory'
 import { inTwoActs, tellStory, type Moment } from '../engine/story'
 import type { Contract } from '../engine/types'
 import { CLIENT } from './client'
-import { ConceptLink } from './ConceptLink'
+import { ConceptLink, TextWithConcept } from './ConceptLink'
 import { ContractsStage } from './ContractsStage'
 import { Difference } from './Difference'
 import { DocumentBoard } from './DocumentBoard'
 import { FileLink } from './FileLink'
-import { GlideLink } from './GlideLink'
 import { MatchBoard } from './MatchBoard'
 import { Outcome } from './Outcome'
 import { QUESTIONS, type Play, type Plays, type Question } from './questions'
@@ -46,10 +45,18 @@ const BOTH_RUNS: Note = {
   script: { file: 'src/engine/run.ts', does: 'Runs every step, and writes down what happened.' },
 }
 
-type Props = { contracts: Contract[]; plays: Plays }
+type Place = { cliff: boolean; comparing: boolean; nextQuestion?: string }
+
+/** What the main button says: it always goes on, and names where when it leaves the story. */
+export function nameOfNext({ cliff, comparing, nextQuestion }: Place): string {
+  if (comparing) return `Next: ${nextQuestion ?? 'One week at Codara'}`
+  return cliff ? 'Turn the guard on' : 'Next'
+}
+
+type Props = { contracts: Contract[]; plays: Plays; onBack: () => void; onDone: () => void }
 
 /** The questions that the guard asks for this client, each with its story and its buttons. */
-export function Story({ contracts, plays }: Props) {
+export function Story({ contracts, plays, onBack, onDone }: Props) {
   const asked = QUESTIONS.filter(({ fault }) => plays[fault])
   const [question, setQuestion] = useState<Question>('lose-pages')
   const [index, setIndex] = useState(0)
@@ -74,6 +81,12 @@ export function Story({ contracts, plays }: Props) {
     setIndex(0)
   }
 
+  function goOn() {
+    if (!comparing) setIndex(index + 1)
+    else if (next) choose(next.fault)
+    else onDone()
+  }
+
   const step = (number: number) => (
     <li key={number}>
       <button
@@ -89,10 +102,6 @@ export function Story({ contracts, plays }: Props) {
 
   return (
     <section className={styles.story} aria-label="The story of the client">
-      <p className={styles.intro} data-client data-enter="1">
-        <b>{CLIENT.who} uses PIOS to {CLIENT.goal}.</b> Invented example, real contracts.
-      </p>
-
       <div className={styles.situations}>
         <h2 id="situations">Situations that can happen</h2>
         <div className={styles.questions} role="group" aria-labelledby="situations">
@@ -111,7 +120,11 @@ export function Story({ contracts, plays }: Props) {
             {comparing ? 'The same information, two different decisions.' : scene.headline}
           </h1>
           <p key={`text ${moment}`} data-enter="2">
-            {comparing ? `What this client wants: ${CLIENT.goal}.` : scene.text}
+            {comparing ? (
+              `What this client wants: ${CLIENT.goal}.`
+            ) : (
+              <TextWithConcept text={scene.text} concept={CONCEPTS.crawlBudget} />
+            )}
           </p>
           <Route scene={{ how, guardState: scene.guardState }} />
         </div>
@@ -133,16 +146,15 @@ export function Story({ contracts, plays }: Props) {
       </div>
 
       <div className={styles.controls}>
-        <button type="button" className={styles.button} onClick={() => setIndex(index - 1)} disabled={index === 0}>
+        <button type="button" className={styles.button} onClick={() => (index === 0 ? onBack() : setIndex(index - 1))}>
           Back
         </button>
         <button
           type="button"
           className={cliff ? `${styles.main} ${styles.turnOn}` : styles.main}
-          onClick={() => setIndex(index + 1)}
-          disabled={comparing}
+          onClick={goOn}
         >
-          {cliff ? 'Turn the guard on' : 'Next'}
+          {nameOfNext({ cliff, comparing, nextQuestion: next?.ask })}
         </button>
         <div className={styles.acts}>
           {[
@@ -161,16 +173,7 @@ export function Story({ contracts, plays }: Props) {
 
       {/* The board stays in place from scene to scene, so that its squares can travel. */}
       {comparing ? (
-        <Difference before={scenes[guardFrom - 1]} after={scene}>
-          {next && (
-            <button type="button" className={styles.main} onClick={() => choose(next.fault)}>
-              Next: {next.ask}
-            </button>
-          )}
-          <GlideLink to="drill" className={next ? styles.button : styles.main}>
-            See who checks the guard
-          </GlideLink>
-        </Difference>
+        <Difference before={scenes[guardFrom - 1]} after={scene} />
       ) : (
         <div key={question} className={styles.stage} data-scan={index === guardFrom || undefined}>
           {board(index)}

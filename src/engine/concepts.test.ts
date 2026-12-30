@@ -1,14 +1,12 @@
-// Checks the engineering concepts: each one has a plain meaning and a public source, and each one is used.
+// Checks the engineering concepts: each one has a public source, and each one is used.
 import { readFileSync, readdirSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { CONCEPTS } from './concepts'
 
 const all = Object.values(CONCEPTS)
 
-test('explains every concept in short plain words, with its source', () => {
-  for (const { means, here, source, url } of all) {
-    expect(means.length).toBeLessThanOrEqual(130)
-    expect(here.length).toBeLessThanOrEqual(130)
+test('gives every concept one name and its public source', () => {
+  for (const { source, url } of all) {
     expect(source).not.toBe('')
     expect(url).toMatch(/^https:\/\//)
   }

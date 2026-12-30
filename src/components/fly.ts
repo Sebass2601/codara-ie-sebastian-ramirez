@@ -52,3 +52,41 @@ export function flyFrom(elements: Element[], places: DOMRect[], { duration = 900
     )
   })
 }
+
+/** How long one turn of trips lasts. The next one starts when the squares have landed. */
+export const TURN_MS = 1000
+
+/** A square that goes between two stops, which are the elements with these names in `data-stop`. */
+export type Travel = { square: Element; from: string; to: string; turn: number; place: number }
+
+/** Sends small squares from stop to stop inside a box. They wait their turn, and repeat only while something is really waiting. Returns how to stop them. */
+export function travel(box: Element, travels: Travel[], { turnMs = TURN_MS, repeat = false } = {}) {
+  const moving: Animation[] = []
+  const stop = () => moving.forEach((animation) => animation.cancel())
+  if (prefersCalm()) return stop
+  const corner = box.getBoundingClientRect()
+  const centre = (stop: string) => {
+    const place = box.querySelector(`[data-stop="${stop}"]`)?.getBoundingClientRect()
+    return place && { x: place.left + place.width / 2 - corner.left, y: place.top + place.height / 2 - corner.top }
+  }
+  // Measure everything first. Moving while measuring would be slow.
+  const trips = travels.map((trip) => ({ ...trip, start: centre(trip.from), end: centre(trip.to) }))
+  for (const { square, start, end, turn, place } of trips) {
+    if (!start || !end) continue
+    const animation = square.animate(
+      [
+        { transform: `translate(${start.x}px, ${start.y}px)`, opacity: 1 },
+        { transform: `translate(${end.x}px, ${end.y}px)`, opacity: 1 },
+      ],
+      {
+        duration: turnMs * 0.62,
+        // One after another, so that a person can count them.
+        delay: turn * turnMs + place * turnMs * 0.055,
+        easing: 'cubic-bezier(.45, .05, .3, 1)',
+        iterations: repeat ? Infinity : 1,
+      },
+    )
+    moving.push(animation)
+  }
+  return stop
+}

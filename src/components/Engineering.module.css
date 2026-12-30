@@ -141,50 +141,13 @@
   font-weight: 650;
 }
 
-.concepts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 40px;
-  margin: 0;
-}
-
-.concepts > div {
-  padding: 14px 0 18px;
-  border-top: 1px solid var(--line);
-}
-
-.concepts dt {
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.concepts dd {
-  margin: 2px 0 0;
-  font-size: 15.5px;
-  line-height: 1.45;
-  text-wrap: pretty;
-}
-
-.concepts dd > span {
-  color: var(--teal);
-}
-
-.concepts small {
-  display: block;
-  margin-top: 4px;
-  color: var(--soft-ink);
-  font-size: 14px;
-}
-
 @media (max-width: 900px) {
   .engineering {
     margin-top: 64px;
     padding-top: 32px;
   }
 
-  .proofs,
-  .concepts {
+  .proofs {
     grid-template-columns: minmax(0, 1fr);
   }
 

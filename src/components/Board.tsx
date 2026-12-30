@@ -1,10 +1,11 @@
 'use client'
 // Draws the path of the contracts: public list, reader, guard and PIOS. It must only show what the scene says.
-import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import type { Scene } from '../engine/story'
 import type { Contract } from '../engine/types'
 import { CLIENT } from './client'
 import styles from './Board.module.css'
+import { moveWithArrows } from './moveWithArrows'
 
 const TRAVEL_MS = 1500
 const DELAY_MS = 18
@@ -148,13 +149,4 @@ function useTravel(board: React.RefObject<HTMLDivElement | null>, scene: Scene) 
 function middleOf(element: Element) {
   const { left, top, width, height } = element.getBoundingClientRect()
   return { x: left + width / 2, y: top + height / 2 }
-}
-
-function moveWithArrows(event: KeyboardEvent<HTMLElement>) {
-  const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key]
-  const squares = [...event.currentTarget.querySelectorAll('button')]
-  const position = squares.indexOf(event.target as HTMLButtonElement)
-  if (!step || position === -1) return
-  event.preventDefault()
-  squares[position + step]?.focus()
 }

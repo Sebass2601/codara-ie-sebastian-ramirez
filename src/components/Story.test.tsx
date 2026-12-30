@@ -4,26 +4,23 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
 import { contracts, plays } from '../app/plays'
 import { savedCopy } from '../app/savedCopy'
+import { CONCEPTS } from '../engine/concepts'
 import { CLIENT } from './client'
+import { TextWithConcept } from './ConceptLink'
 import { Difference } from './Difference'
 import { QUESTIONS } from './questions'
 import { ReportFacts } from './ReportFacts'
 import { Route } from './Route'
-import { Story, tell } from './Story'
+import { nameOfNext, Story, tell } from './Story'
 import type { Moment } from '../engine/story'
 
-const html = () => renderToStaticMarkup(<Story contracts={contracts} plays={plays} />)
+const html = () => renderToStaticMarkup(<Story contracts={contracts} plays={plays} onBack={() => {}} onDone={() => {}} />)
 
 test('opens without the guard, with one square for each contract of the client', () => {
   const page = html()
   expect(page.match(/data-published=/g)).toHaveLength(contracts.length)
   expect(page).toContain(`aria-label="${contracts[0].title}"`)
   expect(page).toContain('data-guard="off"')
-})
-
-test('introduces the client with its goal, and says that it is invented', () => {
-  const [intro] = html().match(/<p[^>]*data-client.*?<\/p>/s)!
-  for (const words of [CLIENT.who, CLIENT.goal, 'invented example']) expect(intro.toLowerCase()).toContain(words.toLowerCase())
 })
 
 test('never sends the contracts of another client to the page', () => {
@@ -46,6 +43,7 @@ test('shows a real case with its source in every story', () => {
 test('introduces the situations and the two views with a header', () => {
   expect(html()).toContain('Situations that can happen')
   expect(html()).toContain('What each one would see in PIOS')
+  expect(html()).toContain('What the client sees in the PIOS dashboard')
 })
 
 test('every story goes from no guard to guard, and ends with two different results', () => {
@@ -61,6 +59,7 @@ test('every story goes from no guard to guard, and ends with two different resul
       expect(end).toContain(words.replaceAll("'", '&#x27;'))
     }
     expect(end).toContain(after.report!.problem)
+    expect(end.match(/What the client sees in the PIOS dashboard/g)).toHaveLength(2)
   }
 })
 
@@ -81,9 +80,23 @@ test('nothing plays by itself: a person moves every story with Back and Next', (
   const page = html()
   expect(page).toMatch(/>Back<.*>Next</)
   expect(page).not.toMatch(/>(Play|Pause|Replay)</)
-  for (const file of ['Story', 'Background', 'Journey']) {
+  for (const file of ['Story', 'Background', 'Journey', 'MeetClient', 'Week']) {
     expect(readFileSync(new URL(`./${file}.tsx`, import.meta.url), 'utf8')).not.toMatch(/setTimeout|setInterval/)
   }
+})
+
+test('the same button always goes on: to the next step, the next question and then the week', () => {
+  const place = { cliff: false, comparing: false, nextQuestion: 'Has it changed?' }
+  expect(nameOfNext(place)).toBe('Next')
+  expect(nameOfNext({ ...place, cliff: true })).toBe('Turn the guard on')
+  expect(nameOfNext({ ...place, comparing: true })).toBe('Next: Has it changed?')
+  expect(nameOfNext({ ...place, comparing: true, nextQuestion: undefined })).toBe('Next: One week at Codara')
+  // It never stops, and the two results have no other buttons below them.
+  const file = readFileSync(new URL('./Story.tsx', import.meta.url), 'utf8')
+  expect(file).not.toContain('disabled')
+  const { scenes, guardFrom } = tell('lose-pages', plays['lose-pages']!, contracts)
+  expect(renderToStaticMarkup(<Difference before={scenes[guardFrom - 1]} after={scenes.at(-1)!} />)).not.toContain('<button')
+  expect(file).toContain('<Difference before={scenes[guardFrom - 1]} after={scene} />')
 })
 
 test('shows the old and the new date together at the moment when the article changes', () => {
@@ -97,7 +110,7 @@ test('shows the old and the new date together at the moment when the article cha
   const compared = renderToStaticMarkup(board(guardFrom))
   expect(compared).not.toMatch(/<del|<ins/)
   expect(compared.match(/data-mark="(New|Old)"/g)).toEqual(['data-mark="New"', 'data-mark="Old"'])
-  expect(scenes[guardFrom - 1].text).toContain('The original now says 15 January 2027. PIOS still says 29 January 2027')
+  expect(scenes[guardFrom - 1].text).toContain('The owners changed the original source, and now it says 15 January 2027. PIOS still says 29 January 2027')
 })
 
 test('keeps the swapped day and month marked until the guard corrects them', () => {
@@ -138,6 +151,18 @@ test('names the engineering concept of the step, and links to its source', () =>
   const { concept } = tell('lose-pages', plays['lose-pages']!, contracts).scenes[0].how
   expect(html()).toContain(concept.name)
   expect(html()).toContain(`href="${concept.url}"`)
+})
+
+test('links the crawl budget to its source, in the sentence that names it', () => {
+  const linked = (text: string) => renderToStaticMarkup(<TextWithConcept text={text} concept={CONCEPTS.crawlBudget} />)
+  for (const fault of ['changed-article', 'deleted-post'] as const) {
+    const { scenes, guardFrom } = tell(fault, plays[fault]!, contracts)
+    const { text } = scenes[guardFrom]
+    expect(linked(text)).toMatch(/Search engines call this a <a href="https:\/\/developers\.google\.com[^>]*>crawl budget<\/a>\.$/)
+    expect(linked(text).replace(/<[^>]+>/g, '')).toBe(text)
+  }
+  expect(linked('Nothing to link.')).toBe('Nothing to link.')
+  expect(readFileSync(new URL('./Story.tsx', import.meta.url), 'utf8')).toContain('<TextWithConcept text={scene.text}')
 })
 
 test('says where in the pipeline each step happens, and if the gate is open', () => {

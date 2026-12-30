@@ -34,3 +34,10 @@ test('separates what Codara has published from what this project supposes', () =
   expect(html.match(/data-basis="added"/g)).toHaveLength(1)
   for (const words of ['Codara says so', 'We suppose it', 'We add it']) expect(html).toContain(words)
 })
+
+test('says what a report is before it says what the team does with it', () => {
+  const page = renderToStaticMarkup(<Tool onBack={() => {}} onDone={() => {}} />)
+  const [intro, step] = ['Every time the guard finds a problem in the data, it sends a report to the Codara team.', 'Read the report'].map((words) => page.indexOf(words))
+  expect(intro).toBeGreaterThan(-1)
+  expect(intro).toBeLessThan(step)
+})

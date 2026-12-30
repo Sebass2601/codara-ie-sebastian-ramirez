@@ -1,0 +1,330 @@
+.source {
+  padding: 8px 14px;
+  border-left: 3px solid var(--teal);
+  background: var(--mist-soft);
+}
+
+/* The words of the story are larger, and this line is only a note. */
+p.source {
+  max-width: 78ch;
+  font-size: 15.5px;
+  font-weight: 400;
+}
+
+.source[data-kind='copy'],
+.source[data-kind='calm'] {
+  border-left-color: var(--orange);
+}
+
+/* Dark, because this is inside Codara. */
+.room {
+  padding: 28px 28px 24px;
+  border-radius: 16px;
+  background: var(--teal-deep);
+  color: var(--white);
+}
+
+.panel {
+  margin-top: 14px;
+  padding-top: 20px;
+  border-top: 1px solid rgb(255 255 255 / 0.32);
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 28px 52px;
+}
+
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.panel h2 span {
+  margin-left: 10px;
+  color: var(--mist);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.panel ul,
+.panel ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.days li {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) 106px;
+  gap: 12px;
+  padding: 7px 0;
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.days b {
+  font-weight: 550;
+}
+
+.none {
+  color: var(--mist);
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* A number appears when its squares have landed. */
+.count,
+.total,
+.big,
+.inbox li {
+  animation: land 0.4s var(--wait) backwards;
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+  }
+}
+
+.notices {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 2px;
+  padding-top: 4px;
+}
+
+.notices i {
+  width: 6px;
+  height: 6px;
+  border-radius: 1.5px;
+  background: #8fd8d0;
+  transition:
+    background-color 0.6s var(--wait),
+    box-shadow 0.6s var(--wait);
+}
+
+/* Hollow, so that nobody has to rely on colour. */
+.notices i[data-notice='lost'] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px #ffb765;
+}
+
+.notices i[data-notice='recovered'] {
+  background: var(--white);
+}
+
+.total {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+  font-size: 17px;
+}
+
+.total b,
+.big {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.total b {
+  font-size: 24px;
+  font-weight: 550;
+}
+
+.side p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.side .big {
+  text-wrap: balance;
+  margin: 14px 0 12px;
+  font-size: 52px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.big span {
+  margin-left: 12px;
+  font-size: 18px;
+  font-weight: 450;
+  letter-spacing: -0.01em;
+}
+
+/* The reports arrive separately, and end in one pile, because they say the same. */
+.gather {
+  height: 26px;
+}
+
+.gather i {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--teal-deep);
+  border-radius: 5px;
+  background: #ffb765;
+  transform: translateX(calc(var(--place) * 3px));
+  animation: gather 1.1s 0.5s cubic-bezier(0.45, 0.05, 0.3, 1) backwards;
+}
+
+@keyframes gather {
+  from {
+    transform: translateX(calc(var(--place) * 28px));
+  }
+}
+
+.inbox {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.inbox h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.inbox h3 span {
+  display: block;
+  color: var(--mist);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.inbox li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding: 7px 12px;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.inbox li b {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.side dl {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.side dt {
+  color: var(--mist);
+  font-size: 15px;
+}
+
+.side dd {
+  margin: 0 0 12px;
+}
+
+.line {
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  border-left: 3px solid #8fd8d0;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.24);
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.line[data-bad] {
+  border-left: 3px dashed #ffb765;
+}
+
+.laws li {
+  padding: 8px 0;
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.laws a {
+  color: inherit;
+}
+
+.work li {
+  padding: 11px 0;
+  border-top: 1px solid rgb(255 255 255 / 0.28);
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.work b {
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  /* The panel stays close to the headline, and the technical note goes after it. */
+  .week p.source {
+    min-height: 0;
+  }
+
+  .week > div:last-child {
+    order: 0;
+  }
+
+  /* What changes in each scene goes before the long list of squares. */
+  .side {
+    order: -1;
+  }
+
+  .room {
+    padding: 18px 16px;
+  }
+
+  .days li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+  }
+
+  .days .notices {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .inbox {
+    gap: 10px;
+  }
+
+  .inbox li {
+    padding: 6px 8px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notices i {
+    transition: none;
+  }
+
+  .count,
+  .total,
+  .big,
+  .inbox li,
+  .gather i {
+    animation: none;
+  }
+}

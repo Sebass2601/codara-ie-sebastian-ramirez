@@ -1,20 +1,16 @@
 // Shows the two endings of the same story, side by side. It must take every word about a result from the scenes.
-import type { ReactNode } from 'react'
 import type { Moment } from '../engine/story'
 import styles from './Difference.module.css'
 import { ReportFacts } from './ReportFacts'
 
-type Props = { before: Moment; after: Moment; children?: ReactNode }
+type Props = { before: Moment; after: Moment }
 
-/** The end without the guard and the end with it, and what to look at next. */
-export function Difference({ before, after, children }: Props) {
+/** The end without the guard and the end with it. */
+export function Difference({ before, after }: Props) {
   return (
-    <div className={styles.difference}>
-      <div className={styles.ends}>
-        <End name="Without the guard" scene={before} />
-        <End name="With the guard" scene={after} guarded />
-      </div>
-      <div className={styles.next}>{children}</div>
+    <div className={styles.ends}>
+      <End name="Without the guard" scene={before} />
+      <End name="With the guard" scene={after} guarded />
     </div>
   )
 }
@@ -25,7 +21,7 @@ function End({ name, scene, guarded = false }: { name: string; scene: Moment; gu
       <h2>{name}</h2>
       <p className={styles.result}>{scene.result}</p>
       <div className={styles.client}>
-        <h3>What the client sees</h3>
+        <h3>What the client sees in the PIOS dashboard</h3>
         <p>
           <b>{scene.client?.title}</b>
         </p>

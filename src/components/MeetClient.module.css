@@ -1,0 +1,77 @@
+/* Three steps of one thought: who, what for, and how PIOS helps. */
+.about li {
+  padding-top: 14px;
+  border-top: 2px solid var(--teal);
+}
+
+.works {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 16px 40px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.works > p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.works > p b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.squares {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.squares button {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--teal);
+  cursor: pointer;
+}
+
+.squares button:hover {
+  background: var(--teal-bright);
+}
+
+.squares button[aria-pressed='true'] {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.squares button:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.detail {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--line-strong);
+}
+
+@media (max-width: 900px) {
+  .works {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* On a phone there is no room next to the buttons. */
+@media (max-width: 600px) {
+  div > p.before {
+    flex: 1 0 100%;
+    order: -1;
+  }
+}

@@ -55,4 +55,9 @@
   .parts button {
     font-size: 14px;
   }
+
+  /* The four names fit in one line. The headline says the rest. */
+  .parts button span {
+    display: none;
+  }
 }

@@ -81,6 +81,13 @@
   color: var(--white);
 }
 
+.why {
+  margin: -8px 0 16px;
+  font-size: 18px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
 /* The line joins the steps, and the last one leads to the first again. */
 .team li {
   padding-top: 14px;
@@ -279,4 +286,15 @@
     font-size: 14px;
     line-height: 1.3;
   }
+}
+
+/* It opens another part, and looks like the links around it. */
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }

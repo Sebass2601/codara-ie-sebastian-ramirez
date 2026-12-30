@@ -20,6 +20,9 @@ export type Note = {
 /** How often the guard would visit a text again. A proposal: this demo has no timer. */
 export const HOW_OFTEN = `In a real PIOS, it would look again after ${PLAN[0]} hour, and then wait twice as long each time, for ${LAST_DAY} days.`
 
+/** Why the visits become less frequent, in words for the client. */
+export const WHY_THIS_PLAN = 'This keeps clients up to date without overloading the guard. Search engines call this a crawl budget.'
+
 const TEAM = 'What the team does with it'
 
 /** The notes of the story of the contracts. */

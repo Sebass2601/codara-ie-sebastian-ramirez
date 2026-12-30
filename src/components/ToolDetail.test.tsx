@@ -8,10 +8,10 @@ import { FACTS, PATTERN_FROM } from '../engine/types'
 import { QUESTIONS } from './questions'
 import { ToolDetail } from './ToolDetail'
 
-const html = renderToStaticMarkup(<ToolDetail onBack={() => {}} onDone={() => {}} />)
+const html = renderToStaticMarkup(<ToolDetail onBack={() => {}} onDone={() => {}} onWeek={() => {}} />)
 
 test('says that this is a real program, with its technology, and where to run it', () => {
-  for (const words of ['real program', 'TypeScript', 'Node.js', 'no AI', 'href="#drill"']) expect(html).toContain(words)
+  for (const words of ['real program', 'TypeScript', 'Node.js', 'no AI', 'Run it yourself']) expect(html).toContain(words)
 })
 
 test('the engine really uses no other library', () => {
