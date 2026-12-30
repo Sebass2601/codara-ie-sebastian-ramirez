@@ -63,7 +63,8 @@ test('explains the drill with its real files, and with a real test copied from t
 })
 
 test('shows what a gap does to an alert, with the figure measured by the engine', () => {
-  expect(html).toContain('A gap can silence an alert')
+  expect(html).toContain('Why a gap matters: PIOS can miss an alert')
+  expect(html).toContain('the number can look normal, and nobody is warned')
   expect(html).toMatch(/type="range"[^>]*value="37"/)
   expect(html).toContain('our assumption')
   expect(html).toContain('codarasolutions.com/pios')

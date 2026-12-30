@@ -17,7 +17,7 @@ The look follows Codara's public website, so that the demo feels at home next to
 | **1. Real cases** | Does this really happen? | Next, Back, or skip to the story |
 | **2. The tool** | What does it do, for the client and for the team? The first page draws the way through PIOS, with the gate that the guard adds. A second page says that a real program does the work: its technology, and the concept and the script of each step | Next |
 | **3. The story** | Who decides with this information, and what happens to them, without the guard and with it? | Turn the guard on |
-| **A gap can silence an alert** | Why does a gap matter? | Move the control |
+| **Why a gap matters: PIOS can miss an alert** | Why does a gap matter? | Move the control |
 | **Thousands of texts** | Can this work at a large scale? | Move the days |
 | **Drill lab** | How do we know that the guard still works? | Run the drills, guard on or off |
 | **The engineering** | Can a technical reader trust the design? | Open the code and the sources |

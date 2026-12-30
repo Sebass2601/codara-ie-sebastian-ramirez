@@ -23,10 +23,11 @@ export function GapImpact({ measured }: { measured: number }) {
   return (
     <section className={styles.impact} aria-labelledby="impact">
       <div>
-        <h2 id="impact">A gap can silence an alert</h2>
+        <h2 id="impact">Why a gap matters: PIOS can miss an alert</h2>
         <p>
-          PIOS looks for what grows faster than usual. Its <a href={url}>public page</a> shows an example: {published} news items
-          in 7 days, when {usual} are usual. That is {published / usual} times as many. Now move the control and lose a part of them.
+          PIOS raises an alert when a topic grows faster than usual. In its <a href={url}>public example</a>, {published} news
+          items arrive in 7 days, when {usual} are usual. If part of them never arrives, the number can look normal, and nobody is warned.
+          Move the control to see it.
         </p>
         <label>
           <span>

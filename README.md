@@ -14,7 +14,7 @@ A small live demo by Sebastian Ramirez, made as an exercise for [Codara Solution
 2. **Meet the tool.** Where it would sit in PIOS, and how the team would work with it. A second page explains the program behind the screen: its technology, and the concept and the script of each step.
 3. **Follow the story of one client,** an invented construction company with real contracts. First without the guard, until the damage is done. Then turn the guard on, and compare the two endings. In "Does it match the source?", 12 of 81 deadlines are wrong, and the guard sees that it is the same mistake 12 times.
 4. **Press "Run the drill".** It breaks saved copies in eight ways, to prove that the guard still notices. Then it breaks every contract, page, fact and sentence, one at a time: 630 faults.
-5. **Move the control in "A gap can silence an alert".** It shows why a gap is worse than a missing row.
+5. **Move the control in "Why a gap matters: PIOS can miss an alert".** It shows why a gap is worse than a missing row.
 
 ## The problem
 
