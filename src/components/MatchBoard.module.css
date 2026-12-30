@@ -1,0 +1,236 @@
+.board {
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+  padding: 20px 24px 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--mist-soft);
+}
+
+.side {
+  position: relative;
+  z-index: 1;
+  padding: 16px 22px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  transition: border-color 0.4s;
+}
+
+/* The numbers land here, so they must pass above everything else. */
+.side[data-side='screen'] {
+  z-index: 3;
+}
+
+.side[data-wrong] {
+  border: 2px solid var(--orange);
+  padding: 15px 21px 15px;
+}
+
+.side h2,
+.guard b {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.side > p,
+.side > a {
+  display: block;
+  margin: 2px 0 0;
+  overflow: hidden;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.date {
+  margin: 14px 0 10px;
+}
+
+.parts {
+  display: flex;
+  gap: 10px;
+}
+
+.parts span {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+
+.parts b {
+  display: block;
+  padding: 6px 12px;
+  border-radius: 9px;
+  background: var(--mist);
+  font-size: 42px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.parts b[data-moved] {
+  background: var(--orange-soft);
+  box-shadow: inset 0 0 0 2px var(--orange);
+}
+
+.parts small {
+  color: var(--soft-ink);
+  font-size: 14px;
+}
+
+.date p {
+  margin: 8px 0 0;
+  font-size: 17px;
+}
+
+.date p b {
+  font-weight: 600;
+}
+
+.empty {
+  display: grid;
+  place-content: center;
+  height: 128px;
+  margin: 14px 0 10px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 9px;
+  color: var(--soft-ink);
+  font-size: 16px;
+}
+
+.guard {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-content: center;
+  align-self: center;
+  gap: 6px;
+  min-height: 150px;
+  padding: 12px;
+  border: 2px solid var(--teal-deep);
+  border-radius: 14px;
+  background: var(--white);
+  text-align: center;
+  line-height: 1.3;
+  transition:
+    background 0.4s,
+    border-color 0.4s;
+}
+
+.guard span {
+  color: var(--ink);
+  font-size: 15px;
+  text-wrap: balance;
+}
+
+.guard[data-guard='off'] {
+  border-style: dashed;
+  border-color: var(--soft-ink);
+  background: var(--mist-soft);
+}
+
+.guard[data-guard='alert'] {
+  border-color: var(--orange);
+  background: var(--orange-soft);
+}
+
+.guard[data-guard='solved'] {
+  background: var(--mist);
+}
+
+.groups {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 32px;
+  min-height: 106px;
+}
+
+.group {
+  flex: 1 1 60%;
+}
+
+.group + .group {
+  flex: 1 1 40%;
+  padding-left: 32px;
+  border-left: 1px solid var(--line-strong);
+}
+
+.group h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.squares {
+  --size: 18px;
+  --wait: 700ms;
+  --each: 60ms;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* The pattern pulls its squares together. */
+.group[data-pattern] .squares {
+  --size: 24px;
+  gap: 4px;
+}
+
+@media (max-width: 900px) {
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .side,
+  .side[data-wrong] {
+    padding: 12px 14px;
+  }
+
+  .parts b {
+    padding: 4px 10px;
+    font-size: 32px;
+  }
+
+  .date {
+    margin: 8px 0 6px;
+  }
+
+  .empty {
+    height: 98px;
+    margin: 8px 0 6px;
+  }
+
+  .guard {
+    align-self: stretch;
+    min-height: 62px;
+    padding: 8px;
+    gap: 0;
+  }
+
+  .groups {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .group,
+  .group + .group {
+    flex: none;
+    padding: 0;
+    border: 0;
+  }
+
+  .squares {
+    --size: 14px;
+    gap: 4px;
+  }
+}

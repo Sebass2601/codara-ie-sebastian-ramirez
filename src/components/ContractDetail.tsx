@@ -16,7 +16,7 @@ export function ContractDetail({ contract }: { contract: Contract | null }) {
   return (
     <div className={styles.detail} aria-live="polite" ref={detail}>
       {contract ? (
-        <>
+        <div data-enter="1" key={contract.id}>
           <p className={styles.title} lang="es">
             {contract.title}
           </p>
@@ -28,7 +28,7 @@ export function ContractDetail({ contract }: { contract: Contract | null }) {
               Open the official page
             </a>
           </p>
-        </>
+        </div>
       ) : (
         <p>Select any square in the list to see the real contract behind it.</p>
       )}

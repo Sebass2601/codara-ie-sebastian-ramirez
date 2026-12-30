@@ -1,0 +1,104 @@
+.ends {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.end {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px dashed var(--soft-ink);
+  border-radius: 16px;
+  background: var(--white);
+  animation: left 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.end[data-guarded] {
+  border: 2px solid var(--teal-deep);
+  background: var(--mist-soft);
+  animation-name: right;
+  animation-delay: 0.35s;
+}
+
+.end h2 {
+  margin: 20px 26px 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.result {
+  margin: 4px 26px 14px;
+  font-size: clamp(26px, 2.9vw, 38px);
+  font-weight: 450;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.end h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.client {
+  padding: 14px 26px 18px;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+}
+
+.client p,
+.team p {
+  margin: 0;
+}
+
+.client b {
+  font-weight: 600;
+}
+
+.team {
+  flex: 1;
+  padding: 16px 26px 20px;
+  background: var(--teal-deep);
+  color: var(--white);
+  font-size: 16px;
+}
+
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+@keyframes left {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+}
+
+@keyframes right {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+}
+
+@media (max-width: 900px) {
+  .ends {
+    /* The two results come in from the sides, and must not widen the page. */
+    overflow-x: clip;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .end,
+  .end[data-guarded] {
+    animation: none;
+  }
+}

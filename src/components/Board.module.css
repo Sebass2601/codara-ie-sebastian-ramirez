@@ -93,6 +93,22 @@ button.square:focus-visible {
   background: var(--orange-soft);
 }
 
+/* They are noticed one after another, as the guard walks the list. */
+.list .square[data-state='missing'] {
+  animation: noticed 0.45s calc(500ms + var(--order) * 22ms) backwards;
+}
+
+@keyframes noticed {
+  from {
+    border-width: 0;
+    background: var(--teal);
+  }
+
+  60% {
+    transform: scale(1.5);
+  }
+}
+
 .square[data-state='late'] {
   border: 2px solid var(--teal-deep);
   background: var(--teal-bright);
@@ -251,5 +267,11 @@ button.square:focus-visible {
 
   .count b {
     font-size: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list .square[data-state='missing'] {
+    animation: none;
   }
 }

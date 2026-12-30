@@ -1,6 +1,6 @@
 'use client'
 // Draws the path of the contracts: public list, reader, guard and PIOS. It must only show what the scene says.
-import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import type { Scene } from '../engine/story'
 import type { ClientId, Contract } from '../engine/types'
 import { CLIENT } from './clients'
@@ -42,12 +42,14 @@ export function Board({ client, contracts, scene, picked, onPick }: Props) {
                 <span>{inPage.length} contracts</span>
               </div>
               <div className={styles.squares}>
-                {inPage.map((contract) => (
+                {inPage.map((contract, order) => (
                   <button
                     type="button"
                     key={contract.id}
                     className={styles.square}
                     data-published={contract.id}
+                    data-fly
+                    style={{ '--order': order } as CSSProperties}
                     data-state={missing.has(contract.id) ? 'missing' : 'arrived'}
                     aria-label={contract.title}
                     aria-pressed={picked?.id === contract.id}
@@ -64,11 +66,15 @@ export function Board({ client, contracts, scene, picked, onPick }: Props) {
 
       <div className={styles.station} data-stop="reader">
         <b>Reader</b>
-        <span>{scene.reader}</span>
+        <span data-enter="1" key={scene.reader}>
+          {scene.reader}
+        </span>
       </div>
       <div className={styles.station} data-stop="guard" data-guard={scene.guardState}>
         <b>Guard</b>
-        <span>{scene.guard}</span>
+        <span data-enter="1" key={scene.guard}>
+          {scene.guard}
+        </span>
       </div>
 
       <section className={styles.pios} aria-label={CLIENT[client].pios}>

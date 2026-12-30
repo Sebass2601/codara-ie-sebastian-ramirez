@@ -1,4 +1,7 @@
 .limits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  column-gap: 56px;
   margin: 14px 0 0;
   padding: 0;
   list-style: none;

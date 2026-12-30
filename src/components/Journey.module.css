@@ -1,0 +1,59 @@
+.journey {
+  scroll-margin-top: 8px;
+}
+
+.parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.parts button {
+  margin-bottom: -1px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--soft-ink);
+  font-size: 15px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.parts button:hover:enabled {
+  color: var(--ink);
+}
+
+.parts button[aria-current] {
+  border-bottom-color: var(--teal);
+  color: var(--teal);
+}
+
+.parts button:disabled {
+  cursor: default;
+}
+
+.parts .other {
+  margin-left: auto;
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .parts {
+    justify-content: space-between;
+    gap: 0 4px;
+  }
+
+  .parts button {
+    font-size: 14px;
+  }
+
+  /* The third part already lets a person change of client. */
+  .parts .other {
+    display: none;
+  }
+}

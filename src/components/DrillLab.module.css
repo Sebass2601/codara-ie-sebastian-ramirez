@@ -4,12 +4,6 @@
   border-top: 1px solid var(--line-strong);
 }
 
-.top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
-  gap: 48px;
-}
-
 .top h2 {
   margin: 0;
   scroll-margin-top: 24px;
@@ -29,33 +23,11 @@
   text-wrap: pretty;
 }
 
-.top aside {
-  align-self: start;
-  padding-left: 24px;
-  border-left: 1px solid var(--line-strong);
-}
-
-.top h3 {
-  margin: 0 0 4px;
-  color: var(--teal);
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.top aside p {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: 0;
-}
-
 .buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 24px;
+  margin-top: 28px;
 }
 
 .buttons button {
@@ -157,25 +129,74 @@
   fill: none;
 }
 
+/* Under the two halves of the row, because it is the proof of both. */
+.checks {
+  grid-column: 1 / -1;
+  margin-top: -36px;
+}
+
+.checks summary {
+  width: fit-content;
+  color: var(--mist);
+  font-size: 15px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.checks summary:focus-visible {
+  outline-color: var(--white);
+}
+
+.checks table {
+  width: 100%;
+  margin: 8px 0 6px;
+  border-radius: 10px;
+  background: rgb(0 0 0 / 0.22);
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.checks th,
+.checks td {
+  padding: 7px 16px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.checks th {
+  color: var(--mist);
+  font-weight: 500;
+}
+
+.checks tbody tr {
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.checks td:not(:first-child),
+.checks th:not(:first-child) {
+  width: 25%;
+}
+
+.checks td span {
+  color: #8fd8d0;
+  font-weight: 700;
+}
+
+.checks tr[data-passed='false'] td:last-child,
+.checks tr[data-passed='false'] span {
+  color: #ffb765;
+}
+
 @media (max-width: 900px) {
   .drill {
     margin-top: 64px;
     padding-top: 32px;
-  }
-
-  .top {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
   }
 }
 
 @media (max-width: 600px) {
   .top p {
     font-size: 17px;
-  }
-
-  .top aside {
-    padding-left: 16px;
   }
 
   .buttons button {
@@ -193,6 +214,16 @@
   .list li {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
+  }
+
+  .checks {
+    margin-top: 0;
+  }
+
+  .checks th,
+  .checks td {
+    padding: 6px 8px;
+    font-size: 14px;
   }
 }
 

@@ -6,7 +6,7 @@ import { ReportFacts } from './ReportFacts'
 /** The client's message in a light panel, and the team's report in a dark one. */
 export function Outcome({ scene }: { scene: Moment }) {
   const { client, clientState, report, teamNote } = scene
-  const calm = clientState === null || clientState === 'complete'
+  const calm = clientState === null || clientState === 'complete' || clientState === 'corrected'
 
   return (
     <section className={styles.outcome}>
@@ -15,7 +15,7 @@ export function Outcome({ scene }: { scene: Moment }) {
         <section className={styles.client}>
           <h3>What the client sees</h3>
           {client ? (
-            <>
+            <div data-enter="1" key={`${client.title} ${client.text}`}>
               <p className={styles.status}>
                 <svg viewBox="0 0 24 24" aria-hidden="true" data-calm={calm}>
                   <circle cx="12" cy="12" r="11" />
@@ -24,7 +24,7 @@ export function Outcome({ scene }: { scene: Moment }) {
                 {client.title}
               </p>
               <p>{client.text}</p>
-            </>
+            </div>
           ) : (
             <p>Nothing yet. PIOS is about to read this source.</p>
           )}
@@ -32,7 +32,9 @@ export function Outcome({ scene }: { scene: Moment }) {
 
         <section className={styles.team}>
           <h3>What the Codara team receives</h3>
-          {report ? <ReportFacts report={report} /> : <p>{teamNote}</p>}
+          <div data-enter="2" key={report ? 'report' : teamNote}>
+            {report ? <ReportFacts report={report} /> : <p>{teamNote}</p>}
+          </div>
         </section>
       </div>
     </section>

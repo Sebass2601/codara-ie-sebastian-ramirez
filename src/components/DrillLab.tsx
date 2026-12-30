@@ -1,13 +1,20 @@
 'use client'
 // Runs the drill and shows how each rehearsal ended. It must not decide any result.
 import { useState } from 'react'
-import type { DrillResult, Rehearsal } from '../engine/drill'
+import type { Check, DrillResult, Rehearsal } from '../engine/drill'
 import styles from './DrillLab.module.css'
+import { DrillCode, DrillSteps } from './DrillStack'
 
 type Run = { guardOn: boolean; results: DrillResult[] }
 
+type Props = {
+  rehearsals: Rehearsal[]
+  /** Real tests of the drill, as text. */
+  code: string
+}
+
 /** The list of rehearsals, and the buttons that run them with and without the guard. */
-export function DrillLab({ rehearsals }: { rehearsals: Rehearsal[] }) {
+export function DrillLab({ rehearsals, code }: Props) {
   const [last, setLast] = useState<Run | null>(null)
   const [running, setRunning] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -30,28 +37,20 @@ export function DrillLab({ rehearsals }: { rehearsals: Rehearsal[] }) {
   return (
     <section className={styles.drill} aria-labelledby="drill">
       <div className={styles.top}>
-        <div>
-          <h2 id="drill">Who checks the guard?</h2>
-          <p>
-            The drill does. It breaks saved copies on purpose, and proves that the guard still notices. It would run only
-            inside Codara, and never on a client&apos;s system.
-          </p>
-          <div className={styles.buttons}>
-            <button type="button" className={styles.main} aria-disabled={running} onClick={() => runDrill(true)}>
-              Run the drill
-            </button>
-            <button type="button" aria-disabled={running} onClick={() => runDrill(false)}>
-              Run it without the guard
-            </button>
-          </div>
-        </div>
-        <aside>
-          <h3>How it works</h3>
-          <p>
-            Nobody tells the guard what was broken. Its answer is compared with the original. In a real PIOS, Codara could
-            run it each time the code changes, and a failure would stop the change.
-          </p>
-        </aside>
+        <h2 id="drill">Who checks the guard?</h2>
+        <p>
+          The drill does. It breaks saved copies on purpose, and proves that the guard still notices. It would run only
+          inside Codara, and never on a client&apos;s system.
+        </p>
+      </div>
+      <DrillSteps />
+      <div className={styles.buttons}>
+        <button type="button" className={styles.main} aria-disabled={running} onClick={() => runDrill(true)}>
+          Run the drill
+        </button>
+        <button type="button" aria-disabled={running} onClick={() => runDrill(false)}>
+          Run it without the guard
+        </button>
       </div>
 
       <p className={styles.summary} role="status">
@@ -85,11 +84,45 @@ export function DrillLab({ rehearsals }: { rehearsals: Rehearsal[] }) {
               ) : (
                 <div className={styles.waiting}>Not run yet</div>
               )}
+              {result && <Checks checks={result.checks} open={index === 0} />}
             </li>
           )
         })}
       </ol>
+      <DrillCode code={code} />
     </section>
+  )
+}
+
+// Every comparison that the drill made, as it made it. The first list is open, to show that there is one.
+function Checks({ checks, open }: { checks: Check[]; open: boolean }) {
+  const passed = checks.filter((check) => check.passed).length
+  return (
+    <details className={styles.checks} open={open}>
+      <summary>
+        {passed} of {checks.length} checks passed
+      </summary>
+      <table>
+        <thead>
+          <tr>
+            <th>What the drill checked</th>
+            <th>Expected</th>
+            <th>Found</th>
+          </tr>
+        </thead>
+        <tbody>
+          {checks.map(({ what, expected, got, passed }) => (
+            <tr key={what} data-passed={passed}>
+              <td>{what}</td>
+              <td>{expected}</td>
+              <td>
+                {got} <span>{passed ? '✓' : '✕'}</span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </details>
   )
 }
 

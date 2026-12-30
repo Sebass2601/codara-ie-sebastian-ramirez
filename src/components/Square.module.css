@@ -1,0 +1,84 @@
+/* The outer box travels, and the inner one changes shape. In one box, the two movements would fight. */
+.square {
+  display: block;
+  flex: none;
+  width: var(--size, 18px);
+  height: var(--size, 18px);
+}
+
+.square > i {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  border: 0 solid var(--teal);
+  border-radius: 22%;
+  background: var(--teal);
+  transition:
+    transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1),
+    background-color 0.35s,
+    border 0.35s,
+    border-radius 0.4s,
+    opacity 0.4s;
+}
+
+.square > i::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 0;
+  background: var(--orange-soft);
+  transform: translateY(100%);
+  transition: transform 0.4s;
+}
+
+/* Something goes wrong after a moment, so that there is time to see that all was well. */
+.square:not([data-shape='fine'], [data-shape='away'], [data-shape='corrected']) > i,
+.square:not([data-shape='fine'], [data-shape='away'], [data-shape='corrected']) > i::after {
+  transition-delay: calc(var(--wait, 0ms) + var(--order) * var(--each, 14ms));
+}
+
+.square[data-shape='missing'] > i {
+  border: max(2px, calc(var(--size, 18px) * 0.09)) solid var(--orange);
+  background: var(--orange-soft);
+  transform: translateY(16%);
+}
+
+.square[data-shape='wrong'] > i {
+  border-radius: 8%;
+  background: var(--orange);
+  transform: rotate(45deg) scale(0.74);
+}
+
+.square[data-shape='changed'] > i {
+  border: max(1.5px, calc(var(--size, 18px) * 0.07)) solid var(--orange);
+  background: var(--orange);
+}
+
+.square[data-shape='changed'] > i::after {
+  transform: none;
+}
+
+.square[data-shape='gone'] > i {
+  border-radius: 50%;
+  background: var(--soft-ink);
+  opacity: 0.55;
+  transform: scale(0.24);
+}
+
+.square[data-shape='away'] > i {
+  opacity: 0;
+  transform: scale(0);
+}
+
+.square[data-shape='corrected'] > i {
+  border: 2px solid var(--teal-deep);
+  background: var(--teal-bright);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .square > i,
+  .square > i::after {
+    transition: none;
+  }
+}

@@ -18,6 +18,12 @@ export function ReportFacts({ report }: { report: TeamReport }) {
           </dd>
         </>
       )}
+      {report.pattern && (
+        <>
+          <dt>Pattern</dt>
+          <dd>{report.pattern}</dd>
+        </>
+      )}
       <dt>Suggestion</dt>
       <dd>{report.suggestion}</dd>
     </dl>

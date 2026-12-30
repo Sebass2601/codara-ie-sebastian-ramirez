@@ -1,11 +1,12 @@
-// The first page: the story of one reading, then what this is and what it cannot do. It must not hold any result.
+// The first page: the story, the drill, then what the guard cannot do and where the data comes from. It must not hold any result.
 import { DrillLab } from '../components/DrillLab'
+import { Journey } from '../components/Journey'
 import { Limits } from '../components/Limits'
 import { SourceNote } from '../components/SourceNote'
-import { Story } from '../components/Story'
 import { REHEARSALS } from '../engine/drill'
-import { contracts, firstTraces } from './firstRuns'
 import styles from './page.module.css'
+import { contracts, plays } from './plays'
+import { codeOfTests } from './realTests'
 import { savedCopy } from './savedCopy'
 
 /** The page that opens first. */
@@ -18,27 +19,21 @@ export default function Page() {
       </header>
 
       <main>
-        <Story contracts={contracts} firstTraces={firstTraces} />
-        <DrillLab rehearsals={REHEARSALS} />
+        <Journey contracts={contracts} plays={plays} />
+        <DrillLab
+          rehearsals={REHEARSALS}
+          code={codeOfTests(['every rehearsal passes with the guard', 'only "break nothing" passes without the guard'])}
+        />
 
-        <div className={styles.about}>
-          <section aria-labelledby="limits">
-            <h2 id="limits">What the guard cannot catch</h2>
-            <Limits />
-          </section>
-          <section aria-labelledby="about">
-            <h2 id="about">What you are looking at</h2>
-            <p>
-              This is a small imitation, made as an internship exercise. It is not the real PIOS. The contracts are real
-              and public, and &quot;open&quot; is the status that the source gave them. The clients are invented.
-            </p>
-            <p>
-              In the three situations and in the drill, everything that fails is broken on purpose, on saved copies. The
-              article, the post and the drill&apos;s gazette are invented examples too.
-            </p>
-          </section>
-        </div>
+        <section className={styles.limits} aria-labelledby="limits">
+          <h2 id="limits">What the guard cannot catch</h2>
+          <Limits />
+        </section>
         <SourceNote source={savedCopy.source} />
+        <p className={styles.honest}>
+          This is a small imitation, not the real PIOS. The contracts are real, the clients are invented, and every
+          failure is made on purpose on a saved copy.
+        </p>
       </main>
     </div>
   )
