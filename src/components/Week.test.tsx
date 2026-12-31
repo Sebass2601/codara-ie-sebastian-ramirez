@@ -128,3 +128,12 @@ test('the drill is a step of the week, with its eight rehearsals, its real files
   expect(page).toContain('every rehearsal passes with the guard')
   expect(readFileSync('src/components/Week.tsx', 'utf8')).toContain('<DrillLab')
 })
+
+test('the drill calls the eye to its main button until someone runs it', () => {
+  const page = renderToStaticMarkup(<DrillLab rehearsals={REHEARSALS} code={drill.code} thisWeek="alone" />)
+  expect(page.match(/data-calls="true"/g)).toHaveLength(1)
+  expect(page).toMatch(/<button[^>]*data-calls="true"[^>]*>Run the drill</)
+  const css = readFileSync('src/components/DrillLab.module.css', 'utf8')
+  const calm = css.slice(css.indexOf('prefers-reduced-motion'))
+  expect(calm).toMatch(/\[data-calls\]::after[^}]*animation: none/)
+})

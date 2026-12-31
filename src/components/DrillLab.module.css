@@ -1,8 +1,8 @@
 .buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
+  gap: 24px 26px;
+  margin-top: 34px;
 }
 
 .buttons button {
@@ -23,6 +23,29 @@
   border-color: var(--ink);
   background: var(--ink);
   color: var(--white);
+}
+
+/* The outline breathes until someone runs the drill, because this button is easy to miss below the four steps. */
+.main[data-calls] {
+  position: relative;
+}
+
+.main[data-calls]::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border: 3px solid var(--teal-bright);
+  border-radius: 15px;
+  pointer-events: none;
+  animation: breathe 0.9s infinite alternate ease-in-out;
+}
+
+@keyframes breathe {
+  to {
+    inset: -13px;
+    border-radius: 21px;
+    opacity: 0.25;
+  }
 }
 
 /* The height is reserved, so that the list does not move when the result arrives. */
@@ -221,6 +244,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .main[data-calls]::after,
   .result {
     animation: none;
   }

@@ -52,7 +52,13 @@ export function DrillLab({ rehearsals, code, thisWeek }: Props) {
         {last && <Packets trips={LEGS.map(([from, to], turn) => ({ from, to, squares: rehearsals.length, turn }))} turnMs={STEP_MS} />}
       </DrillSteps>
       <div className={styles.buttons}>
-        <button type="button" className={styles.main} aria-disabled={running} onClick={() => runDrill(true)}>
+        <button
+          type="button"
+          className={styles.main}
+          aria-disabled={running}
+          data-calls={!last && !running ? true : undefined}
+          onClick={() => runDrill(true)}
+        >
           Run the drill
         </button>
         <button type="button" aria-disabled={running} onClick={() => runDrill(false)}>
