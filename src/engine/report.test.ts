@@ -91,3 +91,17 @@ test('says until when the topic was checked, because the source never stops publ
   expect(clientMessage({ state: 'incomplete', saved: 5, late: 0, upTo }).text).not.toContain('Checked')
   expect(clientMessage({ state: null, saved: 5, late: 0, upTo }).text).not.toContain('Checked')
 })
+
+test('a source that changed or disappeared is a note for the team, and a mistake of PIOS is a repair', () => {
+  for (const finding of ['changed', 'gone'] as const) {
+    const report = writeDocumentReport({ kind: 'article', finding, sentences: 1 })
+    expect(report.note).toBe(true)
+    expect(report.suggestion).toContain('Nothing to correct in the code')
+    // Many together can be a mistake of PIOS, so the team still has to know.
+    expect(report.suggestion).toMatch(/If many texts of this source (change|disappear) together, look for a cause/)
+  }
+  // Without an answer, nobody knows yet if there is something to correct.
+  expect(writeDocumentReport({ kind: 'article', finding: 'no answer', sentences: 0 }).note).toBeUndefined()
+  const missing = { missingByPage: new Map([[1, 3]]), recovered: 3, reachedBookmark: true, repeated: 0, nothingArrived: false }
+  expect(writeReport(missing).note).toBeUndefined()
+})

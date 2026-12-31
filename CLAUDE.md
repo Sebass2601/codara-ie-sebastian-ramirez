@@ -162,14 +162,16 @@ If the first page is empty and the bookmark was not reached, the answer is "noth
 
 ### What each finding does
 
-| Finding | Alerts | Screen for the client |
-|---|---|---|
-| Missing | Go out, but silence is not trusted | "updating" |
-| Repeated | Wait for a person | "being checked" |
-| Changed | Marked, with old and new text | "the original changed" |
-| Gone | Keep the saved copy | "no longer online" |
-| Not as the source says | Wait until it is corrected | "corrected", with how many were wrong |
-| Recovered late | Go out, marked late | "complete", with "arrived late" |
+| Finding | Alerts | Screen for the client | For the team |
+|---|---|---|---|
+| Missing | Go out, but silence is not trusted | "updating" | A repair |
+| Repeated | Wait for a person | "being checked" | A repair |
+| Changed | Marked, with old and new text | "the original changed" | A note |
+| Gone | Keep the saved copy | "no longer online" | A note |
+| Not as the source says | Wait until it is corrected | "corrected", with how many were wrong | A repair |
+| Recovered late | Go out, marked late | "complete", with "arrived late" | A repair |
+
+A note says that there is nothing to correct in the code, and that many together may have a cause.
 
 ### What the guard cannot catch
 

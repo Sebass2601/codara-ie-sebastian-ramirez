@@ -16,7 +16,7 @@ An example with real data: on 28 December 2026, the three newest pages of Spain'
 
 ## 2. The tool
 
-- **The guard** would live inside each client's PIOS. It compares what a source published with what was saved and with what the client sees. It recovers what it can, and always reports to the team.
+- **The guard** would live inside each client's PIOS. It compares what a source published with what was saved and with what the client sees. It recovers what it can, and always reports to the team: a repair if PIOS made the mistake, or a note if the source changed.
 - **The drill** would run only inside Codara. It breaks saved copies on purpose, to prove that the guard still notices.
 
 ```mermaid

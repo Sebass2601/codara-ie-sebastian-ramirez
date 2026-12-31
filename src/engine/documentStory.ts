@@ -86,7 +86,7 @@ export function tellDocumentStory(trace: TraceStep[]): DocumentScene[] {
     const end: DocumentScene = {
       ...compared,
       ...checked,
-      headline: 'The client sees both texts. The team gets a report.',
+      headline: 'The client sees both texts. The team gets a note.',
       text: 'The guard does not choose for the client. It shows both, so that a person can decide.',
       how: TEXT_NOTES.team,
       guardState: 'solved',
@@ -109,7 +109,7 @@ export function tellDocumentStory(trace: TraceStep[]): DocumentScene[] {
     const end: DocumentScene = {
       ...looked,
       ...checked,
-      headline: `The client knows that the ${kind} is gone. The team gets a report.`,
+      headline: `The client knows that the ${kind} is gone. The team gets a note.`,
       text: 'The copy stays as proof of what was said, but not as if it were still online.',
       how: TEXT_NOTES.team,
       guardState: 'solved',

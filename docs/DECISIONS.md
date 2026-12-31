@@ -29,6 +29,7 @@ The decisions of this project and their reasons. Each section leads to the next.
 | A gate, and not only a warning | An alert that counts must not use a reading with a gap. An alert that the arrived items already justify still goes out |
 | It measures completeness, and not reliability | "30 of 81 arrived" can be counted. "This source is 87% reliable" would be invented |
 | It compares fingerprints before sentences | Two equal SHA-256 codes prove that a text did not change |
+| A mistake of PIOS is a repair, and a change of the source is a note | If something is missing or does not match, the team corrects the code. If a text changed or is gone, PIOS did nothing wrong: the client must know first. The team still gets a note, because an alert may have used that text, and many changes together can mean that the reader is broken |
 | It shows both texts and does not choose | When an original changes, a person decides which one to trust |
 | No answer is not the same as deleted | It says "no longer online" only when the source clearly says so |
 | Three equal mistakes make a pattern | Two can be chance. With three, the team should look for one cause |

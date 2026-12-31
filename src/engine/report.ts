@@ -137,13 +137,14 @@ export function documentMessage({ topic, kind, state }: DocumentFacts) {
 
 type DocumentFindings = { kind: Document['kind']; finding: 'changed' | 'gone' | 'no answer'; sentences: number }
 
-/** The report for the Codara team about one saved text. It never repeats what the text says. */
+/** The report for the Codara team about one saved text. It never repeats what the text says. A change of the source is a note, because PIOS did nothing wrong. */
 export function writeDocumentReport({ kind, finding, sentences }: DocumentFindings): TeamReport {
   if (finding === 'gone') {
     return {
       problem: `A saved ${kind} is no longer online.`,
       certainty: 'confirmed',
-      suggestion: 'Keep the copy, and check the alerts that used it.',
+      note: true,
+      suggestion: 'Nothing to correct in the code. Check the alerts that used the copy. If many texts of this source disappear together, look for a cause.',
     }
   }
   if (finding === 'no answer') {
@@ -158,7 +159,8 @@ export function writeDocumentReport({ kind, finding, sentences }: DocumentFindin
   return {
     problem: `${what} of a saved ${kind} changed after it was read.`,
     certainty: 'confirmed',
-    suggestion: 'Check the alerts that used the old text.',
+    note: true,
+    suggestion: 'Nothing to correct in the code. Check the alerts that used the old text. If many texts of this source change together, look for a cause.',
   }
 }
 

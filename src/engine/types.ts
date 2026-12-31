@@ -112,6 +112,8 @@ export type TeamReport = {
   problem: string
   certainty: Certainty
   suggestion: string
+  /** Only when the source changed, and not PIOS: there is nothing to correct in the code. */
+  note?: true
   /** Only when the screen was compared with the source: what the mistakes have in common. */
   pattern?: string
   /** Only for lists. */

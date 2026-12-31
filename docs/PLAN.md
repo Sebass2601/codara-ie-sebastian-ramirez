@@ -37,6 +37,7 @@ These are the limitations of the demo, and the work of a future version.
 | **Live sources.** The story reads a saved copy, and only the gazette is live | A connection for each source, with waits, retries and limits | The week at Codara reads one live source, with a time limit and a saved copy. It does not retry |
 | **Memory.** The demo saves nothing | A place for the bookmarks and the audits of each client | The tables in [schema.sql](../db/schema.sql) |
 | **A scheduler.** Nothing starts the guard by itself | A timer that starts it at the right time | The plan of visits in [schedule.ts](../src/engine/schedule.ts) |
+| **Patterns of changed texts.** The note asks a person to notice if many texts of a source change or disappear together | A count for each source, across clients | [week.ts](../src/engine/week.ts) already groups the reports of lost notices |
 | **Scale.** It has been tested with about a hundred contracts | A test with thousands of sources | A calculation of the work, not a test |
 
 With many clients, the team would also need one inbox that groups the reports of every PIOS. [week.ts](../src/engine/week.ts) already groups those of the week at Codara.

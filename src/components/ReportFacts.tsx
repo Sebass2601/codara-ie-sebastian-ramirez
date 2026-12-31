@@ -7,6 +7,12 @@ import styles from './ReportFacts.module.css'
 export function ReportFacts({ report }: { report: TeamReport }) {
   return (
     <dl className={styles.facts}>
+      {report.note && (
+        <>
+          <dt>Kind</dt>
+          <dd>A note, not a repair</dd>
+        </>
+      )}
       <dt>Problem</dt>
       <dd>{report.problem}</dd>
       <dt>Certainty</dt>

@@ -179,7 +179,7 @@ export const TEXT_NOTES = {
   },
   team: {
     title: TEAM,
-    text: 'The client decides about this text. The team looks for the pattern: if a source changes often, the guard should visit it more often, for every client that uses it.',
+    text: 'The source changed, and not PIOS, so there is no code to correct. The team checks the alerts that used this text, for every client. If many change or disappear together, the reader may be the cause.',
     concept: CONCEPTS.lineage,
     stage: 'client',
     script: { file: 'src/engine/report.ts', does: 'Writes the report with what the guard found.' },

@@ -34,7 +34,7 @@ export function Tool({ onBack, onDone }: Props) {
       <section className={`${styles.lane} ${styles.team}`} aria-labelledby="for-team" data-enter="4">
         <h2 id="for-team">For the team that builds it</h2>
         <p className={styles.why}>
-          Every time the guard finds a problem in the data, it sends a report to the Codara team. This is what happens next.
+          Every time the guard finds a problem in the data, it sends a report to the Codara team. If PIOS made the mistake, the team corrects it. If the source changed, the client is warned and the team keeps a note.
         </p>
         <ol>
           {FOR_THE_TEAM.map(({ title, text }) => (

@@ -180,3 +180,11 @@ test('gives the team the completeness and the gate of the audit', () => {
   expect(facts).toContain('37%, and 100% after the recovery')
   expect(facts).toMatch(/Gate<\/dt><dd>Open/)
 })
+
+test('says if the team has to repair something, or only keep a note', () => {
+  const isNote = (question: 'lose-pages') => {
+    const { scenes } = tell(question, plays[question]!, contracts)
+    return renderToStaticMarkup(<ReportFacts report={scenes.at(-1)!.report!} />).includes('A note, not a repair')
+  }
+  expect(QUESTIONS.map(({ fault }) => isNote(fault as 'lose-pages'))).toEqual([false, false, true, true])
+})

@@ -41,3 +41,8 @@ test('says what a report is before it says what the team does with it', () => {
   expect(intro).toBeGreaterThan(-1)
   expect(intro).toBeLessThan(step)
 })
+
+test('says who acts first when PIOS made the mistake, and when the source changed', () => {
+  expect(html).toContain('If PIOS made the mistake, the team corrects it.')
+  expect(html).toContain('If the source changed, the client is warned and the team keeps a note.')
+})

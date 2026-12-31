@@ -82,6 +82,8 @@ sequenceDiagram
 
 **Texts** have no list to compare with. The guard compares the SHA-256 of the saved text with the SHA-256 of the original. If they are equal, it stops. If not, it looks for the sentences that changed. Only a clear "it does not exist" ([404 or 410](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.11)) means deleted.
 
+**A repair or a note.** If something is missing or does not match, PIOS made the mistake: the report asks for a repair, and the failure becomes a drill. If a text changed or is gone, the source did it: the client is warned, and the team gets a note. The note asks to check the alerts that used the text. It also says that many changes together can mean that the reader is broken. The demo does not count them yet.
+
 ### When to go back
 
 A list is cheap: one reading checks everything in it. In the saved copy, 3 pages cover 1,381 updates. Texts are the problem, because each one is a visit. Search engines call it a [crawl budget](https://developers.google.com/crawling/docs/crawl-budget).

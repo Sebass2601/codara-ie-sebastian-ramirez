@@ -15,7 +15,7 @@ test('tells how a change is found', () => {
     'PIOS saves a copy of the article.',
     'The original changes, and nothing looks wrong in PIOS.',
     'The guard reads the original again and compares.',
-    'The client sees both texts. The team gets a report.',
+    'The client sees both texts. The team gets a note.',
   ])
   expect(scenes.map(({ saved, original }) => [saved?.text ?? null, original?.text ?? null])).toEqual([
     [null, 'One. Two.'],
@@ -41,7 +41,7 @@ test('tells how a deleted post is found, and keeps the copy', () => {
     'PIOS saves a copy of the post.',
     'The original disappears, and nothing looks wrong in PIOS.',
     'The guard looks for the original, and it does not exist.',
-    'The client knows that the post is gone. The team gets a report.',
+    'The client knows that the post is gone. The team gets a note.',
   ])
   expect(scenes[4]).toMatchObject({ saved: { text: 'Four.' }, original: null, clientState: 'no longer online' })
   expect(scenes[4].client?.title).toBe('Social media: no longer online')
