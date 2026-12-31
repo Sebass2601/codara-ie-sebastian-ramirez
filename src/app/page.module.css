@@ -37,24 +37,8 @@
   color: var(--soft-ink);
 }
 
-.limits {
-  margin: 88px 0 56px;
-}
-
-.limits h2 {
-  margin: 0;
-  font-size: 28px;
-  font-weight: 500;
-  letter-spacing: -0.03em;
-}
-
-.limits + .limits {
-  margin-top: 0;
-}
-
-.limits p {
-  max-width: 78ch;
-  margin: 8px 0 0;
+.page main > dl {
+  margin-top: 64px;
 }
 
 .honest {
@@ -66,9 +50,5 @@
 @media (max-width: 900px) {
   .header {
     padding-bottom: 14px;
-  }
-
-  .limits {
-    margin-top: 64px;
   }
 }

@@ -12,7 +12,6 @@ import { ConceptLink } from './ConceptLink'
 import { DrillLab, type Drill } from './DrillLab'
 import { FileLink } from './FileLink'
 import { TURN_MS } from './fly'
-import { GlideLink } from './GlideLink'
 import { Lanes } from './Lanes'
 import story from './Story.module.css'
 import styles from './Week.module.css'
@@ -29,10 +28,10 @@ const weekday = (date: string) =>
   new Date(date).toLocaleDateString('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' })
 const count = (number: number) => number.toLocaleString('en-GB')
 
-type Props = { saved: ReadWeek; code: Code; drill: Drill; onBack: () => void }
+type Props = { saved: ReadWeek; code: Code; drill: Drill; onBack: () => void; onDone: () => void }
 
 /** The week of a member of the team, one scene at a time. It begins when a person presses the reader. */
-export function Week({ saved, code, drill, onBack }: Props) {
+export function Week({ saved, code, drill, onBack, onDone }: Props) {
   // Until somebody reads, the saved week only says how many scenes there are.
   const [read, setRead] = useState<ReadWeek & { kind: Kind }>({ ...saved, kind: 'waiting' })
   const [asking, setAsking] = useState(false)
@@ -104,9 +103,9 @@ export function Week({ saved, code, drill, onBack }: Props) {
           Back
         </button>
         {index === last ? (
-          <GlideLink to="engineering" className={story.main}>
-            See the engineering behind it
-          </GlideLink>
+          <button type="button" className={story.main} onClick={onDone}>
+            Next: Engineering
+          </button>
         ) : (
           <button type="button" className={story.main} aria-disabled={asking} onClick={() => (index === 0 ? readGazette() : setIndex(index + 1))}>
             {index > 0 ? 'Next' : asking ? 'Reading the gazette' : 'Read the gazette'}

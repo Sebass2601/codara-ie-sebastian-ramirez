@@ -1,8 +1,5 @@
-// The first page: the story, the engineering, the limits, the next steps and the source. It must not hold any result.
-import { Engineering } from '../components/Engineering'
-import { Growth } from '../components/Growth'
+// The first page: the five parts, and below them the source and what is real. Both stay in sight in every part. It must not hold any result.
 import { Journey } from '../components/Journey'
-import { Limits } from '../components/Limits'
 import { SourceNote } from '../components/SourceNote'
 import { REHEARSALS } from '../engine/drill'
 import styles from './page.module.css'
@@ -36,17 +33,6 @@ export default function Page() {
             code: codeOfTests(['every rehearsal passes with the guard', 'only "break nothing" passes without the guard']),
           }}
         />
-        <Engineering />
-
-        <section className={styles.limits} aria-labelledby="limits">
-          <h2 id="limits">What the guard cannot catch</h2>
-          <Limits />
-        </section>
-        <section className={styles.limits} aria-labelledby="growth">
-          <h2 id="growth">How it can grow</h2>
-          <p>These are four next steps to work with more clients and more sources. None of them is built yet, but each one starts from a part that already exists.</p>
-          <Growth />
-        </section>
         <SourceNote source={savedCopy.source} />
         <p className={styles.honest}>
           This is a small imitation, not the real PIOS. The contracts and the gazette are real, and the clients are invented. In the

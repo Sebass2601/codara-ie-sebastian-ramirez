@@ -57,8 +57,9 @@ The whole design is in [ENGINEERING.md](docs/ENGINEERING.md).
 2. **The tool.** Where it would sit in PIOS, and the program behind it.
 3. **The story.** An invented construction company with real contracts, first without the guard and then with it.
 4. **One week at Codara.** You press the PIOS reader, and the real official gazette travels to each PIOS, live. Then come the reports, one failure that repeats, its cause, its correction, the drill that keeps it solved and a better PIOS for every client.
+5. **Engineering.** What really runs behind the page, how it would fit in the real PIOS, what the guard cannot catch and how it can grow.
 
-Below the story, the page explains what really runs behind it, how it would fit in the real PIOS, what the guard cannot catch, how it can grow and the source of the data.
+The source of the data, and what is invented, stay below every part.
 
 ## 5. The code
 

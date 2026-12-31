@@ -1,44 +1,29 @@
+/* A new slide starts with the menu still in view. */
 .engineering {
-  margin-top: 88px;
-  padding-top: 40px;
-  border-top: 1px solid var(--line-strong);
+  scroll-margin-top: 60px;
+}
+
+/* The same height in every slide, so that the buttons do not move. */
+.words {
+  min-height: 148px;
+}
+
+.body {
+  margin-top: 26px;
 }
 
 .engineering h2 {
   margin: 0;
-  font-size: clamp(28px, 3vw, 38px);
-  font-weight: 450;
-  line-height: 1.15;
-  letter-spacing: -0.04em;
-}
-
-.engineering h3 {
-  margin: 56px 0 0;
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.03em;
 }
 
-.lead {
-  max-width: 78ch;
-  margin: 12px 0 0;
-  font-size: 20px;
-  font-weight: 450;
-  line-height: 1.45;
-  letter-spacing: -0.01em;
-  text-wrap: pretty;
-}
-
-.lead b {
+.engineering .small {
+  margin: 0;
+  font-size: 18px;
   font-weight: 600;
-}
-
-.text {
-  max-width: 78ch;
-  margin: 10px 0 18px;
-  line-height: 1.5;
-  text-wrap: pretty;
 }
 
 .engineering a code {
@@ -81,12 +66,6 @@
 
 .runs span {
   text-wrap: pretty;
-}
-
-.engineering h4 {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 600;
 }
 
 .check {
@@ -141,13 +120,12 @@
 }
 
 @media (max-width: 900px) {
-  .engineering {
-    margin-top: 64px;
-    padding-top: 32px;
+  .words {
+    min-height: 0;
   }
 
-  .lead {
-    font-size: 18px;
+  .engineering h2 {
+    font-size: 23px;
   }
 
   .runs {

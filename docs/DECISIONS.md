@@ -50,7 +50,8 @@ The decisions of this project and their reasons. Each section leads to the next.
 
 | Decision | Why |
 |---|---|
-| Four parts: real cases, the tool, the story, a week at Codara | The reader sees that the problem is real, then the solution, and then the work it makes possible |
+| Five parts: real cases, the tool, the story, a week at Codara, the engineering | The reader sees that the problem is real, then the solution, the work it makes possible, and why to trust it |
+| The source and what is invented stay below every part | A reader who opens only one part must also know what is real |
 | The story opens with the client, its goal and the task of PIOS | A loss only matters when the reader knows what is at stake |
 | The week at Codara reads the real gazette live | It shows the daily work with a source that nobody prepared |
 | A person presses the PIOS reader to begin the week | They see where the information comes from, and that a program has to bring it |

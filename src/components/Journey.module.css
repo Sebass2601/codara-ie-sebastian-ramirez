@@ -53,11 +53,18 @@
   }
 
   .parts button {
-    font-size: 14px;
+    font-size: 13px;
   }
 
-  /* The four names fit in one line. The headline says the rest. */
+  /* The five names fit in one line. The headline says the rest. */
   .parts button span {
     display: none;
+  }
+}
+
+/* The narrowest phones. */
+@media (max-width: 380px) {
+  .parts button {
+    font-size: 12px;
   }
 }

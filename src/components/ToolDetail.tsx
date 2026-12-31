@@ -107,7 +107,7 @@ export function ToolDetail({ onBack, onDone, onWeek }: Props) {
         <button type="button" className={styles.main} onClick={onDone}>
           Next
         </button>
-        <p>Each link opens the real code. The story reads saved copies. Only the last part reads a live source.</p>
+        <p>Each link opens the real code. The story reads saved copies. Only the week at Codara reads a live source.</p>
       </div>
     </div>
   )

@@ -13,27 +13,6 @@ export function changeSoftly(change: () => void) {
   else document.startViewTransition(change).ready.catch(() => {})
 }
 
-/** Scrolls to an element slowly enough to follow it, and then calls `arrived`. It stops if the reader moves the page. */
-export function glideTo(element: Element, arrived: () => void, duration = 1400) {
-  if (prefersCalm()) return arrived()
-  const from = scrollY
-  const distance = element.getBoundingClientRect().top - parseFloat(getComputedStyle(element).scrollMarginTop)
-  const start = performance.now()
-  let stopped = false
-  for (const name of ['wheel', 'touchstart', 'keydown']) {
-    window.addEventListener(name, () => (stopped = true), { once: true, passive: true })
-  }
-  function step(now: number) {
-    if (stopped) return
-    const time = Math.min(1, Math.max(0, now - start) / duration)
-    // Slow at the start and at the end.
-    scrollTo({ top: from + distance * ((1 - Math.cos(Math.PI * time)) / 2), behavior: 'instant' })
-    if (time < 1) requestAnimationFrame(step)
-    else arrived()
-  }
-  requestAnimationFrame(step)
-}
-
 /** Starts each element from an old place. With more elements than places, some leave from the same one. */
 export function flyFrom(elements: Element[], places: DOMRect[], { duration = 900, delay = 5 } = {}) {
   if (places.length === 0 || prefersCalm()) return

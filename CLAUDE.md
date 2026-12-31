@@ -106,8 +106,8 @@ src/components/Packets.tsx   the squares that travel between the stops of a map
 src/components/Lanes.tsx     what the reader does with each shape of the gazette
 src/components/DrillLab.tsx  runs the drill, as a step of the week
 src/components/Route.tsx     where each step of a story happens, and the gate
-src/components/fly.ts        the movements: squares that travel, parts that fade, links that glide
-src/components/Engineering.tsx  what really runs behind the page, and how it would fit in PIOS
+src/components/fly.ts        the movements: squares that travel, and parts that fade
+src/components/Engineering.tsx  the last part: what really runs, how it would fit in PIOS, the limits and the next steps
 src/components/Growth.tsx    four next steps, and the part that each one starts from
 src/components/questions.ts  the four questions, and the real case behind each one, with its source
 design/reference.html    early sketch of the page. docs/DESIGN.md wins

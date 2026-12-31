@@ -64,7 +64,7 @@ test('never shows the client of another PIOS', () => {
 })
 
 test('waits for a person to press the reader, and tells nothing about the week before', () => {
-  const page = renderToStaticMarkup(<Week saved={savedWeek} code={code} drill={drill} onBack={() => {}} />)
+  const page = renderToStaticMarkup(<Week saved={savedWeek} code={code} drill={drill} onBack={() => {}} onDone={() => {}} />)
   expect(page).toMatch(/<button[^>]*data-stop="reader"/)
   expect(page).toContain('Read the gazette')
   expect(page).not.toMatch(/data-notice|1,292|231/)

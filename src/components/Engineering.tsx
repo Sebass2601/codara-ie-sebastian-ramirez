@@ -1,7 +1,11 @@
-// Explains to a technical reader what really runs behind the page, and how it would fit in PIOS. It must not show a proposal as something that works here.
-import type { ReactNode } from 'react'
+'use client'
+// The last part of the page: what really runs, how it would fit in PIOS, the limits and the next steps. It must not show a proposal as something that works here.
+import { useRef, useState, type ReactNode } from 'react'
 import styles from './Engineering.module.css'
 import { FileLink, REPOSITORY } from './FileLink'
+import { Growth } from './Growth'
+import { Limits } from './Limits'
+import story from './Story.module.css'
 
 const PIOS = 'https://www.codarasolutions.com/pios'
 const CLOUD = 'https://codaracloud.com/llms.txt'
@@ -71,17 +75,11 @@ const FITS: Fit[] = [
   },
 ]
 
-/** What runs today, and the way from here to PIOS. */
-export function Engineering() {
+/** What the program does today, and three ways to check it. */
+function WhatRuns() {
   return (
-    <section className={styles.engineering} aria-labelledby="engineering">
-      <h2 id="engineering">The engineering behind it</h2>
-      <p className={styles.lead}>
-        This is not only a web page. Behind it, <b>a real program in TypeScript</b> reads, compares and reports. The page only draws
-        what that program finds.
-      </p>
-
-      <h3>What really runs in the week at Codara</h3>
+    <>
+      <h2>What really runs in the week at Codara</h2>
       <ol className={styles.runs}>
         {RUNS.map(({ title, text, file }) => (
           <li data-runs={file} key={file}>
@@ -91,7 +89,7 @@ export function Engineering() {
           </li>
         ))}
       </ol>
-      <h4>Check it yourself</h4>
+      <h3 className={styles.small}>Check it yourself</h3>
       <ul className={styles.check} data-check>
         <li>
           <b>See the data:</b> open{' '}
@@ -101,7 +99,8 @@ export function Engineering() {
           , before it has any design.
         </li>
         <li>
-          <b>Read the code:</b> the story uses <FileLink file="src/engine/guard.ts" />, with saved copies of real contracts.
+          <b>Read the code:</b> the section “The story” follows the same process as “One week at Codara”: compare, recover and report. It uses{' '}
+          <FileLink file="src/engine/guard.ts" />, with saved copies of real contracts.
         </li>
         <li>
           <b>Run it:</b> download the project from{' '}
@@ -111,32 +110,120 @@ export function Engineering() {
           . <code>npm test</code> runs all the tests, and <code>npm run drill</code> runs the drill.
         </li>
       </ul>
+    </>
+  )
+}
 
-      <h3>How it would fit in the real PIOS</h3>
-      <p className={styles.text}>
-        The guard does not depend on this page, so it could run as one more job inside PIOS. We have not seen the inside of PIOS. This
-        is a proposal, based on what Codara has published.
-      </p>
-      <table className={styles.fits}>
-        <thead>
-          <tr>
-            <td />
-            <th scope="col">On this page</th>
-            <th scope="col">In the real PIOS</th>
-            <th scope="col">What we base it on</th>
+/** This page and the real PIOS, side by side. */
+function HowItFits() {
+  return (
+    <table className={styles.fits}>
+      <thead>
+        <tr>
+          <td />
+          <th scope="col">On this page</th>
+          <th scope="col">In the real PIOS</th>
+          <th scope="col">What we base it on</th>
+        </tr>
+      </thead>
+      <tbody>
+        {FITS.map(({ what, here, there, basis }) => (
+          <tr data-fits={what} key={what}>
+            <th scope="row">{what}</th>
+            <td data-label="On this page">{here}</td>
+            <td data-label="In the real PIOS">{there}</td>
+            <td data-label="What we base it on">{basis}</td>
           </tr>
-        </thead>
-        <tbody>
-          {FITS.map(({ what, here, there, basis }) => (
-            <tr data-fits={what} key={what}>
-              <th scope="row">{what}</th>
-              <td data-label="On this page">{here}</td>
-              <td data-label="In the real PIOS">{there}</td>
-              <td data-label="What we base it on">{basis}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+/** One subject in each slide. */
+export const SLIDES: { title: string; text: ReactNode; body: ReactNode }[] = [
+  {
+    title: 'The engineering behind it',
+    text: (
+      <>
+        This is not only a web page. Behind it, <b>a real program in TypeScript</b> reads, compares and reports. The page only draws
+        what that program finds.
+      </>
+    ),
+    body: <WhatRuns />,
+  },
+  {
+    title: 'How it would fit in the real PIOS',
+    text: 'The guard does not depend on this page, so it could run as one more job inside PIOS. We have not seen the inside of PIOS. This is a proposal, based on what Codara has published.',
+    body: <HowItFits />,
+  },
+  {
+    title: 'What the guard cannot catch',
+    text: 'Every check has limits. Codara and its clients should know these four, so that nobody trusts the guard too much.',
+    body: <Limits />,
+  },
+  {
+    title: 'How it can grow',
+    text: 'These are four next steps to work with more clients and more sources. None of them is built yet, but each one starts from a part that already exists.',
+    body: <Growth />,
+  },
+]
+
+type Props = { onBack: () => void; onRestart: () => void; start?: number }
+
+/** Everything about the engineering, one slide at a time. */
+export function Engineering({ onBack, onRestart, start = 0 }: Props) {
+  const [index, setIndex] = useState(start)
+  const box = useRef<HTMLElement>(null)
+  const { title, text, body } = SLIDES[index]
+  const last = SLIDES.length - 1
+
+  function show(next: number) {
+    setIndex(next)
+    // A slide can be longer than the window, so the next one begins at its headline.
+    if (box.current!.getBoundingClientRect().top < 0) box.current!.scrollIntoView()
+  }
+
+  return (
+    <section className={`${story.story} ${styles.engineering}`} aria-label="The engineering" ref={box}>
+      <div className={`${story.words} ${styles.words}`} aria-live="polite">
+        <h1 tabIndex={-1} key={`title ${index}`} data-enter="1">
+          {title}
+        </h1>
+        <p key={`text ${index}`} data-enter="2">
+          {text}
+        </p>
+      </div>
+
+      <div className={story.controls}>
+        <button type="button" className={story.button} onClick={() => (index === 0 ? onBack() : show(index - 1))}>
+          Back
+        </button>
+        <button type="button" className={story.main} onClick={() => (index === last ? onRestart() : show(index + 1))}>
+          {index === last ? 'Start again' : 'Next'}
+        </button>
+        <div className={story.acts}>
+          <div className={story.act} data-now>
+            <ol>
+              {SLIDES.map((slide, number) => (
+                <li key={slide.title}>
+                  <button
+                    type="button"
+                    aria-label={`Step ${number + 1} of ${SLIDES.length}`}
+                    aria-current={number === index ? 'step' : undefined}
+                    data-seen={number < index || undefined}
+                    onClick={() => show(number)}
+                  />
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div className={styles.body} key={index} data-enter="3">
+        {body}
+      </div>
     </section>
   )
 }
