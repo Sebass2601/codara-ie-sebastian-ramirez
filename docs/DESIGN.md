@@ -16,7 +16,7 @@ Everything else stays quiet: a lot of white, a soft teal mist, large and light h
 | **2. The tool** | What does it do, and which program does the work? | Next |
 | **3. The story** | Who is the client, and what happens to it, without the guard and with it? | Turn the guard on |
 | **4. One week at Codara** | What does the team do with the reports, and how do we know that the guard still works? | Press the PIOS reader, then Next, and run the drill |
-| **The engineering** | Can a technical reader trust the design? | Open the code and the sources |
+| **The engineering** | What really runs behind the page, and how would it fit in PIOS? | Open the code and the raw answer of the server |
 | **Limits and next steps** | What can it not catch, and how can it grow? | Open the part that each step starts from |
 
 The reviewers may open the link alone, so the headline of each step must tell the story by itself.

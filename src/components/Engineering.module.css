@@ -36,109 +36,108 @@
 
 .text {
   max-width: 78ch;
-  margin: 8px 0 18px;
-  text-wrap: pretty;
-}
-
-/* Both boxes of code start at the same height, whatever the text above them. */
-.proofs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 48px;
-}
-
-.proofs > div {
-  display: grid;
-  grid-row: span 4;
-  grid-template-rows: subgrid;
-  align-content: start;
-}
-
-.proofs p {
-  margin: 8px 0 16px;
+  margin: 10px 0 18px;
   line-height: 1.5;
   text-wrap: pretty;
 }
 
-.proofs pre {
-  overflow-x: auto;
-  margin: 0;
-  padding: 20px 24px;
-  border-radius: 14px;
-  background: var(--teal-deep);
-  color: var(--white);
-  font-size: 14px;
-  line-height: 1.6;
-  white-space: pre-wrap;
-}
-
-.proofs .files {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 18px;
-  margin: 10px 0 0;
-}
-
 .engineering a code {
   font-size: 14px;
-}
-
-.mistakes {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.mistakes li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 210px 330px;
-  gap: 4px 28px;
-  align-items: baseline;
-  padding: 12px 0;
-  border-top: 1px solid var(--line);
-  font-size: 16px;
-  line-height: 1.45;
-}
-
-.mistakes li > code {
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.mistakes a {
   overflow-wrap: anywhere;
 }
 
-.basis {
+/* The files start at the same height, whatever the text above them. */
+.runs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 32px;
+  margin: 18px 0 22px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.runs li {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 2px solid var(--teal);
+  font-size: 16px;
+  line-height: 1.45;
+  counter-increment: step;
+}
+
+.runs b {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.runs b::before {
+  content: counter(step) '. ';
+}
+
+.runs span {
+  text-wrap: pretty;
+}
+
+.engineering h4 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.check {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding-left: 20px;
+  line-height: 1.5;
+}
+
+.check b {
+  font-weight: 600;
+}
+
+/* A command stays on one line. */
+.check li > code {
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.fits {
   width: 100%;
   border-collapse: collapse;
+  table-layout: fixed;
   font-size: 16px;
   line-height: 1.45;
   text-align: left;
 }
 
-.basis th {
-  padding: 0 28px 8px 0;
-  color: var(--soft-ink);
-  font-size: 15px;
-  font-weight: 550;
-}
-
-.basis td {
-  width: 38%;
+.fits th,
+.fits td {
   padding: 12px 28px 12px 0;
   border-top: 1px solid var(--line);
   vertical-align: top;
   text-wrap: pretty;
 }
 
-.basis td:last-child {
-  width: 24%;
-  padding-right: 0;
+.fits thead > tr > * {
+  padding: 0 28px 8px 0;
+  border: 0;
+  color: var(--soft-ink);
+  font-size: 15px;
+  font-weight: 550;
 }
 
-.basis b {
-  font-weight: 650;
+.fits thead td {
+  width: 17%;
+}
+
+.fits tbody th {
+  font-weight: 600;
 }
 
 @media (max-width: 900px) {
@@ -147,46 +146,44 @@
     padding-top: 32px;
   }
 
-  .proofs {
+  .lead {
+    font-size: 18px;
+  }
+
+  .runs {
     grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
   }
 
-  .mistakes li {
-    grid-template-columns: minmax(0, 1fr);
+  .runs li {
+    display: block;
   }
 
-  .proofs pre {
-    padding: 14px 16px;
-    font-size: 13px;
+  .runs li > * {
+    display: block;
+    margin-bottom: 6px;
   }
 
-  /* Each row becomes a block, so that nothing goes past the side. */
-  .basis thead {
+  /* Each row becomes a block, and each cell says what it is. */
+  .fits thead {
     display: none;
   }
 
-  .basis tr,
-  .basis td,
-  .basis td:last-child {
+  .fits tbody tr,
+  .fits tbody th,
+  .fits tbody td {
     display: block;
-    width: auto;
-  }
-
-  .basis tr {
-    padding: 12px 0;
-    border-top: 1px solid var(--line);
-  }
-
-  .basis td {
     padding: 2px 0;
     border: 0;
   }
 
-  .basis td:first-child {
-    font-weight: 550;
+  .fits tbody tr {
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
   }
 
-  .lead {
-    font-size: 18px;
+  .fits tbody td::before {
+    content: attr(data-label) ': ';
+    color: var(--soft-ink);
   }
 }

@@ -65,6 +65,7 @@ The decisions of this project and their reasons. Each section leads to the next.
 | One square is one real thing | A gap can be seen without a chart |
 | Nothing plays by itself | The reader sets the pace |
 | Every step names its concept and its code | It is a real program, and a technical reader can check it |
+| The engineering section shows what runs, and marks the rest as a proposal | PostgreSQL and TLA+ are in the repository, but they do not run on the page. They must not look as if they did |
 | The screen only draws the trace of the engine | It cannot show something that the engine did not do |
 | The story uses saved copies | The same copy always gives the same result |
 | What is invented or supposed is marked | The reader must know what is real |

@@ -1,5 +1,5 @@
 // Checks that the page opens with the story, and is honest about what it is and what it cannot do.
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
 import data from '../../data/contracts.json'
@@ -53,12 +53,37 @@ test('goes from the story to the engineering, with nothing between them and no l
   expect(html).not.toMatch(/Why a gap matters|The names behind each step|data-concept=/)
 })
 
-test('shows the rule of the database and the rules of the model, copied from their files', () => {
-  expect(html).toContain('constraint gate_needs_proof check')
-  expect(html).toContain('NeverFalselyComplete ==')
-  const mistakes = readdirSync('verification').filter((file) => file.includes('_bug_'))
-  expect(mistakes.length).toBeGreaterThan(3)
-  expect(html.match(/data-mistake=/g)).toHaveLength(mistakes.length)
+const engineering = html.match(/<section[^>]*aria-labelledby="engineering".*?<\/section>/s)![0]
+
+test('says what really runs behind the page, with the file of each step and the raw answer of the server', () => {
+  expect(engineering).toContain('What really runs')
+  expect(engineering.match(/data-runs=/g)).toHaveLength(4)
+  expect(engineering).toContain('href="/api/week"')
+  const files = [...engineering.matchAll(/blob\/main\/([^"]+)"/g)].map(([, file]) => file)
+  expect(files).toEqual(expect.arrayContaining(['src/app/gazette.ts', 'src/engine/gazetteReader.ts', 'src/engine/gazetteGuard.ts', 'src/engine/week.ts']))
+  for (const file of files) expect(existsSync(file)).toBe(true)
+})
+
+test('gives three ways to check it: see the data, read the code and run it', () => {
+  const [list] = engineering.match(/<ul[^>]*data-check.*?<\/ul>/s)!
+  expect([...list.matchAll(/<b>([^<]+)<\/b>/g)].map(([, name]) => name)).toEqual(['See the data:', 'Read the code:', 'Run it:'])
+  expect(list).toContain('href="/api/week"')
+  expect(list).toContain('blob/main/src/engine/guard.ts"')
+  expect(list).toContain('href="https://github.com/Sebass2601/codara-ie-sebastian-ramirez"')
+  const { scripts } = JSON.parse(readFileSync('package.json', 'utf8'))
+  for (const [, name] of list.matchAll(/npm (?:run )?(\w+)</g)) expect(scripts).toHaveProperty(name)
+})
+
+test('compares this page with the real PIOS, and says what is only a proposal', () => {
+  expect(engineering).toContain('How it would fit in the real PIOS')
+  expect(engineering.match(/data-fits=/g)).toHaveLength(4)
+  expect(engineering).toContain('We have not seen the inside of PIOS')
+  expect(engineering).toContain('We suppose')
+  expect(engineering).toContain('Only the tests run them')
+})
+
+test('does not show as working something that does not run on the page', () => {
+  expect(engineering).not.toMatch(/TLA|NeverFalselyComplete|constraint gate|database enforces/)
 })
 
 test('says how the project can grow, that none of it is built, and what each part starts from', () => {
@@ -68,12 +93,6 @@ test('says how the project can grow, that none of it is built, and what each par
   const files = [...section.matchAll(/blob\/main\/([^"]+)"/g)].map(([, file]) => file)
   expect(files).toHaveLength(4)
   for (const file of files) expect(existsSync(file)).toBe(true)
-})
-
-test('says what is published about PIOS and what is supposed', () => {
-  expect(html).toContain('What we know about PIOS, and what we suppose')
-  expect(html).toContain('We have not seen the inside of PIOS')
-  expect(html).toContain('a second invented client')
 })
 
 test('the open part has the name that the soft change looks for', () => {

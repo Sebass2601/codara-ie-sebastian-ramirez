@@ -1,120 +1,150 @@
-// Explains the design to a technical reader: what we suppose about PIOS, and why the design can be trusted. It must not hold any result.
-import { CONCEPTS } from '../engine/concepts'
-import { ConceptLink } from './ConceptLink'
+// Explains to a technical reader what really runs behind the page, and how it would fit in PIOS. It must not show a proposal as something that works here.
+import type { ReactNode } from 'react'
 import styles from './Engineering.module.css'
-import { FileLink } from './FileLink'
+import { FileLink, REPOSITORY } from './FileLink'
 
 const PIOS = 'https://www.codarasolutions.com/pios'
-const COMPARED = 'https://www.codarasolutions.com/comparativas/pios-vs-seguimiento-de-medios'
 const CLOUD = 'https://codaracloud.com/llms.txt'
 
-const BASIS = [
-  { what: 'It reads press, social media, official gazettes and websites.', so: 'The guard needs one check for lists, and another for texts.', from: 'Page of PIOS', url: PIOS },
-  { what: 'It keeps what it reads, with date and version.', so: 'The guard has an old version to compare with, and can say where each note comes from.', from: 'PIOS and media monitoring', url: COMPARED },
-  { what: 'Each organisation has its own database and its own storage.', so: 'One guard for each client. The tests also run it for a second invented client, with other contracts.', from: 'Page of PIOS', url: PIOS },
-  { what: 'Its Intelligence Engine compares new signals with the usual numbers.', so: 'A gap can hide an alert, so the audit goes before the engine.', from: 'Page of PIOS', url: PIOS },
-  { what: 'A person confirms or dismisses each signal, and the reason is recorded.', so: 'The guard marks and recovers. It never decides for the client.', from: 'Page of PIOS', url: PIOS },
+const RUNS = [
+  {
+    title: 'It reads a real source',
+    text: 'The server asks the official gazette for its last seven days. If it does not answer, the page uses a saved copy and says so.',
+    file: 'src/app/gazette.ts',
+  },
+  {
+    title: 'A reader loses a part',
+    text: 'We wrote it with a common mistake. It ends without an error, as in real life.',
+    file: 'src/engine/gazetteReader.ts',
+  },
+  {
+    title: 'The guard counts again',
+    text: 'It goes through the same files with its own code, finds each missing notice and writes a report.',
+    file: 'src/engine/gazetteGuard.ts',
+  },
+  {
+    title: 'The page draws the result',
+    text: 'The program groups the reports and answers with data. No result is written in the page.',
+    file: 'src/engine/week.ts',
+  },
 ]
 
-type Mistake = { file: string; breaks: string; what: string }
-type Props = { gateRule: string; modelRules: string; mistakes: Mistake[] }
+type Fit = { what: string; here: string; there: string; basis: ReactNode }
 
-/** The design of the guard, for a reader who builds software. */
-export function Engineering({ gateRule, modelRules, mistakes }: Props) {
+const FITS: Fit[] = [
+  {
+    what: 'Where it sits',
+    here: 'On its own, with invented clients.',
+    there: 'Between the saved notes and the Intelligence Engine, with one guard for each client.',
+    basis: (
+      <>
+        <Published url={PIOS}>Codara says</Published> that each organisation has its own database.
+      </>
+    ),
+  },
+  {
+    what: 'What starts it',
+    here: 'A visit to the page. Nothing runs at fixed hours.',
+    there: 'The end of each reading. The engine waits until the guard opens the gate.',
+    basis: 'We suppose that jobs at fixed hours read the sources.',
+  },
+  {
+    what: 'What it remembers',
+    here: 'Nothing. This page has no database.',
+    there: 'The last update checked and the audit of each reading, in the database of that client.',
+    basis: (
+      <>
+        We suppose PostgreSQL, because <Published url={CLOUD}>Codara Cloud</Published> offers it. The tables are a proposal. Only the tests run them:{' '}
+        <FileLink file="db/schema.sql" />
+      </>
+    ),
+  },
+  {
+    what: 'Who gets the report',
+    here: 'Nobody. It is a draft on the screen.',
+    there: 'The Codara team. The client only sees the state of its topic, and still decides.',
+    basis: (
+      <>
+        <Published url={PIOS}>Codara says</Published> that a person confirms or dismisses each signal.
+      </>
+    ),
+  },
+]
+
+/** What runs today, and the way from here to PIOS. */
+export function Engineering() {
   return (
     <section className={styles.engineering} aria-labelledby="engineering">
       <h2 id="engineering">The engineering behind it</h2>
       <p className={styles.lead}>
-        The guard is an audit between the programs that read and the engine that decides. One rule holds it together:{' '}
-        <b>nothing is “complete” without proof</b>. The program follows that rule, the database enforces it, and a model of the
-        design is searched for any way to break it.
+        This is not only a web page. Behind it, <b>a real program in TypeScript</b> reads, compares and reports. The page only draws
+        what that program finds.
       </p>
 
-      <div className={styles.proofs}>
-        <div>
-          <h3>The database refuses</h3>
-          <p>
-            A real PIOS would keep an audit of each reading. This rule is inside PostgreSQL, so a mistake in the program cannot open
-            the gate. The tests run the same audit in the program and in a real PostgreSQL, and both must agree.
-          </p>
-          <pre tabIndex={0} aria-label="The rule of the database">
-            <code>{gateRule}</code>
-          </pre>
-          <p className={styles.files}>
-            <FileLink file="db/schema.sql" /> <FileLink file="db/audit.sql" /> <FileLink file="db/ledger.test.ts" />
-          </p>
-        </div>
-        <div>
-          <h3>The design is checked, not only the code</h3>
-          <p>
-            A source can publish while PIOS reads, or stop answering during a recovery. A test tries some of those moments. TLA+
-            tries every order in which they can happen, in a small model of the guard. This is{' '}
-            <ConceptLink concept={CONCEPTS.modelChecking} />, and Codara does it with Codara Studio.
-          </p>
-          <pre tabIndex={0} aria-label="The rules of the model">
-            <code>{modelRules}</code>
-          </pre>
-          <p className={styles.files}>
-            <FileLink file="verification/SourceGuard.tla" /> <FileLink file="verification/check.sh" />
-          </p>
-        </div>
-      </div>
-
-      <h3>The mistakes that the model must find</h3>
-      <p className={styles.text}>
-        A check that never fails proves nothing. So each of these mistakes is put into the model on purpose, and it must break the
-        rule next to it.
-      </p>
-      <ul className={styles.mistakes}>
-        {mistakes.map(({ file, breaks, what }) => (
-          <li key={file} data-mistake={file}>
-            <span>{what}</span>
-            <code>{breaks}</code>
-            <FileLink file={file} short />
+      <h3>What really runs in the week at Codara</h3>
+      <ol className={styles.runs}>
+        {RUNS.map(({ title, text, file }) => (
+          <li data-runs={file} key={file}>
+            <b>{title}</b>
+            <span>{text}</span>
+            <FileLink file={file} />
           </li>
         ))}
+      </ol>
+      <h4>Check it yourself</h4>
+      <ul className={styles.check} data-check>
+        <li>
+          <b>See the data:</b> open{' '}
+          <a href="/api/week" target="_blank" rel="noreferrer">
+            what the program sends to the page
+          </a>
+          , before it has any design.
+        </li>
+        <li>
+          <b>Read the code:</b> the story uses <FileLink file="src/engine/guard.ts" />, with saved copies of real contracts.
+        </li>
+        <li>
+          <b>Run it:</b> download the project from{' '}
+          <a href={REPOSITORY} target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+          . <code>npm test</code> runs all the tests, and <code>npm run drill</code> runs the drill.
+        </li>
       </ul>
 
-      <h3>What we know about PIOS, and what we suppose</h3>
+      <h3>How it would fit in the real PIOS</h3>
       <p className={styles.text}>
-        We have not seen the inside of PIOS. The design uses only what Codara has published, and this is what follows from each
-        thing.
+        The guard does not depend on this page, so it could run as one more job inside PIOS. We have not seen the inside of PIOS. This
+        is a proposal, based on what Codara has published.
       </p>
-      <table className={styles.basis}>
+      <table className={styles.fits}>
         <thead>
           <tr>
-            <th scope="col">What Codara says</th>
-            <th scope="col">What it means for the guard</th>
-            <th scope="col">Where it says so</th>
+            <td />
+            <th scope="col">On this page</th>
+            <th scope="col">In the real PIOS</th>
+            <th scope="col">What we base it on</th>
           </tr>
         </thead>
         <tbody>
-          {BASIS.map(({ what, so, from, url }) => (
-            <tr key={what}>
-              <td>{what}</td>
-              <td>{so}</td>
-              <td>
-                <a href={url} target="_blank" rel="noreferrer">
-                  {from}
-                </a>
-              </td>
+          {FITS.map(({ what, here, there, basis }) => (
+            <tr data-fits={what} key={what}>
+              <th scope="row">{what}</th>
+              <td data-label="On this page">{here}</td>
+              <td data-label="In the real PIOS">{there}</td>
+              <td data-label="What we base it on">{basis}</td>
             </tr>
           ))}
-          <tr>
-            <td>
-              <b>We suppose</b> that jobs at fixed hours read the sources, and that the notes are in PostgreSQL.
-            </td>
-            <td>The guard is one more job, with a few more tables in the same database.</td>
-            <td>
-              Codara runs its own products on{' '}
-              <a href={CLOUD} target="_blank" rel="noreferrer">
-                Codara Cloud
-              </a>
-              , which offers both
-            </td>
-          </tr>
         </tbody>
       </table>
     </section>
+  )
+}
+
+function Published({ url, children }: { url: string; children: ReactNode }) {
+  return (
+    <a href={url} target="_blank" rel="noreferrer">
+      {children}
+    </a>
   )
 }

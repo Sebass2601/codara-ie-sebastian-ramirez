@@ -7,7 +7,7 @@ import { SourceNote } from '../components/SourceNote'
 import { REHEARSALS } from '../engine/drill'
 import styles from './page.module.css'
 import { contracts, plays } from './plays'
-import { codeOfTests, gateRule, modelRules, plantedMistakes, readerLines } from './realCode'
+import { codeOfTests, readerLines } from './realCode'
 import { savedCopy } from './savedCopy'
 import { savedWeek } from './week'
 
@@ -36,7 +36,7 @@ export default function Page() {
             code: codeOfTests(['every rehearsal passes with the guard', 'only "break nothing" passes without the guard']),
           }}
         />
-        <Engineering gateRule={gateRule()} modelRules={modelRules()} mistakes={plantedMistakes()} />
+        <Engineering />
 
         <section className={styles.limits} aria-labelledby="limits">
           <h2 id="limits">What the guard cannot catch</h2>

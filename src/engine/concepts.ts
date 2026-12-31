@@ -128,9 +128,4 @@ export const CONCEPTS = {
     source: 'Principles of Chaos Engineering',
     url: 'https://principlesofchaos.org/',
   },
-  modelChecking: {
-    name: 'Model checking',
-    source: 'TLA+, Leslie Lamport',
-    url: 'https://lamport.azurewebsites.net/tla/tla.html',
-  },
 } satisfies Record<string, Concept>
