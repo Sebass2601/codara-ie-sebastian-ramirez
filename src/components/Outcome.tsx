@@ -4,13 +4,15 @@ import styles from './Outcome.module.css'
 import { ReportFacts } from './ReportFacts'
 
 /** The client's message in a light panel, and the team's report in a dark one. */
-export function Outcome({ scene }: { scene: Moment }) {
+export function Outcome({ scene, ask }: { scene: Moment; ask: string }) {
   const { client, clientState, report, teamNote } = scene
   const calm = clientState === null || clientState === 'complete' || clientState === 'corrected'
 
   return (
     <section className={styles.outcome}>
-      <h2>What each one would see in PIOS</h2>
+      <h2>
+        What each one would see in PIOS in this step of: <b>{ask}</b>
+      </h2>
       <div className={styles.sides}>
         <section className={styles.client}>
           <h3>What the client sees in the PIOS dashboard</h3>

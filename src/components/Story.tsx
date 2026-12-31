@@ -71,7 +71,7 @@ export function Story({ contracts, plays, onBack, onDone }: Props) {
   const scene = scenes[Math.min(index, last - 1)]
   const how = comparing ? BOTH_RUNS : scene.how
   const cliff = index === guardFrom - 1
-  const { happened } = asked.find(({ fault }) => fault === question)!
+  const { ask, happened } = asked.find(({ fault }) => fault === question)!
   // A new key starts the entrance of a text again.
   const moment = `${question} ${index}`
   const next = asked[asked.findIndex(({ fault }) => fault === question) + 1]
@@ -189,7 +189,7 @@ export function Story({ contracts, plays, onBack, onDone }: Props) {
         </p>
       </aside>
 
-      {!comparing && <Outcome scene={scene} />}
+      {!comparing && <Outcome scene={scene} ask={ask} />}
     </section>
   )
 }

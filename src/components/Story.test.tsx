@@ -42,7 +42,7 @@ test('shows a real case with its source in every story', () => {
 
 test('introduces the situations and the two views with a header', () => {
   expect(html()).toContain('Situations that can happen')
-  expect(html()).toContain('What each one would see in PIOS')
+  expect(html()).toContain('What each one would see in PIOS in this step of: <b>Is anything missing?</b>')
   expect(html()).toContain('What the client sees in the PIOS dashboard')
 })
 
