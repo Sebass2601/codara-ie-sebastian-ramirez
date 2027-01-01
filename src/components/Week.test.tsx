@@ -149,6 +149,15 @@ test('explains the drill with its real files and a real test', () => {
   expect(page).toContain('the corrected reader passes every rehearsal')
 })
 
+test('names only commands and files that exist', () => {
+  const page = lab()
+  const { scripts } = JSON.parse(readFileSync('package.json', 'utf8'))
+  const commands = [...page.matchAll(/npm run ([\w:]+)/g)].map(([, name]) => name)
+  expect(commands).toContain('drill')
+  for (const name of commands) expect(scripts).toHaveProperty([name])
+  for (const [, file] of page.matchAll(/blob\/main\/([^"]+)"/g)) expect(existsSync(file), file).toBe(true)
+})
+
 test('says what each run of the reader means, with the numbers of the engine', () => {
   const run = (reader: ReaderVersion) =>
     runDrill({ copy: savedCopy, examples, gazette, week: weekFiles, reader: READERS[reader], guardOn: true }).reader

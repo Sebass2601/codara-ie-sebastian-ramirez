@@ -15,7 +15,7 @@ flowchart LR
 | Measure | Counted the contracts on each page of a real public list | A program that reads only the first page sees 30 of 81, and no error appears |
 | Choose | Looked for real cases of each failure | One problem: the information may be incomplete, wrong, changed or gone, and nobody knows |
 | Build | Wrote a guard with concepts from standards, books and similar systems | An audit gate that would fit in PIOS |
-| Prove | Broke copies on purpose, and checked the design with a model | Every fault that we made is found, with no false alarm |
+| Prove | Broke copies on purpose, in every possible place | Every fault that we made is found, with no false alarm |
 | Explain | Told it as a story, with the concept and the code behind each step | One page for people with and without a technical background |
 
 ## 2. The method of each step
@@ -38,5 +38,4 @@ flowchart LR
 | The corrected reader | The drill gives it the formats that failed before and a real week. The first correction must fail |
 | The drill itself | The corrected reader was broken on purpose. The tests of the guard still passed, 8 of 8, and the tests of the reader failed. So a drill of the guard is not enough, and both always run |
 | The SQL | The tests run it in PGlite. A normal PostgreSQL 17 server also accepts it |
-| The design | TLC, the tool of TLA+. The design passes, and each planted mistake breaks its rule |
 | The page | Chrome at laptop and phone size, with the keyboard and with "reduce motion" |

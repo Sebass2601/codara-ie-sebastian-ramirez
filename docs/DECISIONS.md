@@ -44,8 +44,7 @@ The decisions of this project and their reasons. Each section leads to the next.
 | The drill tests the reader first | A fix changes the reader, and the guard has its own code |
 | The drill shows what it expected and what it found | It compares with the original, and does not trust the words of the guard |
 | One fault in every possible place | Eight chosen failures could be the easy ones. Healthy readings also count, to look for false alarms |
-| A model of the design in TLA+ | Tests try some orders of events. The model tries all of them, for a few items |
-| Mistakes put in on purpose | They prove that the tests and the model can fail |
+| Mistakes put in on purpose | They prove that the tests can fail |
 | Each real failure becomes a new drill | The team corrects the cause, and the better PIOS goes to every client |
 
 ## 5. The page
@@ -69,7 +68,7 @@ The decisions of this project and their reasons. Each section leads to the next.
 | One square is one real thing | A gap can be seen without a chart |
 | Nothing plays by itself | The reader sets the pace |
 | Every step names its concept and its code | It is a real program, and a technical reader can check it |
-| The engineering section shows what runs, and marks the rest as a proposal | PostgreSQL and TLA+ are in the repository, but they do not run on the page. They must not look as if they did |
+| The engineering section shows what runs, and marks the rest as a proposal | The SQL is in the repository, but it does not run on the page. It must not look as if it did |
 | The screen only draws the trace of the engine | It cannot show something that the engine did not do |
 | The story uses saved copies | The same copy always gives the same result |
 | What is invented or supposed is marked | The reader must know what is real |

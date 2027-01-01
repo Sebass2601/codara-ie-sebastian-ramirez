@@ -49,7 +49,6 @@ The page has no database, no accounts and no saved state on the server, except t
 npm run dev        # local app
 npm test           # all tests, without internet
 npm run drill      # the drill in the terminal: the reader, and then the guard. Exits with an error if a test fails
-npm run verify:model  # checks the model of the design with TLC. Needs Docker
 npm run build      # must pass before every push
 npm start          # production server. Reads the PORT variable
 ```
@@ -91,7 +90,6 @@ src/engine/format.ts     writes dates and amounts
 src/engine/drill.ts      runs every rehearsal, in two groups: the reader and the guard
 scripts/drill.mjs        the drill in the terminal
 db/                      the same audit in PostgreSQL, and the test that both agree
-verification/            the model of the design in TLA+, with planted mistakes
 .codara/verify.json      tells Codara Studio when to run the drill
 src/app/                 pages and API routes
 src/components/          the visual parts

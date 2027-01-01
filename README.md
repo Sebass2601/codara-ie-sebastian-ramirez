@@ -48,7 +48,6 @@ flowchart LR
 | Crawl budget | It goes back to each text less and less, so the work does not grow forever |
 | Regression test | The drill gives the new reader every format that failed before |
 | Fault injection | The drill breaks copies on purpose, and measures what the guard finds |
-| Model checking | TLA+ tries every order of events in a small model of the design |
 
 The whole design is in [ENGINEERING.md](docs/ENGINEERING.md).
 
@@ -77,7 +76,6 @@ The guard is written in **TypeScript** and runs on **Node.js**. It uses no AI an
 | [drill.ts](src/engine/drill.ts) and [campaign.ts](src/engine/campaign.ts) | Run four tests of the reader and eight of the guard, and then one fault in every possible place: 630 |
 | [week.ts](src/engine/week.ts) | Runs a week of the official gazette in several PIOSs, and groups their reports |
 | [db/](db/audit.sql) | The same audit in PostgreSQL. The tests check that both agree |
-| [verification/](verification/SourceGuard.tla) | The model of the design, in TLA+ |
 
 The guard never knows what the breaker did. A test checks it.
 
@@ -89,7 +87,6 @@ npm run dev             # the page, at localhost:3000
 npm test                # all the tests, without internet
 npm run drill           # the tests of the reader and of the guard, and the campaign
 npm run drill -- --first-correction    # a reader that is not ready. It must fail
-npm run verify:model    # the model of the design. It needs Docker
 ```
 
 ## 6. Limits
