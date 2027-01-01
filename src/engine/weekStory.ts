@@ -1,20 +1,22 @@
 // Turns one week of reports into the scenes of the screen, in the voice of a member of the team. It must use only the numbers of the week.
 import { CONCEPTS } from './concepts'
+import { SHAPE_FILES } from './gazetteShapes'
 import type { Note } from './howItWorks'
-import type { Week } from './week'
+import { failedFormats, type Week } from './week'
 
 /** What the panel draws in each scene. */
-export type Show = 'ask' | 'read' | 'reports' | 'pattern' | 'cause' | 'first' | 'solved' | 'drill' | 'better'
+export type Show = 'ask' | 'read' | 'reports' | 'pattern' | 'cause' | 'first' | 'solved' | 'drill' | 'guard' | 'better'
 
 export type WeekScene = { show: Show; headline: string; text: string; how: Omit<Note, 'stage'> }
 
 const count = (number: number) => number.toLocaleString('en-GB')
 const some = (number: number, one: string, many = `${one}s`) => `${count(number)} ${number === 1 ? one : many}`
 
-/** The scenes: the reading, the reports, the pattern, the cause, the corrections, the drill and the better PIOS. */
+/** The scenes: the reading, the reports, the pattern, the cause, the corrections, the two drills and the better PIOS. */
 export function tellWeek(week: Week): WeekScene[] {
   const { reports, patterns, pioses, published, lost, lostOnce, lostAfter } = week
   const [main] = patterns
+  const failed = SHAPE_FILES.filter(({ id }) => failedFormats(week).includes(id)).map(({ name }) => `"${name}"`)
   const scenes: WeekScene[] = [
     {
       show: 'ask',
@@ -96,23 +98,34 @@ export function tellWeek(week: Week): WeekScene[] {
     {
       show: 'drill',
       headline: 'The failure becomes a drill.',
-      text: 'After each update of the code, the drill checks that the guard still works and is not broken. Inside Codara, it damages a saved copy on purpose, and the guard must notice. The failure of this week is now one of the drills. Run it.',
+      text: 'Before the corrected reader goes to any client, the drill gives it every format that failed before, on saved copies inside Codara. If one notice is missing, the new version must not go out. Run it. The guard has its own drill, in the next step.',
       how: {
-        title: 'Who checks the guard?',
-        text: 'The drill does. The guard is not told what was broken, so it can pass only if it really finds it.',
+        title: 'Why the reader goes first',
+        text: 'A correction changes the reader. The guard has its own code, so a bad correction breaks the reader, and the guard would still pass.',
+        concept: CONCEPTS.regressionTest,
+        script: { file: 'src/engine/drill.ts', does: 'Gives each saved file to the reader, and compares the result with the original.' },
+      },
+    },
+    {
+      show: 'guard',
+      headline: 'Who checks the guard?',
+      text: 'The guard tells me if my correction works. Before I believe it, I check that the guard works too. This drill breaks a saved copy on purpose, and the guard must notice. Run it.',
+      how: {
+        title: 'Why the test is fair',
+        text: 'Nobody tells the guard what was broken, so it passes only if it really finds it.',
         concept: CONCEPTS.faultInjection,
-        script: { file: 'src/engine/drill.ts', does: 'Breaks each copy, runs the guard and checks its answer.' },
+        script: { file: 'src/engine/breaker.ts', does: 'Breaks the saved copy. The guard never uses this file.' },
       },
     },
     {
       show: 'better',
       headline: 'Every client gets a better PIOS.',
-      text: 'Only now, the corrected reader goes to every client. The failure is a drill and the week is a test, so it cannot come back in silence. We look for gaps all the time, and not only when a client complains.',
+      text: 'Only now, the corrected reader goes to every client. The formats that failed are now part of the drill, and so is a real week, so the failure cannot come back in silence. We look for gaps all the time, and not only when a client complains.',
       how: {
         title: 'How it stays solved',
-        text: 'The drill breaks a saved copy in the same way after each update. If the guard does not notice, the update does not go out.',
+        text: 'Before each new version goes out, the drill gives the reader the same formats again. If one notice is missing, that version must not go out.',
         concept: CONCEPTS.postmortem,
-        script: { file: 'src/engine/drill.ts', does: 'Repeats this failure as "Send a notice alone, not in a list".' },
+        script: { file: 'src/engine/drill.ts', does: `Repeats this failure as ${failed.join(' and ')}.` },
       },
     },
   ]

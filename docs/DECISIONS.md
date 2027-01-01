@@ -41,6 +41,7 @@ The decisions of this project and their reasons. Each section leads to the next.
 
 | Decision | Why |
 |---|---|
+| The drill tests the reader first | A fix changes the reader, and the guard has its own code |
 | The drill shows what it expected and what it found | It compares with the original, and does not trust the words of the guard |
 | One fault in every possible place | Eight chosen failures could be the easy ones. Healthy readings also count, to look for false alarms |
 | A model of the design in TLA+ | Tests try some orders of events. The model tries all of them, for a few items |
@@ -58,7 +59,8 @@ The decisions of this project and their reasons. Each section leads to the next.
 | A person presses the PIOS reader to begin the week | They see where the information comes from, and that a program has to bring it |
 | The week first ends without any error | The loss appears only when the guard compares, as in real life |
 | Each correction is tested inside Codara, with a copy of the week | A first correction can fail, and no client should live with it. The better reader goes out only when the guard finds nothing missing |
-| The drill is a step of the week | It follows from the failure: once it is solved, it must not come back unseen |
+| The drill of the reader is a step of the week | It follows from the failure: once it is solved, it must not come back unseen |
+| The drill of the guard comes next, before the better PIOS | The guard judges the correction, and a broken guard is silent |
 | It keeps a copy for when the gazette is slow, and says so | A slow source must not stop the page, and a copy must never look live |
 | Several PIOSs report the same failure, and none is named | One cause and one solution improve all of them, without showing one client to another |
 | Only general laws are named as examples | Other notices of the gazette name people |

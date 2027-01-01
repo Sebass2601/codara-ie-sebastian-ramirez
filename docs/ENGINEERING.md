@@ -121,9 +121,16 @@ A list is cheap: one reading checks everything in it. In the saved copy, 3 pages
 | Proof | What it tries | Command |
 |---|---|---|
 | Tests | Each rule, one case at a time | `npm test` |
-| Drill | Eight failures that we chose | `npm run drill` |
+| Drill, the reader | The formats that failed before, and a real week, read by the corrected reader | `npm run drill` |
+| Drill, the guard | Eight failures that we chose | `npm run drill` |
 | Campaign | One fault in every possible place: each contract, page, fact and sentence. Also healthy readings, to look for false alarms | `npm run drill` |
 | Model | Every order in which the events can happen, for up to five items | `npm run verify:model` |
+
+**The reader goes first.** A correction changes the reader, and the guard has its own code. So a bad correction breaks the reader, and the guard would still pass. The drill gives the corrected reader four saved files, compares the ids one by one, and ends with an error if one notice is missing. For the real week, the guard counts, because it does not share code with the reader. With the first correction, which is not enough, two of the four fail: one department alone, and the real week.
+
+**Then the guard, always.** It runs even when only the reader changed, because the guard judges that change. A broken guard is silent, so it could say that nothing is missing, and a bad reader would reach every client.
+
+Nothing blocks a publication by itself. The team must run the two drills, with one command, before a new version goes out.
 
 With the saved copy, the campaign makes 630 faults. The guard finds and solves all of them, with no false alarm in 97 healthy readings. "Solved" means recovered, corrected, or held and marked for a person. This covers the faults that we know how to make, and no others.
 
@@ -145,7 +152,8 @@ A model checks the design, and not the code. The tests connect the two, and they
 | [Google, data integrity](https://sre.google/sre-book/data-integrity/) | Validates data outside the program that writes it | The guard does not share code with the reader |
 | [Spotify, event delivery](https://sre.google/workbook/data-processing/) | Compares the counts of published and delivered events, and has a target for completeness | The completeness of each reading |
 | [Netflix, write, audit, publish](https://lakefs.io/blog/data-engineering-patterns-write-audit-publish/) | Checks new data before anyone uses it | The gate |
-| [Principles of Chaos](https://principlesofchaos.org/) | Injects failures and compares with a normal state | The drill, with "Break nothing" as the normal state |
+| [SQLite, regression tests](https://www.sqlite.org/testing.html#regression_testing) | Does not consider a bug fixed until there is a test that shows it | The first group of the drill |
+| [Principles of Chaos](https://principlesofchaos.org/) | Injects failures and compares with a normal state | The second group of the drill, with "Break nothing" as the normal state |
 | [Codara Studio](https://github.com/codara-solutions/codara-studio/tree/main/verification/worktrees) | Checks its designs with TLA+, with mistakes put in on purpose | The model |
 
 The difference is the reader of the result. Those systems warn an engineer. This one also tells the client, in plain words, how far the screen can be trusted.

@@ -13,7 +13,7 @@ A small live demo for Codara Solutions, made by Sebastian Ramirez as an internsh
 **The tool has two parts:**
 
 - **The guard** would live inside each client's PIOS, because each client has its own sources. It compares what a source published with what was saved and with what the client sees, recovers what it can, marks only the affected topic, and always reports. When the same mistake repeats, it reports the pattern.
-- **The drill** runs only inside Codara, on saved copies of public sources. It breaks a copy on purpose to prove that the guard notices.
+- **The drill** runs only inside Codara, on saved copies of public sources. It tests the reader first: a corrected reader must save every notice of the formats that failed before. Then it breaks a copy on purpose to prove that the guard notices.
 
 A person with no technical background must understand the whole process by looking at the screen.
 
@@ -48,7 +48,7 @@ The page has no database, no accounts and no saved state on the server, except t
 ```bash
 npm run dev        # local app
 npm test           # all tests, without internet
-npm run drill      # the drill in the terminal. Exits with an error if a drill fails
+npm run drill      # the drill in the terminal: the reader, and then the guard. Exits with an error if a test fails
 npm run verify:model  # checks the model of the design with TLC. Needs Docker
 npm run build      # must pass before every push
 npm start          # production server. Reads the PORT variable
@@ -59,8 +59,8 @@ npm start          # production server. Reads the PORT variable
 ```
 data/contracts.json      real public contracts, saved copy
 data/examples.json       invented article and post
-data/gazette.json        invented gazette, only for the drill
-data/week.json           a week of the real gazette, saved copy
+data/gazette.json        invented gazette, only for the drill of the guard
+data/week.json           a week of the real gazette, saved copy. The drill gives it to the reader
 src/engine/types.ts      shared types
 src/engine/reader.ts     brings the contracts in
 src/engine/breaker.ts    damages a copy, only for the demo and the drill
@@ -83,12 +83,12 @@ src/engine/gazetteGuard.ts   finds what that reader lost
 src/engine/week.ts       a week of the gazette in several PIOSs, and the pattern of their reports
 src/engine/weekStory.ts  turns that week into scenes
 src/engine/weekMap.ts    what each stop of the map shows, and what travels between them
-src/engine/gazetteShapes.ts  small invented files, one for each shape of the gazette
+src/engine/gazetteShapes.ts  small invented files, one for each shape of the gazette, for the page and the drill
 src/app/gazette.ts       downloads the gazette. The only file that uses the internet
 src/app/plays.ts         runs every story without the guard and with it, for each client
 src/app/realCode.ts      reads real code from its files, to show it on the page
 src/engine/format.ts     writes dates and amounts
-src/engine/drill.ts      runs every rehearsal
+src/engine/drill.ts      runs every rehearsal, in two groups: the reader and the guard
 scripts/drill.mjs        the drill in the terminal
 db/                      the same audit in PostgreSQL, and the test that both agree
 verification/            the model of the design in TLA+, with planted mistakes
@@ -97,14 +97,16 @@ src/app/                 pages and API routes
 src/components/          the visual parts
 src/components/Tool.tsx  introduces the tool, for each client and for the team
 src/components/ToolDetail.tsx  how the guard finds and solves each problem
-src/components/DrillStack.tsx  how the drill checks, with links to the real files
+src/components/DrillStack.tsx  how the drill tests the reader, with links to the real files
 src/components/Pipeline.tsx  the way through PIOS, and what is supposed
 src/components/MeetClient.tsx  presents the client, its goal and the task of PIOS
 src/components/Week.tsx      one week at Codara, live or with the saved copy
 src/components/WeekMap.tsx   the map of the week, and the reader that a person presses
 src/components/Packets.tsx   the squares that travel between the stops of a map
 src/components/Lanes.tsx     what the reader does with each shape of the gazette
-src/components/DrillLab.tsx  runs the drill, as a step of the week
+src/components/DrillLab.tsx  the drill of the reader, as a step of the week
+src/components/GuardDrill.tsx  a step of the week: why the guard needs its own drill, and that drill
+src/components/DrillResults.tsx  runs one group of the drill and shows its results, for the two drills above
 src/components/Route.tsx     where each step of a story happens, and the gate
 src/components/fly.ts        the movements: squares that travel, and parts that fade
 src/components/Engineering.tsx  the last part: what really runs, how it would fit in PIOS, the limits and the next steps
@@ -117,7 +119,7 @@ The engine is plain TypeScript. It must not import React or Next.js, so that it 
 
 ## How the engine works
 
-`POST /api/run` receives `{ client, fault, guardOn }`, runs the engine and returns a trace. The page does not call it: it has every trace from the start, so that the story never waits. `POST /api/drill` receives `{ guardOn }` and returns `{ results }`: each rehearsal with its checks. The campaign runs only in the terminal and in the tests. Validate the input and answer 400 to anything unknown. `GET /api/week` reads the last seven days of the gazette, and answers "no answer" if one of them cannot be read. The server remembers the answer for one hour.
+`POST /api/run` receives `{ client, fault, guardOn }`, runs the engine and returns a trace. The page does not call it: it has every trace from the start, so that the story never waits. `POST /api/drill` receives `{ reader, guardOn }`, where the reader is `corrected` or `once-corrected`, and returns `{ reader, guard }`: the two groups of rehearsals, each one with its checks. The campaign runs only in the terminal and in the tests. Validate the input and answer 400 to anything unknown. `GET /api/week` reads the last seven days of the gazette, and answers "no answer" if one of them cannot be read. The server remembers the answer for one hour.
 
 A **trace** is an ordered list of what happened. The screen only plays it.
 

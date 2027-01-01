@@ -9,13 +9,24 @@ The steps of the project, in logical order. Each one builds on the one before. A
 | 3. Guard | It finds the gap, recovers it, counts again and reports | 30 returns to 81 |
 | 4. Four questions | Is anything missing? Does it match the source? Has it changed? Does it still exist? | 12 wrong dates are reported as one mistake, 12 times |
 | 5. Audit gate | A measured completeness, the same audit in PostgreSQL, and a plan of visits | Both audits agree, and the work of a day stops growing after 85 days |
-| 6. Drill | Eight rehearsals, a campaign of faults and a model in TLA+ | 630 faults found, no false alarm, and the model finds its four planted mistakes |
+| 6. Drill | Four rehearsals of the reader, eight of the guard, a campaign of faults and a model in TLA+ | The corrected reader passes and the first correction fails. 630 faults found, no false alarm, and the model finds its four planted mistakes |
 | 7. Page | Real cases, the tool, the story, a week at Codara and the engineering, with the concept and the code of each step | Works at laptop and phone size, and with the keyboard |
 | 8. Publication | The page is live on Codara Cloud | The link opens without an account |
 
 The article and the post are drafted with Claude, reviewed by Sebastian. Both carry the label "invented example".
 
-## The eight rehearsals
+## The rehearsals
+
+First the reader, before its correction goes to any client. Each file is a saved copy.
+
+| What the reader gets | What it must do | With the first correction |
+|---|---|---|
+| Several notices, in a list | Save every notice | Passes |
+| One notice, alone | Save it, even outside a list | Passes |
+| One department, alone | Save its notices, one level deeper | Fails |
+| A real week of the gazette | Save every notice that the guard counts | Fails |
+
+Then the guard, with a copy broken on purpose.
 
 | What we break | What the guard must do |
 |---|---|

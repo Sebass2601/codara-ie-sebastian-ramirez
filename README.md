@@ -17,12 +17,12 @@ An example with real data: on 28 December 2026, the three newest pages of Spain'
 ## 2. The tool
 
 - **The guard** would live inside each client's PIOS. It compares what a source published with what was saved and with what the client sees. It recovers what it can, and always reports to the team: a repair if PIOS made the mistake, or a note if the source changed.
-- **The drill** would run only inside Codara. It breaks saved copies on purpose, to prove that the guard still notices.
+- **The drill** would run only inside Codara, on saved copies. It tests the reader first: before a corrected reader goes to any client, it must save every notice of the formats that failed before. Then it breaks a copy on purpose, to prove that the guard still notices.
 
 ```mermaid
 flowchart LR
   G["Guard<br/>in each client's PIOS"] -- report --> T["Codara team<br/>corrects the cause"]
-  T --> D["Drill<br/>repeats the failure on a copy"]
+  T --> D["Drill<br/>tests the new reader, and then the guard"]
   D -- better PIOS --> G
 ```
 
@@ -46,6 +46,7 @@ flowchart LR
 | Idempotent backfill | It recovers only what is missing, and each item once |
 | Completeness indicator | It measures the share that arrived, before and after |
 | Crawl budget | It goes back to each text less and less, so the work does not grow forever |
+| Regression test | The drill gives the new reader every format that failed before |
 | Fault injection | The drill breaks copies on purpose, and measures what the guard finds |
 | Model checking | TLA+ tries every order of events in a small model of the design |
 
@@ -56,7 +57,7 @@ The whole design is in [ENGINEERING.md](docs/ENGINEERING.md).
 1. **Real cases.** Four of them, each with its source.
 2. **The tool.** Where it would sit in PIOS, and the program behind it.
 3. **The story.** An invented construction company with real contracts, first without the guard and then with it.
-4. **One week at Codara.** You press the PIOS reader, and the real official gazette travels to each PIOS, live. Then come the reports, one failure that repeats, its cause, its correction, the drill that keeps it solved and a better PIOS for every client.
+4. **One week at Codara.** You press the PIOS reader, and the real official gazette travels to each PIOS, live. Then come the reports, one failure that repeats, its cause, its correction, the drill that tests the corrected reader, the drill that tests the guard and a better PIOS for every client.
 5. **Engineering.** What really runs behind the page, how it would fit in the real PIOS, what the guard cannot catch and how it can grow.
 
 The source of the data, and what is invented, stay below every part.
@@ -73,7 +74,7 @@ The guard is written in **TypeScript** and runs on **Node.js**. It uses no AI an
 | [matchGuard.ts](src/engine/matchGuard.ts) | Compares what the client sees with the source, and finds mistakes that repeat |
 | [audit.ts](src/engine/audit.ts) | Measures the completeness of a reading, and opens or closes the gate |
 | [report.ts](src/engine/report.ts) | Writes what the client reads and what the team receives |
-| [drill.ts](src/engine/drill.ts) and [campaign.ts](src/engine/campaign.ts) | Run eight rehearsals, and then one fault in every possible place: 630 |
+| [drill.ts](src/engine/drill.ts) and [campaign.ts](src/engine/campaign.ts) | Run four tests of the reader and eight of the guard, and then one fault in every possible place: 630 |
 | [week.ts](src/engine/week.ts) | Runs a week of the official gazette in several PIOSs, and groups their reports |
 | [db/](db/audit.sql) | The same audit in PostgreSQL. The tests check that both agree |
 | [verification/](verification/SourceGuard.tla) | The model of the design, in TLA+ |
@@ -86,7 +87,8 @@ It needs Node 22:
 npm install
 npm run dev             # the page, at localhost:3000
 npm test                # all the tests, without internet
-npm run drill           # the rehearsals and the campaign, in the terminal
+npm run drill           # the tests of the reader and of the guard, and the campaign
+npm run drill -- --first-correction    # a reader that is not ready. It must fail
 npm run verify:model    # the model of the design. It needs Docker
 ```
 

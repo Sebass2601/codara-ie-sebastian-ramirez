@@ -4,7 +4,7 @@ import { savedWeek, weekFiles } from '../app/week'
 import { checkGazette } from './gazetteGuard'
 import { readGazetteCorrected, readGazetteOnceCorrected } from './gazetteReader'
 import { fileWith, listsFile, mixedFile, notice } from './gazetteTesting'
-import { runWeek } from './week'
+import { failedFormats, runWeek } from './week'
 import { tellWeek } from './weekStory'
 
 const mixed = [
@@ -77,7 +77,7 @@ test('the saved week is one failure, 12 times', () => {
 
 test('tells the week with its own numbers', () => {
   const scenes = tellWeek(savedWeek.week)
-  expect(scenes.map(({ show }) => show)).toEqual(['ask', 'read', 'reports', 'pattern', 'cause', 'first', 'solved', 'drill', 'better'])
+  expect(scenes.map(({ show }) => show)).toEqual(['ask', 'read', 'reports', 'pattern', 'cause', 'first', 'solved', 'drill', 'guard', 'better'])
   const words = scenes.map(({ headline, text }) => `${headline} ${text}`)
   expect(words[0]).toContain('One week at Codara')
   // The first two scenes keep the secret: nobody has compared yet.
@@ -90,20 +90,36 @@ test('tells the week with its own numbers', () => {
   expect(words[5]).toContain('26 are still lost')
   // It says where each correction is tested, and when it goes to the clients.
   for (const scene of [words[5], words[6]]) expect(scene).toMatch(/inside Codara/)
-  expect(words[8]).toContain('Only now')
+  // The reader goes out only after the two drills.
+  expect(words[9]).toContain('Only now')
   expect(words[6]).toContain('1,292')
   expect(words[6]).toContain('Nothing is lost')
-  expect(words[7]).toContain('After each update of the code, the drill checks that the guard still works')
-  // The next note must say the same moment.
-  expect(scenes[8].how.text).toContain('after each update')
+  expect(words[7]).toContain('Before the corrected reader goes to any client, the drill gives it every format that failed before')
+  expect(words[7]).toContain('on saved copies inside Codara')
+  expect(words[7]).toContain('If one notice is missing, the new version must not go out')
+  // The guard is not tested here, and the page says where.
+  expect(words[7]).toContain('The guard has its own drill, in the next step')
+  // The last note must say the same moment, and the same rule.
+  expect(scenes[9].how.text).toMatch(/Before each new version[^]*must not go out/)
+  // The drill of the guard first says its purpose: the guard judges the correction.
+  expect(words[8]).toContain('Who checks the guard?')
+  expect(words[8]).toContain('The guard tells me if my correction works. Before I believe it, I check that the guard works too')
 })
 
 test('skips the second correction in a week where the first one is enough', () => {
-  expect(tellWeek(runWeek(mixed, 2)).map(({ show }) => show)).toEqual(['ask', 'read', 'reports', 'pattern', 'cause', 'solved', 'drill', 'better'])
+  expect(tellWeek(runWeek(mixed, 2)).map(({ show }) => show)).toEqual(['ask', 'read', 'reports', 'pattern', 'cause', 'solved', 'drill', 'guard', 'better'])
 })
 
 test('does not say that all is solved when something is still lost', () => {
   const words = JSON.stringify(tellWeek({ ...savedWeek.week, lostAfter: 3 }))
   expect(words).toContain('3 are still lost')
   expect(words).not.toContain('Nothing is lost')
+})
+
+test('says which formats failed this week, and only if they really failed', () => {
+  const { week } = savedWeek
+  expect(failedFormats(week)).toEqual(['notice-alone', 'department-alone'])
+  expect(failedFormats({ ...week, lostOnce: 0 })).toEqual(['notice-alone'])
+  expect(failedFormats({ ...week, lost: 26 })).toEqual(['department-alone'])
+  expect(failedFormats({ ...week, lost: 0, lostOnce: 0 })).toEqual([])
 })

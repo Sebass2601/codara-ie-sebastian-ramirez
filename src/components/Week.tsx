@@ -4,14 +4,16 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { WeekAnswer } from '../app/api/week/route'
 import type { readerLines } from '../app/realCode'
 import type { ReadWeek } from '../app/week'
+import type { REHEARSALS } from '../engine/drill'
 import { dayAndHour } from '../engine/format'
-import type { Week as WeekOfReports, WeekDay } from '../engine/week'
+import { failedFormats, type Week as WeekOfReports, type WeekDay } from '../engine/week'
 import { arrivesAt, mapOf } from '../engine/weekMap'
 import { tellWeek, type Show } from '../engine/weekStory'
 import { ConceptLink } from './ConceptLink'
-import { DrillLab, type Drill } from './DrillLab'
+import { DrillLab } from './DrillLab'
 import { FileLink } from './FileLink'
 import { TURN_MS } from './fly'
+import { GuardDrill } from './GuardDrill'
 import { Lanes } from './Lanes'
 import story from './Story.module.css'
 import styles from './Week.module.css'
@@ -28,7 +30,10 @@ const weekday = (date: string) =>
   new Date(date).toLocaleDateString('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' })
 const count = (number: number) => number.toLocaleString('en-GB')
 
-type Props = { saved: ReadWeek; code: Code; drill: Drill; onBack: () => void; onDone: () => void }
+/** What the two drills need from the server: their rehearsals, and real tests of the reader as text. */
+export type Drills = { rehearsals: typeof REHEARSALS; code: string }
+
+type Props = { saved: ReadWeek; code: Code; drill: Drills; onBack: () => void; onDone: () => void }
 
 /** The week of a member of the team, one scene at a time. It begins when a person presses the reader. */
 export function Week({ saved, code, drill, onBack, onDone }: Props) {
@@ -71,9 +76,9 @@ export function Week({ saved, code, drill, onBack, onDone }: Props) {
             {headline}
           </h1>
           {show === 'drill' ? (
-            <p className={styles.source}>
-              <b>Every drill uses a saved copy.</b> No live source and no client is touched.
-            </p>
+            <DrillSource readAt={saved.readAt} />
+          ) : show === 'guard' ? (
+            <GuardSource />
           ) : (
             <SourceLine kind={kind} readAt={readAt} />
           )}
@@ -132,7 +137,9 @@ export function Week({ saved, code, drill, onBack, onDone }: Props) {
       </div>
 
       {show === 'drill' ? (
-        <DrillLab {...drill} thisWeek="alone" />
+        <DrillLab rehearsals={drill.rehearsals.reader} code={drill.code} thisWeek={failedFormats(week)} />
+      ) : show === 'guard' ? (
+        <GuardDrill rehearsals={drill.rehearsals.guard} />
       ) : (
         <div className={styles.room}>
           <WeekMap show={show} week={week} asking={asking} onAsk={readGazette} />
@@ -169,6 +176,29 @@ export function SourceLine({ kind, readAt }: { kind: Kind; readAt: string }) {
         its open data
       </a>
       . The reader is ours, with a common mistake.
+    </p>
+  )
+}
+
+/** Says what the drill uses, and whose reader it tests. */
+export function DrillSource({ readAt }: { readAt: string }) {
+  return (
+    <p className={styles.source}>
+      <b>Every drill uses a saved copy.</b> No live source and no client is touched. The real week is a copy of {dayAndHour(readAt)} from{' '}
+      <a href={GAZETTE} target="_blank" rel="noreferrer">
+        the open data of the gazette
+      </a>
+      . The reader is ours, and not the real one of PIOS.
+    </p>
+  )
+}
+
+/** Says what the drill of the guard uses, and which part of it is invented. */
+export function GuardSource() {
+  return (
+    <p className={styles.source}>
+      <b>Every drill uses a saved copy.</b> No live source and no client is touched. The contracts are real. The article, the post and
+      the gazette of this drill are invented examples.
     </p>
   )
 }

@@ -34,7 +34,9 @@ flowchart LR
 | The data | A checksum: the saved copy is equal to the extracted original |
 | The counts | A program counts them from the official list |
 | The real cases and the concepts | Each one was read in its source, which is linked next to it |
-| The code | More than 270 tests, which run without internet |
+| The code | More than 300 tests, which run without internet |
+| The corrected reader | The drill gives it the formats that failed before and a real week. The first correction must fail |
+| The drill itself | The corrected reader was broken on purpose. The tests of the guard still passed, 8 of 8, and the tests of the reader failed. So a drill of the guard is not enough, and both always run |
 | The SQL | The tests run it in PGlite. A normal PostgreSQL 17 server also accepts it |
 | The design | TLC, the tool of TLA+. The design passes, and each planted mistake breaks its rule |
 | The page | Chrome at laptop and phone size, with the keyboard and with "reduce motion" |

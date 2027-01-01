@@ -1,9 +1,14 @@
 // Runs one week of the gazette through the PIOSs that read it, and groups their reports. It must not know which clients they are.
 import { checkGazette, type Notice } from './gazetteGuard'
 import { readGazette, readGazetteCorrected, readGazetteOnceCorrected } from './gazetteReader'
+import type { ShapeId } from './gazetteShapes'
 
 /** The file of one day. Null means that the gazette says that there is no issue. */
 export type DayFile = { date: string; text: string | null }
+
+/** The saved files of several days, as text, because the guard reads the text of the original. */
+export const dayFiles = (days: { date: string; file: unknown }[]): DayFile[] =>
+  days.map(({ date, file }) => ({ date, text: file === null ? null : JSON.stringify(file) }))
 
 /** What was lost on one day: with the mistake, after the first correction and after the second. */
 export type WeekDay = { date: string; published: number | null; lost: number; lostOnce: number; lostAfter: number }
@@ -60,6 +65,14 @@ export function runWeek(files: DayFile[], pioses: number): Week {
     // The shortest titles are the easiest to read.
     examples: lostLaws.sort((a, b) => a.title.length - b.title.length).slice(0, 3),
   }
+}
+
+/** The formats that lost notices in this week. Each correction solves one of them. */
+export function failedFormats({ lost, lostOnce }: Week): ShapeId[] {
+  const failed: ShapeId[] = []
+  if (lost > lostOnce) failed.push('notice-alone')
+  if (lostOnce > 0) failed.push('department-alone')
+  return failed
 }
 
 function patternsIn(reports: WeekReport[]): WeekPattern[] {

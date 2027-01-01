@@ -53,8 +53,9 @@ function stopsOf(show: Show, week: Week): Omit<WeekMap, 'inTest'> {
 
   switch (show) {
     case 'ask':
-    // The drill has its own map, because it never touches a PIOS.
+    // The two drills have no map, because they never touch a PIOS.
     case 'drill':
+    case 'guard':
       return { gazette: 'The last seven days', reader: 'Press to read', pios: 'Waiting', team: 'No report', trips: [], oneSquare: '' }
     case 'read':
       return { gazette, reader: 'Finished, no error', pios: `${count(published - lost)} saved`, team: 'No report', trips: reading, oneSquare: oneIssue }

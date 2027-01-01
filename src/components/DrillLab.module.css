@@ -81,7 +81,7 @@
   border-top: 1px solid rgb(255 255 255 / 0.18);
 }
 
-/* The failure that the reader has just followed, so that the eye finds it among the eight. */
+/* The failure that the person has just followed, so that the eye finds it among the others. */
 .list li[data-this-week] {
   margin: 8px -16px;
   padding: 14px 16px;
@@ -209,7 +209,58 @@
   color: #ffb765;
 }
 
+.list li[data-this-week] + li[data-this-week] {
+  border-top-color: #ffb765;
+}
+
+/* Four reasons, and not four steps, so they have no numbers and no line between them. */
+.reasons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 28px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reasons li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.reasons b {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.when {
+  max-width: 78ch;
+  margin: 24px 0 0;
+  font-size: 17px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.when code {
+  font-size: 15px;
+}
+
+@media (max-width: 900px) {
+  .reasons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 600px) {
+  .reasons {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .buttons button {
     width: 100%;
   }

@@ -15,7 +15,7 @@ Everything else stays quiet: a lot of white, a soft teal mist, large and light h
 | **1. Real cases** | Does this really happen? | Next, Back, or skip to the story |
 | **2. The tool** | What does it do, and which program does the work? | Next |
 | **3. The story** | Who is the client, and what happens to it, without the guard and with it? | Turn the guard on |
-| **4. One week at Codara** | What does the team do with the reports, and how do we know that the guard still works? | Press the PIOS reader, then Next, and run the drill |
+| **4. One week at Codara** | What does the team do with the reports, how do we know that a correction is ready, and who checks the guard? | Press the PIOS reader, then Next, and run the two drills |
 | **5. Engineering** | What really runs, how would it fit in PIOS, what can it not catch, and how can it grow? | Next, and open the code and the raw answer of the server |
 
 The reviewers may open the link alone, so the headline of each step must tell the story by itself.
@@ -26,7 +26,8 @@ The reviewers may open the link alone, so the headline of each step must tell th
 - **The story, first act:** the information arrives, something goes wrong, and nothing looks wrong on the client's screen. Do not hint at the problem. That is the point.
 - **The story, second act:** the person turns the guard on. It compares, recovers or corrects, and reports. The end puts the two results side by side, and the same button leads to the next question. After the last one, it leads to the week.
 - **The line with four stops** says where each step happens. A closed gate cuts it, and an open one lets it pass.
-- **One week at Codara:** the whole panel is dark, because it is inside Codara. A map stays at the top of every step: the gazette, the PIOS reader, each PIOS and the team. The reader is the square that a person presses to begin. Below it, the week stays on the left, and its hollow squares fill after each correction. While a correction is being tested, a border says "Inside Codara" and a dark test PIOS takes the place of the clients. The drill is the step after the solution. One line, always visible, says what is live, what is a copy and what is invented.
+- **One week at Codara:** the whole panel is dark, because it is inside Codara. A map stays at the top of every step: the gazette, the PIOS reader, each PIOS and the team. The reader is the square that a person presses to begin. Below it, the week stays on the left, and its hollow squares fill after each correction. While a correction is being tested, a border says "Inside Codara" and a dark test PIOS takes the place of the clients. The drill is the step after the solution. It tests only the reader, and the formats that failed this week have an outline. One line, always visible, says what is live, what is a copy and what is invented.
+- **The step after that drill** tests the guard. The text begins with its purpose: the guard judges the correction, so it must be checked before anyone believes it. Four short reasons follow, without numbers because they are not steps. Then come the two buttons and the eight rehearsals.
 - **Engineering:** four slides, with one subject in each: what really runs, how it would fit in PIOS, what the guard cannot catch and how it can grow. The last button starts the page again.
 
 ## 3. Shapes
@@ -81,7 +82,7 @@ Movement shows where something goes. It never decorates.
 - **A wrong date** travels too. When the day and the month are swapped, their paths cross.
 - **A new text** rises into its place, the title first. A text that stays the same does not move.
 - **A new part** arrives after the old one has left, and the line of the menu slides to it.
-- **A button that opens something important** has a moving outline: turn the guard on, the PIOS reader and the drill. The one of the drill stays until someone runs it.
+- **A button that opens something important** has a moving outline: turn the guard on, the PIOS reader and the two drills. The one of a drill stays until someone runs it.
 - **Quick presses** never break a movement. With "reduce motion" active, each final state appears at once.
 
 ## 7. Checks for every screen

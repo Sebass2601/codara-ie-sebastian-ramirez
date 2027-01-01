@@ -30,7 +30,7 @@ export default function Page() {
           code={readerLines()}
           drill={{
             rehearsals: REHEARSALS,
-            code: codeOfTests(['every rehearsal passes with the guard', 'only "break nothing" passes without the guard']),
+            code: codeOfTests(['the corrected reader passes every rehearsal', 'the first correction fails with a department alone and the week']),
           }}
         />
         <SourceNote source={savedCopy.source} />

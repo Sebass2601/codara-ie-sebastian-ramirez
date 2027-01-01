@@ -128,4 +128,9 @@ export const CONCEPTS = {
     source: 'Principles of Chaos Engineering',
     url: 'https://principlesofchaos.org/',
   },
+  regressionTest: {
+    name: 'Regression test',
+    source: 'SQLite, How SQLite Is Tested, section 5',
+    url: 'https://www.sqlite.org/testing.html#regression_testing',
+  },
 } satisfies Record<string, Concept>

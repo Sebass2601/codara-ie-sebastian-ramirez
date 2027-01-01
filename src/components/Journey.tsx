@@ -6,7 +6,6 @@ import type { Contract } from '../engine/types'
 import type { readerLines } from '../app/realCode'
 import type { ReadWeek } from '../app/week'
 import { Background } from './Background'
-import type { Drill } from './DrillLab'
 import { Engineering } from './Engineering'
 import { MeetClient } from './MeetClient'
 import { changeSoftly, flyFrom, placesOf } from './fly'
@@ -15,7 +14,7 @@ import type { Plays } from './questions'
 import { Story } from './Story'
 import { Tool } from './Tool'
 import { ToolDetail } from './ToolDetail'
-import { Week } from './Week'
+import { Week, type Drills } from './Week'
 
 // The tool and the story have two pages each: first what or who it is, and then how it works or what happens.
 type Part = 'background' | 'tool' | 'detail' | 'client' | 'story' | 'week' | 'engineering'
@@ -26,7 +25,7 @@ type Props = {
   plays: Plays
   savedWeek: ReadWeek
   code: ReturnType<typeof readerLines>
-  drill: Drill
+  drill: Drills
 }
 
 /** The whole story. The same squares travel from one part to the next. */

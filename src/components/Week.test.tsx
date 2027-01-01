@@ -3,15 +3,19 @@ import { existsSync, readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
 import { codeOfTests, readerLines } from '../app/realCode'
-import { savedWeek } from '../app/week'
-import { REHEARSALS } from '../engine/drill'
+import { examples, gazette, savedCopy } from '../app/savedCopy'
+import { savedWeek, weekFiles } from '../app/week'
+import { READERS, REHEARSALS, runDrill, type ReaderVersion } from '../engine/drill'
+import { failedFormats } from '../engine/week'
 import type { Show } from '../engine/weekStory'
-import { DrillLab } from './DrillLab'
-import { SourceLine, Week, WeekPanel } from './Week'
+import { DrillLab, sayReader } from './DrillLab'
+import { DrillSource, GuardSource, SourceLine, Week, WeekPanel } from './Week'
 import { WeekMap } from './WeekMap'
 
 const code = readerLines()
-const drill = { rehearsals: REHEARSALS, code: codeOfTests(['every rehearsal passes with the guard']) }
+const drill = { rehearsals: REHEARSALS, code: codeOfTests(['the corrected reader passes every rehearsal']) }
+const lab = (thisWeek = failedFormats(savedWeek.week)) => renderToStaticMarkup(<DrillLab rehearsals={REHEARSALS.reader} code={drill.code} thisWeek={thisWeek} />)
+const buttonsOf = (html: string) => [...html.matchAll(/<button[^>]*>([^<]*)</g)].map(([, text]) => text)
 const map = (show: Show, asking = false) =>
   renderToStaticMarkup(<WeekMap show={show} week={savedWeek.week} asking={asking} onAsk={() => {}} />)
 const panel = (show: Show) => renderToStaticMarkup(<WeekPanel show={show} week={savedWeek.week} code={code} />)
@@ -112,25 +116,64 @@ test('shows which shapes the reader skips, with the results of the real readers'
   expect(panel('cause')).toContain('Invented examples, read by the real reader')
 })
 
-test('the drill is a step of the week, with its eight rehearsals, its real files and a real test', () => {
-  const page = renderToStaticMarkup(<DrillLab rehearsals={REHEARSALS} code={drill.code} thisWeek="alone" />)
-  expect(page.match(/data-rehearsal=/g)).toHaveLength(8)
+test('the drill of the week tests only the reader, because the guard has its own step', () => {
+  const page = lab()
+  const shown = [...page.matchAll(/data-rehearsal="([^"]*)"/g)].map(([, id]) => id)
+  expect(shown).toEqual(REHEARSALS.reader.map(({ id }) => id))
   expect(page).not.toMatch(/Passed|Failed/)
-  expect(page.match(/The failure of this week/g)).toHaveLength(1)
-  expect(page).toMatch(/data-rehearsal="alone".*The failure of this week/)
-  // Only that one has the outline.
-  expect(page.match(/data-this-week/g)).toHaveLength(1)
-  expect(page).toMatch(/<li data-rehearsal="alone" data-this-week/)
-  for (const file of ['data/contracts.json', 'src/engine/breaker.ts', 'src/engine/guard.ts', 'src/engine/drill.ts', '.codara/verify.json']) {
-    expect(existsSync(file)).toBe(true)
-    expect(page).toContain(`blob/main/${file}`)
-  }
-  expect(page).toContain('every rehearsal passes with the guard')
+  expect(buttonsOf(page)).toEqual(['Run the drill', 'Run it with the first correction'])
   expect(readFileSync('src/components/Week.tsx', 'utf8')).toContain('<DrillLab')
 })
 
+test('the week has the drill of the guard, and after the week comes the engineering', () => {
+  const code = readFileSync('src/components/Week.tsx', 'utf8')
+  expect(code).toContain('<GuardDrill')
+  expect(code).toContain('Next: Engineering')
+})
+
+test('marks the rehearsals that come from the failure of this week, and no others', () => {
+  const marked = (html: string) => [...html.matchAll(/<li data-rehearsal="([^"]*)" data-this-week/g)].map(([, id]) => id)
+  expect(marked(lab())).toEqual(['notice-alone', 'department-alone'])
+  expect(lab().match(/The failure of this week/g)).toHaveLength(2)
+  // In a week without that failure, the page must not say that it happened.
+  expect(marked(lab(['notice-alone']))).toEqual(['notice-alone'])
+  expect(lab([])).not.toContain('The failure of this week')
+})
+
+test('explains the drill with its real files and a real test', () => {
+  const page = lab()
+  for (const file of ['src/engine/gazetteShapes.ts', 'data/week.json', 'src/engine/gazetteReader.ts', 'src/engine/drill.ts', 'scripts/drill.mjs', '.codara/verify.json']) {
+    expect(existsSync(file)).toBe(true)
+    expect(page).toContain(`blob/main/${file}`)
+  }
+  expect(page).toContain('the corrected reader passes every rehearsal')
+})
+
+test('says what each run of the reader means, with the numbers of the engine', () => {
+  const run = (reader: ReaderVersion) =>
+    runDrill({ copy: savedCopy, examples, gazette, week: weekFiles, reader: READERS[reader], guardOn: true }).reader
+  expect(sayReader(run('corrected'))).toBe('4 of 4 passed. Every notice arrives.')
+  expect(sayReader(run('once-corrected'))).toBe('2 of 4 passed. This version is not ready, and it must not go out.')
+})
+
+test('the drill says that this reader is ours, and not the real one of PIOS', () => {
+  const page = renderToStaticMarkup(<DrillSource readAt={savedWeek.readAt} />)
+  expect(page).toContain('saved copy')
+  // The week is real, so it needs its source and its date.
+  expect(page).toContain('30 December 2026 at 19:21')
+  expect(page).toContain('href="https://www.boe.es')
+  expect(page).toMatch(/reader is ours, and not the real one of PIOS/)
+})
+
+test('the drill of the guard says what is a copy, what is real and what is invented', () => {
+  const page = renderToStaticMarkup(<GuardSource />)
+  expect(page).toContain('Every drill uses a saved copy.')
+  expect(page).toContain('The contracts are real.')
+  expect(page).toContain('The article, the post and the gazette of this drill are invented examples.')
+})
+
 test('the drill calls the eye to its main button until someone runs it', () => {
-  const page = renderToStaticMarkup(<DrillLab rehearsals={REHEARSALS} code={drill.code} thisWeek="alone" />)
+  const page = lab()
   expect(page.match(/data-calls="true"/g)).toHaveLength(1)
   expect(page).toMatch(/<button[^>]*data-calls="true"[^>]*>Run the drill</)
   const css = readFileSync('src/components/DrillLab.module.css', 'utf8')
